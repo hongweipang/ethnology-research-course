@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>总结性教学工具｜从"正确"到"有趣"：博士生如何提出好问题</title>
+<style>
+:root{
+  --paper:#FBF9F4;--card:#FFF;--ink:#22262B;--muted:#616B73;
+  --sum:#1F7A72;--sum-d:#175C56;--sum-soft:#E3F2EF;
+  --indigo:#1B3A5C;--indigo-2:#2C5A86;--indigo-soft:#E9F0F7;
+  --gold:#B8893B;--gold-soft:#FAF1DC;
+  --crimson:#9E3D32;--crimson-soft:#FAEBE7;
+  --teal:#2E7D74;--teal-soft:#E3F1EE;
+  --line:#E6DFD4;--shadow:0 6px 22px rgba(27,58,92,.07);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.78;font-size:15px}
+a{color:var(--indigo-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(125deg,#1B3A5C 0%,#1F7A72 130%);color:#fff;padding:48px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-100px;width:330px;height:330px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.35;margin:0 0 8px}
+.hero h1 small{display:block;font-size:16px;font-weight:400;opacity:.9;margin-top:8px}
+.hero p{margin:12px 0 18px;max-width:820px;opacity:.94;font-size:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.hero-stats div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 14px;font-size:13px}
+.hero-stats b{font-family:var(--serif);font-size:19px;color:#F6DDB0;margin-right:6px}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:9px 22px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:7px 10px;border-radius:7px;transition:.18s}
+nav a:hover{background:var(--sum-soft);color:var(--sum-d)}
+nav a.active{background:var(--sum);color:#fff}
+.print-btn{margin-left:auto;white-space:nowrap;background:var(--gold);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+section{padding:48px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;border-left:5px solid var(--sum);padding-left:15px}
+.sec-num{font-family:var(--serif);font-size:31px;line-height:1;color:var(--sum);min-width:48px}
+.sec-head h2{font-family:var(--serif);font-size:24px;margin:0 0 3px;color:var(--indigo)}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:21px;margin-bottom:17px}
+.card h3{margin:0 0 12px;font-size:17px;color:var(--indigo);font-family:var(--serif)}
+.card h4{margin:16px 0 7px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+@media(max-width:850px){.grid2,.grid3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--indigo-soft);color:var(--indigo);margin:0 5px 5px 0}
+.tag.s{background:var(--sum-soft);color:var(--sum-d)}
+.tag.g{background:var(--gold-soft);color:#8A6427}
+.tag.r{background:var(--crimson-soft);color:var(--crimson)}
+.note{background:var(--gold-soft);border-left:4px solid var(--gold);padding:11px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:13px 0}
+.note.r{background:var(--crimson-soft);border-color:var(--crimson)}
+.note.s{background:var(--sum-soft);border-color:var(--sum)}
+.small{font-size:12.8px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:11px 0}
+th{background:var(--indigo);color:#fff;text-align:left;padding:9px 11px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#FAF7F2}
+.stage{display:inline-block;background:var(--sum);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-right:5px}
+.vis{width:100%;height:auto;display:block;margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff;overflow:hidden}
+details summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--indigo);list-style:none;display:flex;align-items:center;gap:9px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸";color:var(--gold);font-size:16px;transition:.2s}
+details[open] summary:before{transform:rotate(90deg)}
+details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
+.flip{perspective:900px;height:184px;cursor:pointer;margin:10px 0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:11px;padding:14px;overflow:auto;font-size:13px}
+.flip-f{background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.flip-f b{font-family:var(--serif);font-size:16px;margin-bottom:6px;color:#F6DDB0}
+.flip-b{background:var(--sum-soft);border:1px solid #A9D5CE;transform:rotateY(180deg);color:#184D47}
+.flip-b b{color:var(--crimson)}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stepper button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px;color:var(--muted)}
+.stepper button.on{background:var(--sum);color:#fff;border-color:var(--sum)}
+.step-panel{display:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:#FAF7F2}
+.step-panel.on{display:block}
+.vote-q{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:14px;margin:11px 0}
+.vote-q p{margin:0 0 9px;font-weight:600}
+.vote-btns{display:flex;gap:9px;flex-wrap:wrap}
+.vote-btns button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 15px;cursor:pointer;font-size:13px}
+.vote-res{display:none;margin-top:10px;background:var(--sum-soft);border-left:3px solid var(--sum);padding:10px 12px;border-radius:0 6px 6px 0;font-size:13px}
+.vote-res.show{display:block}
+.quiz{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
+.quiz p{margin:0 0 8px;font-weight:600;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--indigo-2)}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.ans{display:none;margin-top:8px;font-size:12.5px;background:var(--teal-soft);border-left:3px solid var(--teal);padding:8px 11px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.score{background:var(--indigo);color:#fff;border-radius:10px;padding:13px 17px;margin-top:14px;font-size:14px}
+.score b{font-size:21px;color:#F6DDB0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.chk input{margin-top:5px;accent-color:var(--sum);width:16px;height:16px}
+.case{border:1px solid var(--line);border-left:4px solid var(--sum);border-radius:9px;padding:14px;background:#fff;margin:11px 0}
+.case h4{margin:0 0 7px;color:var(--sum-d);font-family:var(--serif);font-size:14.5px}
+.criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+@media(max-width:760px){.criteria{grid-template-columns:1fr}}
+.crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+.crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
+.verdict{display:none;margin-top:9px;background:var(--sum-soft);border-radius:8px;padding:10px 12px;font-size:13px}
+.verdict.show{display:block}
+.ws{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;margin:10px 0}
+.ws h4{margin:0 0 8px;color:var(--indigo);font-family:var(--serif)}
+.rewrite{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:14px;margin:11px 0}
+.rewrite textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:9px;font-family:var(--sans);font-size:13px;resize:vertical}
+.rewrite .btn{background:var(--sum);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;font-size:13px;margin-top:8px}
+.rewrite .out{display:none;margin-top:10px;background:var(--gold-soft);border-left:3px solid var(--gold);padding:10px 12px;border-radius:0 6px 6px 0;font-size:13px}
+.rewrite .out.show{display:block}
+footer{background:var(--indigo);color:#DCE7F0;margin-top:45px;padding:27px 0;font-size:12.5px}
+footer b{color:#F6DDB0}
+@media print{
+ body{background:#fff;font-size:11.5px}
+ nav,.print-btn,.vote-btns,.opts,.crit,.btn{display:none!important}
+ .hero{background:#1B3A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0}
+ section{padding:15px 0;break-inside:avoid}
+ .card,.case,.ws{box-shadow:none;break-inside:avoid}
+ details .body{display:block!important}
+ .flip{height:auto!important;perspective:none!important}
+ .flip-in{transform:none!important;position:static!important}
+ .flip-f,.flip-b{position:static!important;backface-visibility:visible!important;transform:none!important;margin-bottom:6px}
+ .ans,.vote-res,.verdict,.step-panel,.out{display:block!important}
+ .grid2,.grid3{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">《社会科学研究手册》课程总结 · 西藏大学民族学博士研究生</span>
+  <h1>从"正确"到"有趣"：博士生如何提出好问题<small>总结性教学工具 · 把七章方法串成一条研究能力链</small></h1>
+  <p>这份工具以庞洪伟教授《从"正确"到"有趣"》一文为主线，串联全书七章方法工具：从政策命题走向学术问题，从证明结论走向让材料追问自己，从台前走向后台，从"有趣"回到"守正"。可直接用于课程总结课、开题培训或论文写作工作坊。</p>
+  <div class="hero-stats">
+    <div><b>6</b>个核心问题</div>
+    <div><b>4</b>步溯因推理</div>
+    <div><b>7</b>章方法索引</div>
+    <div><b>12</b>道随堂测验</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html" style="background:var(--gold);color:#fff;font-weight:700">⌂ 课程首页</a>
+  <a href="#p0">授课总览</a>
+  <a href="#p1">知识地图</a>
+  <a href="#p2">正确与有趣</a>
+  <a href="#p3">溯因四步</a>
+  <a href="#p4">台前后台</a>
+  <a href="#p5">守正边界</a>
+  <a href="#p6">六问自检</a>
+  <a href="#p7">全书方法索引</a>
+  <a href="#p8">问题改写坊</a>
+  <a href="#p9">案例实验室</a>
+  <a href="#p10">观点投票</a>
+  <a href="#p11">随堂测验</a>
+  <a href="#p12">授课要点</a>
+  <button class="print-btn" onclick="beforePrint();window.print()">打印讲义</button>
+</div></nav>
+
+<!-- P0 -->
+<section id="p0"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：总结课怎么上</h2><p>核心任务：让学生带着自己的选题走完"六问"，交出一份从"正确"改造成"有趣"的问题说明卡。</p></div></div>
+  <div class="card">
+    <h3>教学闭环与产出物</h3>
+    <table>
+      <tr><th>环节</th><th>工具</th><th>教师动作</th><th>学生产出</th></tr>
+      <tr><td><span class="stage">导入</span>开场</td><td>导师追问场景</td><td>复现"你这篇论文究竟想解释什么"的追问</td><td>一句话说出自己想解释什么</td></tr>
+      <tr><td><span class="stage">讲授</span>核心</td><td>正确vs有趣 + 知识地图</td><td>讲清政策命题与学术问题的区别</td><td>辨析表</td></tr>
+      <tr><td><span class="stage">训练</span>方法</td><td>溯因四步 + 台前后台</td><td>带学生用四步法处理自己的田野意外</td><td>机制假设卡</td></tr>
+      <tr><td><span class="stage">辨析</span>边界</td><td>守正边界 + 概念翻转卡</td><td>讲清"有趣不是猎奇"、AI的能力边界</td><td>边界说明</td></tr>
+      <tr><td><span class="stage">实操</span>应用</td><td>六问自检 + 问题改写坊</td><td>学生现场改写自己的选题</td><td>问题说明卡</td></tr>
+      <tr><td><span class="stage">收束</span>结课</td><td>全书方法索引 + 测验</td><td>把七章工具挂回一条研究能力链</td><td>研究工具包清单</td></tr>
+    </table>
+    <div class="note"><b>课堂纪律：</b>总结课不是把七章再讲一遍。判断课是否有效，只看一件事：学生有没有把自己的选题从"重要"改造成"有问题"，并说清用什么方法找证据。</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>教学目标</h3><p class="small"><b>知识：</b>区分政策命题与学术问题，理解溯因推理。<br><b>能力：</b>能发现意外、提出机制假设、设计证据。<br><b>价值：</b>方向立住、问题想深、证据做实。</p></div>
+    <div class="card"><h3>课前准备</h3><p class="small">通读《从"正确"到"有趣"》全文；回顾七章分章节工具箱；带上自己正在写的选题或开题报告。</p></div>
+    <div class="card"><h3>课后产出</h3><p class="small">一份问题说明卡（弱问题→强问题）+ 一张机制假设图 + 一份七章方法索引。三者合一即为课程学习档案。</p></div>
+  </div>
+</div></section>
+
+<!-- P1 -->
+<section id="p1"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>知识地图：从"正确"到"有趣"的完整路径</h2><p>六个部分，一条主线：方向—问题—机制—现场—边界—工具。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1060 470" role="img" aria-label="从正确到有趣知识地图">
+      <rect x="20" y="20" width="1040" height="430" rx="16" fill="#FAF7F2" stroke="#E6DFD4"/>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <text x="530" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F7A72" font-family="Songti SC,serif">从"正确"到"有趣"：博士生提出好问题的六步路径</text>
+        <rect x="45" y="85" width="315" height="155" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="202" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">一、为什么"正确"还不够</text>
+        <text x="62" y="145" font-size="12" fill="#22262B">政策命题：为什么要做、应该做什么</text>
+        <text x="62" y="170" font-size="12" fill="#22262B">学术问题：怎样发生、为何发生、何条件下发生</text>
+        <text x="62" y="195" font-size="11.5" fill="#616B73">"重要"说明值得关注，"有问题"才意味着研究开始</text>
+        <text x="62" y="222" font-size="11.5" fill="#1B3A5C" font-weight="bold">政策话语是起点，不是论文的终点</text>
+
+        <rect x="375" y="85" width="315" height="155" rx="11" fill="#E3F2EF" stroke="#1F7A72"/>
+        <text x="532" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#175C56">二、让材料追问自己</text>
+        <text x="392" y="145" font-size="12" fill="#22262B">演绎→推导　归纳→概括　溯因→发现新解释</text>
+        <text x="392" y="170" font-size="12" fill="#22262B">四步：捕捉意外→暂缓判断→机制假设→回到材料</text>
+        <text x="392" y="195" font-size="11.5" fill="#616B73">材料不是为理论站台的"群众演员"</text>
+        <text x="392" y="222" font-size="11.5" fill="#175C56" font-weight="bold">从"这里似乎还有问题"开始</text>
+
+        <rect x="705" y="85" width="330" height="155" rx="11" fill="#FAF1DC" stroke="#B8893B"/>
+        <text x="870" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6427">三、把政策带回生活现场</text>
+        <text x="722" y="145" font-size="12" fill="#22262B">台前：主题、主持、参与、表达</text>
+        <text x="722" y="170" font-size="12" fill="#22262B">后台：谁组织、如何协商、是否真参与、后续联系</text>
+        <text x="722" y="195" font-size="11.5" fill="#616B73">象征性实践不天然等于形式主义</text>
+        <text x="722" y="222" font-size="11.5" fill="#8A6427" font-weight="bold">关键：什么条件下、通过什么路径产生持久影响</text>
+
+        <rect x="45" y="260" width="315" height="155" rx="11" fill="#FAEBE7" stroke="#9E3D32"/>
+        <text x="202" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#7E2E26">四、从有趣回到守正</text>
+        <text x="62" y="320" font-size="12" fill="#22262B">有趣不是猎奇，不把复杂性归咎于政策目标</text>
+        <text x="62" y="345" font-size="12" fill="#22262B">历史唯物主义不是万能钥匙</text>
+        <text x="62" y="370" font-size="11.5" fill="#616B73">各族群众是实践主体，不是证明观点的材料</text>
+        <text x="62" y="395" font-size="11.5" fill="#7E2E26" font-weight="bold">政治自觉 + 学术自觉：方向坚定，论证开放</text>
+
+        <rect x="375" y="260" width="315" height="155" rx="11" fill="#EEEAF7" stroke="#5B4B8A"/>
+        <text x="532" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#433A69">五、AI时代的能力边界</text>
+        <text x="392" y="320" font-size="12" fill="#22262B">可以整理地图，不能替你走过田野</text>
+        <text x="392" y="345" font-size="12" fill="#22262B">三警惕：框架当创新 / 信息当文献 / 机制当结论</text>
+        <text x="392" y="370" font-size="11.5" fill="#616B73">机器不能建立信任、理解语境、承担伦理责任</text>
+        <text x="392" y="395" font-size="11.5" fill="#433A69" font-weight="bold">工具提效，不能替代学术判断</text>
+
+        <rect x="705" y="260" width="330" height="155" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="870" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">六、动笔前六问</text>
+        <text x="722" y="318" font-size="11.5" fill="#22262B">重复什么 · 看到什么 · 解释什么</text>
+        <text x="722" y="340" font-size="11.5" fill="#22262B">机制是什么 · 什么证据能推翻 · 读者多知道什么</text>
+        <text x="722" y="365" font-size="11.5" fill="#616B73">第五问尤其重要：愿意接受证据检验</text>
+        <text x="722" y="395" font-size="11.5" fill="#1B3A5C" font-weight="bold">从"写了什么"转向"解释了什么"</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- P2 -->
+<section id="p2"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>核心辨析：政策命题与学术问题</h2><p>点击翻转卡看关键区别。</p></div></div>
+  <div class="grid2">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>政策命题 vs 学术问题</b>为什么"很正确"还不够？</div>
+      <div class="flip-b"><b>政策命题：</b>回答"为什么要做、应该做什么"——明确方向。<br><b>学术问题：</b>还要追问"事情怎样发生、为何这样发生、在什么条件下能够发生"——打开解释空间。<br><b>关键：</b>政策话语是研究的起点，不是论文的终点。只罗列活动、机制和成效，写到最后仍是工作经验归纳。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>"重要" vs "有问题"</b>选题有没有学术潜力怎么判？</div>
+      <div class="flip-b"><b>重要：</b>说明值得关注——政策方向明确、理论表述准确、材料充分，是研究基础。<br><b>有问题：</b>意味着研究真正开始——存在尚待解释的现象或机制差距。<br><b>自检：</b>我的选题是在重复一个已成立的判断，还是在提出一个尚待解释的问题？</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>演绎 / 归纳 / 溯因</b>三种推理各做什么？</div>
+      <div class="flip-b"><b>演绎：</b>从已有理论推导某种情形下可能出现什么结果——帮助我们推导。<br><b>归纳：</b>从多个经验现象概括共同规律——帮助我们概括。<br><b>溯因：</b>从尚未充分解释的现象出发，提出可能解释它的假设——帮助我们发现新的解释。<br><b>博士研究尤其需要第三种。</b></div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>台前 vs 后台</b>看活动，还是看活动之后？</div>
+      <div class="flip-b"><b>台前：</b>主题如何确定、谁主持、哪些群体参与、怎样表达共同价值——可见的环节。<br><b>后台：</b>由谁组织、不同主体如何协商、群众是否真正参与、活动后是否形成持续联系。<br><b>提醒：</b>只看照片、人数和报道，看到的主要是台前；走进社区看关系变化，才有机会看到后台。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>"有趣" vs 猎奇</b>追求新颖有边界吗？</div>
+      <div class="flip-b"><b>有趣：</b>从一般判断走向具体解释，从现象描述走向机制分析——读者发现"原来还可以这样理解"，且有事实、有逻辑、有证据。<br><b>猎奇：</b>为制造反差刻意找反常识材料，把政策复杂性简单归咎于政策目标本身。<br><b>底线：</b>方向和价值立场必须明确，经验结论必须尊重事实。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>政治自觉 vs 学术自觉</b>两者矛盾吗？</div>
+      <div class="flip-b"><b>政治自觉：</b>把准研究方向、站稳人民立场——不是把结论预先写好。<br><b>学术自觉：</b>尊重事实、严谨论证、讲清机制——不是刻意与政策话语保持距离。<br><b>统一：</b>方向要坚定，论证要开放；立场要鲜明，证据要扎实。历史唯物主义不是套在所有材料上的万能钥匙。</div>
+    </div></div>
+  </div>
+  <div class="note"><b>翻转卡使用法：</b>教师逐张投影正面，请学生说出区别，再点击翻面。</div>
+</div></section>
+
+<!-- P3 -->
+<section id="p3"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>溯因推理四步法：让材料追问自己</h2><p>把"从意外现象出发寻找解释"拆成四个可操作动作。</p></div></div>
+  <div class="card">
+    <div class="stepper">
+      <button class="on" data-s="b1">第一步 · 捕捉意外</button>
+      <button data-s="b2">第二步 · 暂缓判断</button>
+      <button data-s="b3">第三步 · 提出机制假设</button>
+      <button data-s="b4">第四步 · 回到材料检验</button>
+    </div>
+    <div class="step-panel on" id="b1"><h4>不要只记录符合预期的材料</h4><p><b>要留意什么：</b>与既有认识不完全吻合的现象——不同社区为什么出现不同结果？同一政策为什么在不同地方呈现不同实施过程？看似有效的做法为什么在另一个场景难以持续？<br><b>书稿场景：</b>两个社区都做了空间改造、公共活动场所完善，但居民日常交往的频率和深度却存在差异。只记录设施建设和活动开展，就解释不了这个差异。</p></div>
+    <div class="step-panel" id="b2"><h4>遇到意外，先别急着下结论</h4><p><b>不要做：</b>急着解释成"工作不到位"，急着贴某个理论标签。<br><b>要先问：</b>我原来的判断依赖哪些条件？这些条件在眼前案例中是否真的具备？<br><b>要点：</b>暂缓判断不是不下判断，而是让判断接受经验条件的检验——这是从"找例证"转向"找解释"的关键一步。</p></div>
+    <div class="step-panel" id="b3"><h4>把"不一样"变成可检验的假设</h4><p><b>社区案例的追问链：</b>居民是否有共同参与的事务？是否存在持续合作的机会？社区组织能否把偶发接触转化为稳定互动？公共资源和发展机会的分配是否公平？<br><b>形成的机制假设：</b>空间接近提供了交往条件，但共同事务、持续合作和组织支持，可能是空间互嵌转化为社会互嵌的重要中间环节。<br><b>要求：</b>机制假设要说明从条件到行动、从行动到结果的中间环节。</p></div>
+    <div class="step-panel" id="b4"><h4>主动寻找不支持自己的材料</h4><p><b>要做：</b>通过访谈、观察、社区档案和比较案例寻找证据，<b>同时主动寻找不支持假设的材料</b>。<br><b>如果：</b>有的社区具备共同活动却没有形成稳定联系，就要继续追问原因，甚至修正原来的解释。<br><b>结论：</b>溯因推理不是凭想象编故事，而是从意外出发提出可接受检验的解释。<b>愿意接受证据的检验，才可能形成可信结论。</b></p></div>
+    <div class="note s"><b>课堂练习：</b>请学生写出自己田野中的一个"意外"，按四步走一遍，产出一张机制假设卡。检查标准：假设是否写明中间环节，以及什么材料会推翻它。</div>
+  </div>
+</div></section>
+
+<!-- P4 -->
+<section id="p4"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>台前与后台：把政策从文件带回生活现场</h2><p>同一场民族团结活动，看台前和看后台，会问出完全不同的问题。</p></div></div>
+  <div class="card">
+    <h3>场景：一场民族团结主题活动</h3>
+    <div class="grid2">
+      <div class="case"><h4>台前 · 看得见的环节</h4>
+        <p>活动主题如何确定？谁主持？哪些群体参与？通过什么方式表达共同价值？</p>
+        <p class="small">常见材料：活动照片、参与人数、新闻报道、宣传标语。只看到这些，研究容易停在"开展了什么"。</p>
+      </div>
+      <div class="case"><h4>后台 · 不那么显眼的过程</h4>
+        <p>活动由谁组织？不同主体如何协商？群众是否真正参与？活动结束后是否形成持续联系？</p>
+        <p class="small">需要走进社区：了解活动前后的关系变化、群众的真实感受和后续合作。</p>
+      </div>
+    </div>
+    <div class="note"><b>书稿提醒：</b>借鉴格尔茨"剧场国家"视角，不是把政策理解为表演，更不是判定为形式主义——而是提醒：仪式、象征和公共表达本身也可能参与社会意义的形成。<b>象征性实践并不天然等于形式主义</b>，关键看它是否与日常生活、实际参与和共同实践相连接，在什么条件下、通过什么路径产生持久影响。</div>
+    <h4>由此可以提出的四类问题</h4>
+    <table><tr><th>层面</th><th>可追问的问题</th></tr>
+    <tr><td>理解与表达</td><td>共同体理念在基层被怎样理解和表达？</td></tr>
+    <tr><td>主体与作用</td><td>干部、教师、社区工作者、社会组织和各族群众分别发挥什么作用？</td></tr>
+    <tr><td>转化机制</td><td>一次仪式或活动，如何才能从短暂的共同在场，转化为持续的共同参与？</td></tr>
+    <tr><td>支撑关系</td><td>象征性表达与实际权益安排、公共服务和共同发展之间，怎样形成支撑关系？</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<!-- P5 -->
+<section id="p5"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>守正与边界：有趣不是猎奇，AI不能替代田野</h2><p>方法创新要有立场边界，工具使用要有能力边界。</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>守正：三条不能突破的底线</h3>
+      <p><span class="tag r">底线一</span><b>有趣不是猎奇。</b>不为制造反差刻意找反常识材料，不把政策实践复杂性简单归咎于政策目标本身。学术研究可以分析实施条件、过程、差异和完善空间，但不能把追求新奇当价值标准。</p>
+      <p><span class="tag r">底线二</span><b>历史唯物主义不是万能钥匙。</b>研究民族交往，既看观念表达，也看共同生产、共同生活与持续的经济社会联系；研究共同体认同，既看文化符号，也看共同发展、公共服务和制度基础。<b>但不能把认同简单还原为经济利益</b>——具体机制要在历史情境中辨析。</p>
+      <p><span class="tag r">底线三</span><b>人民主体立场。</b>各族群众不是政策文本中的抽象对象，也不是用来证明观点的材料来源，而是共同体建设的实践主体。访谈认真听，观察理解为什么，结论不用研究者想象替代群众经验。</p>
+    </div>
+    <div class="card"><h3>AI：能做什么，不能做什么</h3>
+      <p><span class="tag s">可以</span>文献梳理、政策文本比较、访谈资料初步整理、数据处理、语言润色、提出几种可能解释。</p>
+      <p><span class="tag r">不能</span>证明机制在特定地方真实存在；进入田野、建立信任、理解语境、承担研究伦理责任；判断哪种解释经得起真实材料检验；凭空创造原创性。</p>
+      <div class="note r"><b>三种警惕：</b>① 把AI生成的概念框架当成理论创新；② 把未经核实的信息当成文献依据；③ 把听起来合理的机制描述当成已证明的研究结论。</div>
+      <p class="small"><b>书稿一句话：</b>工具可以帮我们整理地图，却不能替我们走过每一段田野之路。博士生应把时间用在机器不易替代的环节：发现值得解释的现象、辨析不同解释、对材料真实性与结论边界负责。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- P6 -->
+<section id="p6"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06</div><div><h2>动笔前六问：自检器</h2><p>逐项勾选，系统会给出诊断。第五问尤其值得重视。</p></div></div>
+  <div class="card">
+    <div id="sixcheck">
+      <label class="chk"><input type="checkbox" class="sc"> <span><b>一问</b>　我正在重复什么已有认识？若它已是共识，我准备向前推进哪一步？</span></label>
+      <label class="chk"><input type="checkbox" class="sc"> <span><b>二问</b>　我在现实中看到了什么值得解释的现象？是亲自观察，还是仅来自文件、报道和二手材料？</span></label>
+      <label class="chk"><input type="checkbox" class="sc"> <span><b>三问</b>　我究竟要解释什么？研究对象、核心问题和关键概念能否用几句话说清楚？</span></label>
+      <label class="chk"><input type="checkbox" class="sc"> <span><b>四问</b>　我提出的机制是什么？从条件到行动、从行动到结果，中间环节是否清楚？有没有其他解释？</span></label>
+      <label class="chk"><input type="checkbox" class="sc"> <span><b>五问</b>　什么证据可能推翻或修正我的判断？如果什么材料都只能证明我正确，研究就很难推进。</span></label>
+      <label class="chk"><input type="checkbox" class="sc"> <span><b>六问</b>　论文完成后读者会比阅读前多知道什么？新增认识是否有理论依据、经验材料和清晰边界？</span></label>
+    </div>
+    <div class="score" id="sixscore">已勾选 0 / 6</div>
+    <div class="note r"><b>重点提醒：</b>第五问是六问的核心。真正严谨的研究者，不仅知道怎样寻找支持自己观点的材料，也知道<b>什么样的材料可能使自己改变看法</b>。</div>
+  </div>
+</div></section>
+
+<!-- P7 -->
+<section id="p7"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>全书方法索引：七章工具挂回一条能力链</h2><p>从"发现好问题"到"完成可检验的解释"，每章解决链条上的一环。</p></div></div>
+  <div class="card"><table>
+    <tr><th>章节</th><th>解决什么问题</th><th>核心工具</th><th>对应本总结课的环节</th></tr>
+    <tr><td>第一章 经典理论</td><td>用什么立场看问题</td><td>历史进步性四问、矛盾分析法</td><td>守正边界：政治自觉与人民立场</td></tr>
+    <tr><td>第二章 中国化实践</td><td>制度怎样生成与演化</td><td>制度空间—执行能力—文化语境</td><td>台前后台：制度如何进入日常</td></tr>
+    <tr><td>第三章 方法论体系</td><td>怎样把概念变成变量</td><td>操作化五步、Q方法、三级编码</td><td>机制假设：从条件到行动到结果</td></tr>
+    <tr><td>第四章 Stata技术</td><td>怎样用数据检验</td><td>OLS/IV/DID/面板/空间、PSM/RDD</td><td>回到材料检验：识别策略与前提</td></tr>
+    <tr><td>第五章 跨学科</td><td>同一问题还能怎么看</td><td>结构—意义—趋势三层叠加</td><td>捕捉意外：多视角发现新机制</td></tr>
+    <tr><td>第六章 政策评估</td><td>政策效果如何识别</td><td>多维评估、竞争性假设、量质互证</td><td>什么证据能推翻：稳健性与反证</td></tr>
+    <tr><td>第七章 案例研究</td><td>怎样从故事到理论</td><td>理论抽样、真问题四来源、三个跟头</td><td>问题改写与理论增量：核心主干</td></tr>
+  </table>
+  <div class="note s"><b>一句话串起来：</b>第一、二章给立场与制度背景，第三、四章给操作化与检验工具，第五、六章给多视角与反证能力，第七章把它们收拢成"提出好问题—推进理论"的主线。方法服务于问题，知识增量才是目的。</div>
+  </div>
+</div></section>
+
+<!-- P8 -->
+<section id="p8"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>问题改写工作坊：从"正确"到"有趣"</h2><p>照着书稿的两组示范，把自己的选题改写一遍。</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>示范一 · 交往交流交融</h3>
+      <p><span class="tag r">原表述</span>"研究民族团结进步创建如何促进各民族交往交流交融。"</p>
+      <p><span class="tag s">追问后</span>空间上的相邻，怎样才能转化为日常交往？日常接触在什么条件下能够发展为持续合作？共同参与社区事务，为什么有时增进信任、有时未必？</p>
+      <p class="small">研究对象没变，研究深度变了——从"说明重要"变成"解释如何发生、依靠什么条件、经过哪些环节、为何结果不同"。</p>
+    </div>
+    <div class="card"><h3>示范二 · 共同富裕</h3>
+      <p><span class="tag r">原表述</span>"研究推动各民族共同富裕。"</p>
+      <p><span class="tag s">追问后</span>群众通过什么方式进入产业链？谁组织生产、谁连接市场、谁承担风险、谁分享收益？产业发展通过哪些中间环节转化为可持续增收能力和共同发展体验？</p>
+      <p class="small">从罗列产业项目、收入变化和政策举措，转向追问结构位置与转化机制。</p>
+    </div>
+  </div>
+  <div class="rewrite">
+    <h4>你的改写练习</h4>
+    <p class="small">第一步：写下你现在的选题表述（尽量是"我研究……"或"……如何促进……"）。</p>
+    <textarea id="rw1" placeholder="例如：我研究民族地区文旅产业如何促进共同富裕"></textarea>
+    <p class="small" style="margin-top:10px">第二步：按"既有理论预期X，但我在Y观察到Z，在什么条件下、通过什么机制？"改写。</p>
+    <textarea id="rw2" placeholder="例如：既有研究预期文旅参与提高收入，但我在某自治县观察到参与户收入差异显著——哪些中间环节决定收益能否转化为可持续增收？"></textarea>
+    <button class="btn" onclick="checkRewrite()">生成改写自检</button>
+    <div class="out" id="rwout"></div>
+  </div>
+</div></section>
+
+<!-- P9 -->
+<section id="p9"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">09</div><div><h2>案例实验室：判断研究设计的质量</h2><p>先把每个场景的三问点选一遍，再点"查看解析"对照。</p></div></div>
+
+  <div class="card">
+    <h3>判断工具：三问</h3>
+    <div class="grid3">
+      <div><span class="tag s">一问</span><p class="small">它是在重复一个已成立的判断，还是提出尚待解释的问题？</p></div>
+      <div><span class="tag s">二问</span><p class="small">机制从条件到结果，中间环节清楚吗？有没有其他解释？</p></div>
+      <div><span class="tag s">三问</span><p class="small">什么证据可能推翻它？是否主动寻找了不支持的材料？</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景一 · 两个社区的不同结果</h3><div class="case">
+      <h4>一句话故事：两个社区都做了空间改造、公共场所完善、活动也办了，可居民日常交往的频率和深度就是不一样。研究者原本只记设施和活动，写不下去。</h4>
+      <p class="small">书稿把这个"不一样"当作追问入口，而不是当成"工作不到位"。</p>
+      <div class="criteria" data-case="c1"><div class="crit" data-v="y">① 捕捉意外？</div><div class="crit" data-v="y">② 机制假设？</div><div class="crit" data-v="y">③ 反证检验？</div></div>
+      <button onclick="showVerdict('c1')" style="border:1px solid var(--sum);background:#fff;color:var(--sum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c1"><b>书稿示范：标准的溯因四步。</b>捕捉意外（空间条件相近但交往不同）→暂缓判断（不急着归咎执行）→机制假设（共同事务、持续合作、组织支持可能是中间环节）→回到材料检验（访谈、观察、档案、比较案例，并主动找反例：有共同活动却没形成稳定联系的社区）。<b>教学点：</b>假设听起来合理不等于成立。</div>
+    </div></div>
+
+    <div class="card"><h3>场景二 · 一场主题活动很热闹</h3><div class="case">
+      <h4>一句话故事：社区搞了一场民族团结主题活动，照片好看、人数不少、报道也发了。学生想写"活动促进了共同体意识"。</h4>
+      <p class="small">书稿提醒：这主要是台前。要往后台走一步。</p>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="n">① 只看台前？</div><div class="crit" data-v="y">② 查后台？</div><div class="crit" data-v="p">③ 警惕形式主义标签？</div></div>
+      <button onclick="showVerdict('c2')" style="border:1px solid var(--sum);background:#fff;color:var(--sum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c2"><b>书稿立场：既不能只看热闹，也不能简单判定热闹没有意义。</b>要追问：活动由谁组织、不同主体如何协商、群众是否真正参与、结束后是否形成持续联系、是否与实际权益安排和公共服务形成支撑关系。<b>关键：</b>象征性表达在什么条件下、通过什么路径产生持久影响。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景三 · 导师追问"你究竟想解释什么"</h3><div class="case">
+      <h4>一句话故事：研究计划选题紧扣重点、政策背景充分、文献齐全、意义完整。导师看完只问一句："你这篇论文，究竟想解释什么？"学生答不上来。</h4>
+      <p class="small">书稿开篇场景——不是学生不努力，是研究还停在"知道什么重要"。</p>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="n">① 重复判断？</div><div class="crit" data-v="y">② 需具体解释？</div><div class="crit" data-v="y">③ 六问自检？</div></div>
+      <button onclick="showVerdict('c3')" style="border:1px solid var(--sum);background:#fff;color:var(--sum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c3"><b>书稿解析：</b>政策方向明确、理论表述准确、材料充分只是基础。博士论文还要提出真正的问题，并用可靠证据给出有解释力的回答。判断标准：它是在重复已成立的判断，还是提出尚待解释的问题？<b>动作：</b>用六问逐条检查，尤其第三问"我究竟要解释什么"。</div>
+    </div></div>
+
+    <div class="card"><h3>场景四 · 田野里只记支持材料</h3><div class="case">
+      <h4>一句话故事：访谈提纲设计好了，预期结论也大致有了。到现场遇到积极案例就记、听到符合预期的话就引——田野变成给既定结论找例证。</h4>
+      <p class="small">书稿说：真正有价值的田野，往往会让研究者遇到一点"不顺利"。</p>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="n">① 找例证？</div><div class="crit" data-v="y">② 让材料追问？</div><div class="crit" data-v="y">③ 找反证？</div></div>
+      <button onclick="showVerdict('c4')" style="border:1px solid var(--sum);background:#fff;color:var(--sum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c4"><b>书稿立场：</b>材料不是为理论站台的"群众演员"，而是能够反过来质疑、修正研究者判断的真实依据。<b>操作：</b>主动留意与既有认识不完全吻合的现象，暂缓贴标签，提出机制假设后再主动寻找不支持它的材料——如果有的社区具备共同活动却没有稳定联系，就继续追问甚至修正解释。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景五 · 把认同简单等同于收入</h3><div class="case">
+      <h4>一句话故事：学生写"收入提高自然带来共同体认同"，理由是历史唯物主义强调物质基础。</h4>
+      <p class="small">书稿专门提醒：物质基础重要，但不能把认同简单还原为经济利益。</p>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="n">① 经济还原？</div><div class="crit" data-v="y">② 多因素交互？</div><div class="crit" data-v="y">③ 具体机制辨析？</div></div>
+      <button onclick="showVerdict('c5')" style="border:1px solid var(--sum);background:#fff;color:var(--sum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c5"><b>书稿立场：</b>物质生活条件、社会关系、文化心理和制度环境相互作用，具体机制需要在历史情境中辨析。既不能只看观念表达，也不能认为收入提高就自动带来认同。<b>教学点：</b>历史唯物主义不是万能钥匙，而是要求从现实的人及其社会实践出发，分析现象形成的历史条件与物质基础。</div>
+    </div></div>
+
+    <div class="card"><h3>场景六 · 用AI生成理论框架</h3><div class="case">
+      <h4>一句话故事：学生用AI几分钟生成了完整理论框架和一段流畅的机制分析，准备直接写进论文。</h4>
+      <p class="small">书稿警告：把工具生成的流畅表达误认为自己的研究发现。</p>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="n">① 框架当创新？</div><div class="crit" data-v="n">② 合理当结论？</div><div class="crit" data-v="y">③ 需田野验证？</div></div>
+      <button onclick="showVerdict('c6')" style="border:1px solid var(--sum);background:#fff;color:var(--sum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c6"><b>书稿解析：三种警惕。</b>① AI生成的概念框架当成理论创新；② 未经核实的信息当成文献依据；③ 听起来合理的机制描述当成已证明结论。AI可以提出几种可能解释，却不能判断哪种经得起真实材料检验；可以帮助整理访谈文本，却不能替代进入田野、建立信任、承担伦理责任。<b>底线：</b>工具提效，不替代学术判断。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景七 · 论文写得很全，读者没新收获</h3><div class="case">
+      <h4>一句话故事：论文各章齐全、材料丰富、文献众多，读完之后读者说"知道了你做了什么"，但说不出"多知道了什么"。</h4>
+      <p class="small">这是第六问要抓的问题。</p>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="n">① 只写做了什么？</div><div class="crit" data-v="y">② 新增认识？</div><div class="crit" data-v="y">③ 依据·材料·边界？</div></div>
+      <button onclick="showVerdict('c7')" style="border:1px solid var(--sum);background:#fff;color:var(--sum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c7"><b>书稿标准：</b>论文完成后，读者会比阅读之前多知道什么？这个新增认识是否有理论依据、经验材料和清晰边界？<b>"有趣"的真实含义：</b>不是让结论显得出人意料，而是让读者发现"原来这个现象还可以这样理解，而且有事实、有逻辑、有证据"。</div>
+    </div></div>
+
+    <div class="card"><h3>场景八 · 只用政策文件做研究</h3><div class="case">
+      <h4>一句话故事：学生的材料全部来自政策文件、实施方案和官方通报，没有进过社区、没有访谈过群众。</h4>
+      <p class="small">书稿说：政策并不会停留在文件里，要经过组织动员、基层执行、群众参与和日常互动才能进入生活。</p>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="n">① 只读文件？</div><div class="crit" data-v="y">② 进现场？</div><div class="crit" data-v="y">③ 读深基层实践？</div></div>
+      <button onclick="showVerdict('c8')" style="border:1px solid var(--sum);background:#fff;color:var(--sum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c8"><b>书稿要求：</b>既要把政策文件读准，也要把基层实践读深。文件给出制度设计与目标，但实施过程、主体协商、群众感受和后续联系只能到现场找。<b>对应方法：</b>第二、六章的制度评估与政策执行工具，第四章的实证检验，第七章的理论抽样——都要落在真实场景上。</div>
+    </div></div>
+  </div>
+  <div class="note r"><b>教学提醒：</b>判定不追求唯一答案。重点看学生能否说出<b>我的证据是什么、什么材料会让我改变看法</b>——说得出，研究才真正开始。</div>
+</div></section>
+
+<!-- P10 -->
+<section id="p10"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>观点投票：先亮立场，再看解析</h2><p>用于课堂导入或中途唤醒。</p></div></div>
+  <div class="card">
+    <div class="vote-q"><p>① 选题紧扣政策重点、文献齐全，就可以直接动笔写论文了。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>书稿立场：不同意。</b>这些是研究基础，不是研究本身。还要提出真正的问题，并用可靠证据给出有解释力的回答。判断标准：重复已成立判断，还是提出尚待解释的问题。</div></div>
+    <div class="vote-q"><p>② 田野调查的主要任务是找到支持自己理论框架的证据。</p><div class="vote-btns"><button onclick="vote(this,'v2',false)">同意</button><button onclick="vote(this,'v2',true)">不同意</button></div><div class="vote-res" id="v2"><b>书稿立场：不同意。</b>这样田野就变成给既定结论找例证。真正有价值的田野往往让人遇到"不顺利"——那个不一样恰恰值得追问。材料能够反过来质疑和修正判断。</div></div>
+    <div class="vote-q"><p>③ 仪式和公共表达如果只是热闹，就一定是形式主义。</p><div class="vote-btns"><button onclick="vote(this,'v3',false)">同意</button><button onclick="vote(this,'v3',true)">不同意</button></div><div class="vote-res" id="v3"><b>书稿立场：不同意。</b>象征性实践并不天然等于形式主义。仪式能使共同价值可见可感、成为共同记忆载体；关键是看它是否与日常生活、实际参与和共同实践连接，在什么条件下通过什么路径产生持久影响。</div></div>
+    <div class="vote-q"><p>④ AI生成的框架很完整，就可以当作论文的理论创新。</p><div class="vote-btns"><button onclick="vote(this,'v4',false)">同意</button><button onclick="vote(this,'v4',true)">不同意</button></div><div class="vote-res" id="v4"><b>书稿立场：不同意。</b>AI能整理地图，不能替你走过田野。它不能证明机制在特定地方真实存在。把生成框架当创新、未核实信息当文献、合理机制当结论，是书稿点名的三种警惕。</div></div>
+  </div>
+</div></section>
+
+<!-- P11 -->
+<section id="p11"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">11</div><div><h2>随堂测验：12题自动计分</h2><p>点击选项即时反馈。</p></div></div>
+  <div class="card" id="quizbox"></div>
+  <div class="score" id="qscore">已答 0 / 12　得分 0</div>
+</div></section>
+
+<!-- P12 -->
+<section id="p12"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">12</div><div><h2>授课要点、误解纠偏与结课任务</h2><p>各环节的讲授要点 + 学生最易出错的六个点。</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>授课要点</h3>
+      <details open><summary>开场：复现导师的追问</summary><div class="body">用书稿开篇场景破冰：选题紧扣重点、背景充分、文献齐全、意义完整，导师只问"你这篇论文究竟想解释什么？"让学生先写下自己的一句话回答，看看有多少人答得出。<b>本章主线：</b>从"知道什么重要"走到"发现什么值得解释"。</div></details>
+      <details><summary>讲政策命题与学术问题时</summary><div class="body">关键句：<b>政策命题回答为什么要做、应该做什么；学术问题还要追问怎样发生、为何发生、什么条件下发生。</b>政策话语是起点不是终点。用"交往交流交融""共同富裕"两组追问示范，让学生看到研究对象没变、深度变了。</div></details>
+      <details><summary>讲溯因推理时</summary><div class="body">三种推理对应三种动作：演绎推导、归纳概括、溯因发现新解释。四步要逐步做，尤其第二步"暂缓判断"——不急着归咎执行、不急着贴标签。第四步必须主动找不支持自己的材料，这是第五问的操作化。</div></details>
+      <details><summary>讲台前后台时</summary><div class="body">借鉴格尔茨视角不等于把政策当表演。要点是：象征性实践不天然等于形式主义，也不能只看热闹就认定有效。<b>追问落在转化机制上</b>——短暂共同在场如何变成持续共同参与。</div></details>
+      <details><summary>讲守正与AI时</summary><div class="body">方向要坚定，论证要开放；立场要鲜明，证据要扎实。历史唯物主义不是万能钥匙，不能把认同简单还原为收入。AI部分讲清能做什么、不能做什么与三种警惕——核心是工具不能替代学术判断与田野责任。</div></details>
+      <details><summary>结课：四句话</summary><div class="body"><b>政治自觉决定研究的方向，问题意识决定研究的起点，机制解释决定研究的深度，实践自觉决定研究的生命力。</b>从正确到有趣，不是从坚持原则走向标新立异，而是从一般判断走向具体解释、从现象描述走向机制分析、从重复认识走向认知增量。</div></details>
+    </div>
+    <div class="card"><h3>六个常见误解纠偏</h3>
+      <table><tr><th>误解</th><th>纠偏</th></tr>
+      <tr><td>选题正确且文献齐全即可动笔</td><td>基础不等于研究；还须提出尚待解释的问题</td></tr>
+      <tr><td>田野是找证据支持框架</td><td>材料能质疑和修正判断；要主动找反证</td></tr>
+      <tr><td>热闹活动就是形式主义</td><td>象征实践有作用条件与路径；关键在转化机制</td></tr>
+      <tr><td>认同等于收入提高</td><td>物质、社会、文化、制度交互，机制须具体辨析</td></tr>
+      <tr><td>有趣就是猎奇反常识</td><td>有趣是具体解释与机制分析，须有事实逻辑证据</td></tr>
+      <tr><td>AI框架可当理论创新</td><td>工具提效不替代田野、判断与原创性</td></tr>
+      </table>
+      <div class="note r"><b>板书建议：</b>黑板只写四行——① "重要≠有问题" ② "溯因四步" ③ "台前/后台" ④ "六问"。其余用投影。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>结课任务单</h3>
+    <div class="ws"><h4>任务一 · 问题说明卡（30分）</h4><p class="small">写出：① 原来的选题表述 ② 它重复了什么已有认识 ③ 我观察到的一个"值得解释的现象" ④ 改写后的强问题。须注明四来源类型。</p></div>
+    <div class="ws"><h4>任务二 · 机制假设图（30分）</h4><p class="small">用溯因四步处理自己的一个田野意外，画出"条件→行动→结果"的中间环节，并写出至少两类可能推翻该假设的材料。</p></div>
+    <div class="ws"><h4>任务三 · 研究工具包清单（40分）</h4><p class="small">从七章方法索引中选出你的研究将用到的3—4件工具，逐件说明：解决什么问题、识别前提是什么、对应六问中的哪一问。</p></div>
+    <div class="note s"><b>评分要点：</b>不看选题是否"正确"，看问题是否有理论张力、机制是否有中间环节、是否愿意接受证据检验。</div>
+  </div>
+  <div class="card">
+    <h3>材料依据说明</h3>
+    <p class="small">本工具核心内容依据庞洪伟《从"正确"到"有趣"：博士生如何提出好问题》（作者为西藏大学教授、博士研究生导师）全文六个部分与结语，含六问自检、溯因四步、台前后台、守正边界、AI三警惕等原创表述。方法索引部分依据《社会科学研究手册：民族学经典理论、中国化实践与Stata实证技术》七章内容与配套分章节教学工具。</p>
+    <p class="small">所附PDF为图片型文件，无法直接提取文字；同题DOCX含完整文本，本工具以DOCX全文为内容依据，PDF内容与之一致。</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>《社会科学研究手册》课程总结教学工具 · 西藏大学民族学博士研究生</b><br>
+  主线：从"正确"到"有趣"——把七章方法串成一条研究能力链。
+</div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.stepper button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.stepper button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.querySelectorAll('.step-panel').forEach(function(p){p.classList.remove('on')});
+    var el=document.getElementById(b.getAttribute('data-s'));if(el)el.classList.add('on');
+  })});
+  document.querySelectorAll('.crit').forEach(function(c){c.addEventListener('click',function(){
+    var st=['','y','n','p'],i=st.indexOf(c.dataset.cur||'');i=(i+1)%4;c.dataset.cur=st[i];
+    c.classList.remove('y','n','p');if(st[i])c.classList.add(st[i]);
+  })});
+  window.showVerdict=function(id){var el=document.getElementById(id);if(el)el.classList.add('show')};
+  window.vote=function(btn,id){var box=btn.closest('.vote-q');
+    box.querySelectorAll('.vote-btns button').forEach(function(x){x.style.background='#fff';x.style.color=''});
+    btn.style.background='var(--sum)';btn.style.color='#fff';
+    var res=document.getElementById(id);if(res)res.classList.add('show');
+  };
+  var sc=document.querySelectorAll('.sc');
+  sc.forEach(function(c){c.addEventListener('change',function(){
+    var n=0;sc.forEach(function(x){if(x.checked)n++});
+    document.getElementById('sixscore').innerHTML='已勾选 <b>'+n+' / 6</b>　'+(n===6?'六问齐备：可以进入写作阶段。':n>=4?'基本合格：补齐未勾选项再动笔。':n>=2?'需大修：回到"研究对象与真问题"重新聚焦。':'暂不合格：先写下你要解释什么。');
+  })});
+  window.checkRewrite=function(){
+    var a=document.getElementById('rw1').value.trim(), b=document.getElementById('rw2').value.trim();
+    var out=document.getElementById('rwout');out.classList.add('show');
+    if(!a||!b){out.innerHTML='请先写下原表述和改写后的强问题，再生成自检。';return}
+    out.innerHTML='<b>自检三项：</b>① 改写后是否点出了既有认识的局限？'+ (b.length>25?'已体现':'需补强') +'　② 是否写清中间环节与条件？'+ (b.indexOf('什么')>=0||b.indexOf('条件')>=0?'已体现':'需补强') +'　③ 是否暗含可检验的证据来源？'+ (b.indexOf('观察')>=0||b.indexOf('材料')>=0||b.indexOf('案例')>=0?'已体现':'需补强') +'<br><span class="small">对照书稿标准：好的强问题应让读者知道"对话对象是谁、哪里不够好、我要解释什么"。</span>';
+  };
+  var Q=[
+   {q:'1. 政策命题与学术问题的核心区别是？',o:['没有区别','前者回答为何做、做什么；后者追问怎样发生、为何发生、何条件下发生','后者更重要，应抛弃前者','前者只适用于政策研究'],a:1,e:'政策命题明确方向，学术问题打开解释空间；政策话语是起点不是终点。'},
+   {q:'2. 判断选题有无学术潜力的标准是？',o:['文献够多','重复已成立判断，还是提出尚待解释的问题','政策方向正确','材料收集充分'],a:1,e:'"重要"说明值得关注，"有问题"才意味着研究真正开始。'},
+   {q:'3. 溯因推理的核心动作是？',o:['从理论推导结果','从多个现象概括规律','从意外现象出发提出可能解释','做统计分析'],a:2,e:'演绎帮助推导，归纳帮助概括，溯因帮助发现新的解释——博士研究尤其需要第三种。'},
+   {q:'4. 溯因四步的正确顺序是？',o:['暂缓判断→捕捉意外→检验→假设','捕捉意外→暂缓判断→机制假设→回到材料检验','假设→检验→意外→判断','概括→推导→假设→结论'],a:1,e:'捕捉意外、暂缓判断、提出机制假设、回到材料检验。'},
+   {q:'5. "材料不是为理论站台的群众演员"强调？',o:['材料不重要','材料能反过来质疑和修正研究者判断','理论不需要材料','材料只用于装饰'],a:1,e:'田野不能变成给既定结论找例证；要主动寻找不支持假设的材料。'},
+   {q:'6. 观察民族团结活动时，属于"后台"的是？',o:['活动主题','参与人数','谁组织、如何协商、后续是否形成持续联系','新闻报道'],a:2,e:'台前是可见环节；后台是组织协商、真实参与与后续联系等过程。'},
+   {q:'7. 对仪式与公共表达的正确态度是？',o:['一律视为形式主义','一律视为有效','不天然等于形式主义，关键是作用条件与路径','只看照片人数即可判断'],a:2,e:'既不能只看热闹，也不能简单判定热闹无意义；关键是解释它在什么条件下、通过什么路径产生持久影响。'},
+   {q:'8. "有趣"的正确含义是？',o:['猎奇反常识','从一般判断走向具体解释、从描述走向机制分析','制造出人意料的结论','抛弃政策立场'],a:1,e:'有趣不是让结论显得出人意料，而是让读者发现现象还可以这样理解，且有事实、有逻辑、有证据。'},
+   {q:'9. 历史唯物主义在论文中的正确用法是？',o:['套在所有材料上的万能钥匙','把认同还原为收入','从现实的人及其实践出发，分析历史条件与物质基础','只写文化符号'],a:2,e:'不是万能钥匙；物质、社会、文化心理与制度环境交互，具体机制须在历史情境中辨析。'},
+   {q:'10. AI不能替代的是？',o:['语言润色','文献初步整理','建立信任、理解语境、承担伦理责任与学术判断','数据初步处理'],a:2,e:'AI可以整理地图，不能替你走过田野；不能证明机制在特定地方真实存在。'},
+   {q:'11. 六问中最应重视的是？',o:['第一问','第三问','第五问：什么证据可能推翻我的判断','第六问'],a:2,e:'第五问是核心：真正严谨的研究者知道什么样的材料可能使自己改变看法。'},
+   {q:'12. 结语中"政治自觉"与"学术自觉"的关系是？',o:['相互冲突','方向坚定、论证开放；立场鲜明、证据扎实','学术自觉高于政治自觉','只需政治自觉'],a:1,e:'政治自觉把准方向站稳立场，学术自觉尊重事实严谨论证；二者统一才是应有的学术品格。'}
+  ];
+  var box=document.getElementById('quizbox'),answered=0,score=0;
+  Q.forEach(function(item,idx){
+    var d=document.createElement('div');d.className='quiz';
+    var html='<p>'+item.q+'</p><div class="opts">';
+    item.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'" data-qi="'+idx+'">'+String.fromCharCode(65+i)+'. '+o+'</button>'});
+    html+='</div><div class="ans" id="qa'+idx+'">'+item.e+'</div>';
+    d.innerHTML=html;box.appendChild(d);
+  });
+  document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    var qi=parseInt(b.getAttribute('data-qi')),i=parseInt(b.getAttribute('data-i')),item=Q[qi];
+    var grp=document.querySelectorAll('.opt[data-qi="'+qi+'"]');if(grp[0].dataset.done)return;
+    grp.forEach(function(x){x.dataset.done='1';x.disabled=true;if(parseInt(x.getAttribute('data-i'))===item.a)x.classList.add('right')});
+    if(i===item.a)score++;else b.classList.add('wrong');
+    document.getElementById('qa'+qi).classList.add('show');answered++;
+    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=10?'优秀：核心方法论已掌握。':score>=8?'良好：错题对应环节需回顾。':'需复习：建议重读总结材料。'):'');
+  })});
+  window.beforePrint=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  window.addEventListener('scroll',function(){var y=window.scrollY+130,cur=secs[0];
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
+    links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id)});
+  });
+})();
+</script>
+</body>
+</html>

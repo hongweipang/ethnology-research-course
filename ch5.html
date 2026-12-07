@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第五章教学工具｜跨学科视角下的民族问题研究</title>
+<style>
+:root{
+  --paper:#FBF9F4;--card:#FFF;--ink:#22262B;--muted:#616B73;
+  --amber:#A2652A;--amber-d:#7C4A1C;--amber-soft:#F8EBDC;
+  --indigo:#1B3A5C;--indigo-2:#2C5A86;--indigo-soft:#E9F0F7;
+  --gold:#B8893B;--gold-soft:#FAF1DC;
+  --crimson:#9E3D32;--crimson-soft:#FAEBE7;
+  --teal:#2E7D74;--teal-soft:#E3F1EE;
+  --line:#E6DFD4;--shadow:0 6px 22px rgba(27,58,92,.07);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.78;font-size:15px}
+a{color:var(--indigo-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(125deg,#1B3A5C 0%,#A2652A 130%);color:#fff;padding:48px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-100px;width:330px;height:330px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.35;margin:0 0 8px}
+.hero h1 small{display:block;font-size:16px;font-weight:400;opacity:.9;margin-top:8px}
+.hero p{margin:12px 0 18px;max-width:800px;opacity:.94;font-size:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.hero-stats div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 14px;font-size:13px}
+.hero-stats b{font-family:var(--serif);font-size:19px;color:#F6DDB0;margin-right:6px}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:9px 22px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:7px 10px;border-radius:7px;transition:.18s}
+nav a:hover{background:var(--amber-soft);color:var(--amber-d)}
+nav a.active{background:var(--amber);color:#fff}
+.print-btn{margin-left:auto;white-space:nowrap;background:var(--gold);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+section{padding:48px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;border-left:5px solid var(--amber);padding-left:15px}
+.sec-num{font-family:var(--serif);font-size:31px;line-height:1;color:var(--amber);min-width:48px}
+.sec-head h2{font-family:var(--serif);font-size:24px;margin:0 0 3px;color:var(--indigo)}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:21px;margin-bottom:17px}
+.card h3{margin:0 0 12px;font-size:17px;color:var(--indigo);font-family:var(--serif)}
+.card h4{margin:16px 0 7px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+@media(max-width:850px){.grid2,.grid3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--indigo-soft);color:var(--indigo);margin:0 5px 5px 0}
+.tag.a{background:var(--amber-soft);color:var(--amber-d)}
+.tag.g{background:var(--gold-soft);color:#8A6427}
+.tag.r{background:var(--crimson-soft);color:var(--crimson)}
+.tag.t{background:var(--teal-soft);color:var(--teal)}
+.note{background:var(--gold-soft);border-left:4px solid var(--gold);padding:11px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:13px 0}
+.note.r{background:var(--crimson-soft);border-color:var(--crimson)}
+.note.t{background:var(--teal-soft);border-color:var(--teal)}
+.note.a{background:var(--amber-soft);border-color:var(--amber)}
+.small{font-size:12.8px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:11px 0}
+th{background:var(--indigo);color:#fff;text-align:left;padding:9px 11px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#FAF7F2}
+.stage{display:inline-block;background:var(--amber);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-right:5px}
+.vis{width:100%;height:auto;display:block;margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff;overflow:hidden}
+details summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--indigo);list-style:none;display:flex;align-items:center;gap:9px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸";color:var(--gold);font-size:16px;transition:.2s}
+details[open] summary:before{transform:rotate(90deg)}
+details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
+.flip{perspective:900px;height:186px;cursor:pointer;margin:10px 0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:11px;padding:14px;overflow:auto;font-size:13px}
+.flip-f{background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.flip-f b{font-family:var(--serif);font-size:16px;margin-bottom:6px;color:#F6DDB0}
+.flip-b{background:var(--amber-soft);border:1px solid #E2C6A2;transform:rotateY(180deg);color:#5C3A17}
+.flip-b b{color:var(--crimson)}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stepper button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px;color:var(--muted)}
+.stepper button.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.step-panel{display:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:#FAF7F2}
+.step-panel.on{display:block}
+.vote-q{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:14px;margin:11px 0}
+.vote-q p{margin:0 0 9px;font-weight:600}
+.vote-btns{display:flex;gap:9px;flex-wrap:wrap}
+.vote-btns button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 15px;cursor:pointer;font-size:13px}
+.vote-res{display:none;margin-top:10px;background:var(--amber-soft);border-left:3px solid var(--amber);padding:10px 12px;border-radius:0 6px 6px 0;font-size:13px}
+.vote-res.show{display:block}
+.quiz{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
+.quiz p{margin:0 0 8px;font-weight:600;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--indigo-2)}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.ans{display:none;margin-top:8px;font-size:12.5px;background:var(--teal-soft);border-left:3px solid var(--teal);padding:8px 11px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.score{background:var(--indigo);color:#fff;border-radius:10px;padding:13px 17px;margin-top:14px;font-size:14px}
+.score b{font-size:21px;color:#F6DDB0}
+.case{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:9px;padding:14px;background:#fff;margin:11px 0}
+.case h4{margin:0 0 7px;color:var(--amber-d);font-family:var(--serif);font-size:14.5px}
+.criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+@media(max-width:760px){.criteria{grid-template-columns:1fr}}
+.crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+.crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
+.verdict{display:none;margin-top:9px;background:var(--amber-soft);border-radius:8px;padding:10px 12px;font-size:13px}
+.verdict.show{display:block}
+.ws{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;margin:10px 0}
+.ws h4{margin:0 0 8px;color:var(--indigo);font-family:var(--serif)}
+pre{background:#16283C;color:#E8F1F8;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.7;margin:10px 0;font-family:Consolas,"Courier New",monospace}
+.code-wrap{position:relative}
+.copy{position:absolute;right:9px;top:9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer}
+footer{background:var(--indigo);color:#DCE7F0;margin-top:45px;padding:27px 0;font-size:12.5px}
+footer b{color:#F6DDB0}
+@media print{
+ body{background:#fff;font-size:11.5px}
+ nav,.print-btn,.vote-btns,.opts,.crit,.copy{display:none!important}
+ .hero{background:#1B3A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0}
+ section{padding:15px 0;break-inside:avoid}
+ .card,.case,.ws{box-shadow:none;break-inside:avoid}
+ details .body{display:block!important}
+ .flip{height:auto!important;perspective:none!important}
+ .flip-in{transform:none!important;position:static!important}
+ .flip-f,.flip-b{position:static!important;backface-visibility:visible!important;transform:none!important;margin-bottom:6px}
+ .ans,.vote-res,.verdict,.step-panel{display:block!important}
+ pre{background:#F2F4F6;color:#16283C;border:1px solid #ccc}
+ .grid2,.grid3{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">《社会科学研究手册》第五章 · 配套教学工具 · 西藏大学民族学博士研究生</span>
+  <h1>跨学科视角：一条问题，多种工具<small>政治经济学 · 社会学与人类学 · 统计学与大数据 · 学术实践</small></h1>
+  <p>本章把书稿四节内容转化为可直接在课堂上使用的教学组件：授课流程、知识地图、视角工具箱、概念翻转卡、案例实验室、通俗案例、技术路线、随堂测验与四项训练。所有交互无需联网，可打印成讲义。</p>
+  <div class="hero-stats">
+    <div><b>4</b>节内容全覆盖</div>
+    <div><b>8</b>个案例实验室</div>
+    <div><b>12</b>道随堂测验</div>
+    <div><b>9</b>种跨学科工具</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html" style="background:var(--gold);color:#fff;font-weight:700">⌂ 课程首页</a>
+  <a href="#p0">授课总览</a>
+  <a href="#p1">知识地图</a>
+  <a href="#p2">视角工具箱</a>
+  <a href="#p3">概念翻转卡</a>
+  <a href="#p4">文本导读</a>
+  <a href="#p5">案例实验室</a>
+  <a href="#p6">方法组合</a>
+  <a href="#p7">观点投票</a>
+  <a href="#p8">随堂测验</a>
+  <a href="#p9">学术实践</a>
+  <a href="#p10">授课要点</a>
+  <button class="print-btn" onclick="beforePrint();window.print()">打印讲义</button>
+</div></nav>
+
+<!-- P0 -->
+<section id="p0"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>核心任务：让学生明白——同一个民族问题，换个视角就换一套工具，问题不变、方法要匹配。</p></div></div>
+  <div class="card">
+    <h3>教学闭环与产出物</h3>
+    <table>
+      <tr><th>课时</th><th>环节</th><th>工具</th><th>教师动作</th><th>学生产出</th></tr>
+      <tr><td rowspan="5">第1课时<br>三类视角</td><td><span class="stage">导入</span>5′</td><td>观点投票</td><td>抛出"资源越丰富越穷吗"，现场投票</td><td>立场表态</td></tr>
+      <tr><td><span class="stage">讲授</span>25′</td><td>视角工具箱 + 知识地图</td><td>讲政治经济学、人类学、大数据三条路径</td><td>视角对照表</td></tr>
+      <tr><td><span class="stage">辨析</span>20′</td><td>概念翻转卡</td><td>资源诅咒/制度陷阱、嵌入/锁定等六组</td><td>辨析表</td></tr>
+      <tr><td><span class="stage">实操</span>30′</td><td>案例实验室（8个）</td><td>带学生用"三问"判断该用什么视角</td><td>视角判定单</td></tr>
+      <tr><td><span class="stage">收束</span>10′</td><td>方法组合图</td><td>点明"一条问题可叠加多种工具"</td><td>技术路线草图</td></tr>
+      <tr><td rowspan="5">第2课时<br>数字与预测</td><td><span class="stage">讲授</span>20′</td><td>舆情挖掘与人口预测</td><td>讲 SnowNLP→Stata、ARIMA/GM/XGBoost 比较</td><td>技术链条笔记</td></tr>
+      <tr><td><span class="stage">深描</span>25′</td><td>白族扎染 / 壮族歌圩案例</td><td>拆 Q方法+情感分析、符号学+LDA</td><td>案例分析图</td></tr>
+      <tr><td><span class="stage">训练</span>20′</td><td>方法组合与迁移</td><td>SNA、数字民族志、人口预测四训练</td><td>方法选择表</td></tr>
+      <tr><td><span class="stage">检测</span>15′</td><td>随堂测验</td><td>12题自动计分，错题即时讲评</td><td>测验得分</td></tr>
+      <tr><td><span class="stage">延伸</span>10′</td><td>学术实践：选题孵化</td><td>把选题改造成跨学科技术路线</td><td>选题孵化卡</td></tr>
+    </table>
+    <div class="note"><b>课堂纪律：</b>本章最容易上成"工具展览馆"。务必坚持一条：<b>视角服务于问题</b>。每介绍一种工具，都要回答"它让什么看不见的东西变得可见"。</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>教学目标</h3><p class="small"><b>知识：</b>掌握政治经济学、符号学、Q方法、SNA、情感分析、LDA、人口预测的逻辑。<br><b>能力：</b>能为同一问题叠加多种工具，画得出技术路线。<br><b>价值：</b>拒绝"拿着锤子找钉子"的单一视角。</p></div>
+    <div class="card"><h3>课前准备</h3><p class="small">通读书稿第五章；精读《资本论》原始积累、《资本的空间》、格雷马斯行动元模型相关段落；预览本工具的视角工具箱与案例实验室。</p></div>
+    <div class="card"><h3>课后产出</h3><p class="small">一份视角判定单（3个案例）+ 一张技术路线图 + 一份选题孵化卡。三者合一即为本章学习档案，可作为开题报告的方法论部分初稿。</p></div>
+  </div>
+</div></section>
+
+<!-- P1 -->
+<section id="p1"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>知识地图：一图看懂第五章</h2><p>三条视角主线 + 一条实践主线。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1080 470" role="img" aria-label="第五章知识结构图">
+      <rect x="20" y="20" width="1040" height="430" rx="16" fill="#FAF7F2" stroke="#E6DFD4"/>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <text x="540" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#A2652A" font-family="Songti SC,serif">第五章　跨学科视角下的民族问题研究</text>
+        <rect x="45" y="85" width="245" height="335" rx="11" fill="#FAEBE7" stroke="#9E3D32"/>
+        <text x="167" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#7E2E26">第一节　政治经济学</text>
+        <text x="62" y="145" font-size="12.5" fill="#22262B">资源分配与民族经济不平等</text>
+        <text x="78" y="168" font-size="11.5" fill="#616B73">资源诅咒→制度陷阱的转化</text>
+        <text x="78" y="189" font-size="11.5" fill="#616B73">中央/地方·国家资本/社区·身份/表达</text>
+        <text x="62" y="217" font-size="12.5" fill="#22262B">案例：鄂尔多斯悖论</text>
+        <text x="78" y="240" font-size="11.5" fill="#616B73">财政单一·鬼城·失地未致富·生态代价</text>
+        <text x="62" y="268" font-size="12.5" fill="#22262B">模型：资源×制度交互项</text>
+        <text x="78" y="289" font-size="11.5" fill="#616B73">xtreg + margins 调节效应</text>
+        <text x="62" y="317" font-size="12.5" fill="#22262B">社区补偿机制</text>
+        <text x="78" y="340" font-size="11.5" fill="#616B73">达拉特旗资源入股分红</text>
+        <text x="62" y="368" font-size="12.5" fill="#22262B">全球化与产业升级</text>
+        <text x="78" y="391" font-size="11.5" fill="#7E2E26" font-weight="bold">瑞丽直播电商·GVC再嵌入</text>
+
+        <rect x="305" y="85" width="245" height="335" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="427" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">第二节　社会学与人类学</text>
+        <text x="322" y="145" font-size="12.5" fill="#22262B">民族认同的测量与建构</text>
+        <text x="338" y="168" font-size="11.5" fill="#616B73">文化·经济·政治三维模型</text>
+        <text x="338" y="189" font-size="11.5" fill="#616B73">认同张力与互构机制</text>
+        <text x="322" y="217" font-size="12.5" fill="#22262B">案例：白族扎染传承人</text>
+        <text x="338" y="240" font-size="11.5" fill="#616B73">文化传承者/市场主体/政策代表</text>
+        <text x="338" y="261" font-size="11.5" fill="#616B73">Q方法 + 情感分析混合</text>
+        <text x="338" y="282" font-size="11.5" fill="#616B73">三类认同：使命/市场/政策回应</text>
+        <text x="322" y="310" font-size="12.5" fill="#22262B">文化符号学的民族叙事</text>
+        <text x="338" y="333" font-size="11.5" fill="#616B73">索绪尔·列维-斯特劳斯·格雷马斯</text>
+        <text x="338" y="354" font-size="11.5" fill="#616B73">三月三歌圩 + LDA主题建模</text>
+        <text x="338" y="380" font-size="11.5" fill="#1B3A5C" font-weight="bold">从静态标签到动态过程</text>
+
+        <rect x="565" y="85" width="245" height="335" rx="11" fill="#E3F1EE" stroke="#2E7D74"/>
+        <text x="687" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#215E57">第三节　统计学与大数据</text>
+        <text x="582" y="145" font-size="12.5" fill="#22262B">民族舆情情感分析</text>
+        <text x="598" y="168" font-size="11.5" fill="#616B73">微博98,231条→清洗74,836条</text>
+        <text x="598" y="189" font-size="11.5" fill="#616B73">SnowNLP打分 → Stata回归</text>
+        <text x="598" y="210" font-size="11.5" fill="#616B73">EUSI情感指数·时间序列</text>
+        <text x="582" y="238" font-size="12.5" fill="#22262B">网络结构分析 SNA</text>
+        <text x="598" y="261" font-size="11.5" fill="#616B73">nwcommands 中介中心性</text>
+        <text x="598" y="282" font-size="11.5" fill="#616B73">社区划分·意见领袖画像</text>
+        <text x="582" y="310" font-size="12.5" fill="#22262B">民族人口预测模型</text>
+        <text x="598" y="333" font-size="11.5" fill="#616B73">ARIMA / GM(1,1) / XGBoost</text>
+        <text x="598" y="354" font-size="11.5" fill="#616B73">空间异质性·GWR</text>
+        <text x="598" y="380" font-size="11.5" fill="#215E57" font-weight="bold">从描述统计到机制预测干预</text>
+
+        <rect x="825" y="85" width="210" height="335" rx="11" fill="#FAF1DC" stroke="#B8893B"/>
+        <text x="930" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6427">第四节　学术实践</text>
+        <text x="842" y="145" font-size="12.5" fill="#22262B">选题一</text>
+        <text x="858" y="168" font-size="11.5" fill="#616B73">GVC边境产业升级</text>
+        <text x="842" y="196" font-size="12.5" fill="#22262B">选题二</text>
+        <text x="858" y="219" font-size="11.5" fill="#616B73">网络民族叙事传播机制</text>
+        <line x1="842" y1="238" x2="1015" y2="238" stroke="#DDC79A"/>
+        <text x="842" y="264" font-size="12.5" fill="#22262B">四项训练</text>
+        <text x="858" y="287" font-size="11.5" fill="#616B73">SNA结构图谱</text>
+        <text x="858" y="308" font-size="11.5" fill="#616B73">数字民族志</text>
+        <text x="858" y="329" font-size="11.5" fill="#616B73">LDA主题建模</text>
+        <text x="858" y="350" font-size="11.5" fill="#616B73">人口预测编程</text>
+        <text x="858" y="380" font-size="11.5" fill="#8A6427" font-weight="bold">表5-3 文献精读</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- P2 -->
+<section id="p2"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>视角工具箱：九种工具，各看见什么</h2><p>点击看每种工具让什么"看不见的东西"变得可见。</p></div></div>
+  <div class="card">
+    <div class="stepper">
+      <button class="on" data-s="k1">政治经济学</button>
+      <button data-s="k2">全球价值链</button>
+      <button data-s="k3">社会网络分析</button>
+      <button data-s="k4">三维认同模型</button>
+      <button data-s="k5">Q方法</button>
+      <button data-s="k6">结构符号学</button>
+      <button data-s="k7">LDA主题建模</button>
+      <button data-s="k8">情感分析</button>
+      <button data-s="k9">人口预测</button>
+    </div>
+    <div class="step-panel on" id="k1"><h4>让"谁获益、谁埋单"可见</h4><p><b>核心问题：</b>资源不是中性的财富，它的定义权、处置权、收益权被制度性地分配。<b>关键追问：</b>谁有权开发、为谁开发、开发后谁获益？<br><b>三组张力：</b>中央与地方（审批权集中、绩效压力下沉）·国家资本与地方社区（被征用/搬迁/雇佣）·民族身份与利益表达（"制度性静音"）。<br><b>理论转向：</b>不谈"资源诅咒"谈"制度陷阱"——资源本身不决定命运，制度嵌入位置与权力格局才决定。</p></div>
+    <div class="step-panel" id="k2"><h4>让"链上位置"可见</h4><p><b>核心命题：</b>全球生产从"整件制造"转向"环节分工"，核心企业控制设计、品牌、销售，边缘地区被锁定在加工与原料供应。<br><b>三重障碍：</b>技术与认证壁垒·市场接入障碍·组织能力弱化。<br><b>四条路径：</b>前端延伸（品牌设计文化叙事）·制度协同·文化嵌入·节点控制。<br><b>关键区分：</b>嵌入（主动适配、能力提升）vs 锁定（被动接受、长期低端）。</p></div>
+    <div class="step-panel" id="k3"><h4>让"结构位置"可见</h4><p><b>转向：</b>行为不只看资源绝对值，更看网络中的相对位置。<br><b>三阶段：</b>网络建构（节点/边/邻接矩阵）→ 结构测度（度中心性、中介中心性、特征向量中心性、聚类系数）→ 可视化解读（Gephi/UCINET）。<br><span class="small">瑞丽案例：头部少数民族主播度中心性与中介中心性极高，传统工艺作坊依附分销——"星状结构"暴露资源配置不均。</span></p></div>
+    <div class="step-panel" id="k4"><h4>让"认同的多重来源"可见</h4><p><b>三维模型：</b>文化认同（语言服饰节庆的情感归属）·经济认同（民族身份作为资源与机会）·政治认同（制度合法性的主观接受）。<br><b>互构机制：</b>维度间彼此嵌套、形成结构张力；个体在不同情境强化某维、弱化他维，体现策略性。<br><b>范式转型：</b>从"静态标签"到"动态过程"、从"我们是谁"到"我们如何被看见"。</p></div>
+    <div class="step-panel" id="k5"><h4>让"主观结构"可见</h4><p><b>原理：</b>不研究变量关系（R方法），而研究人们对一组陈述的排序行为。<br><b>白族扎染案例：</b>36条陈述、20位传承人、9点强制排序 → PQMethod/Stata因子分析 → 识别三类认同：文化使命型、市场导向型、政策回应型。<br><b>适用：</b>议题高度主观、目标在挖掘群体内差异而非总体代表性。</p></div>
+    <div class="step-panel" id="k6"><h4>让"深层结构"可见</h4><p><b>索绪尔：</b>意义来自差异而非本质（能指/所指）。<b>列维-斯特劳斯：</b>不同社会表面差异巨大，符号组织结构却同构。<b>格雷马斯：</b>行动元模型——主体/客体/赠与者/接受者/助力者/阻力者。<br><b>三月三歌圩：</b>青年男女为主体，配偶与族群认同为客体，祖先传统为赠与者，民族服饰山歌为助力者，外来审美与语言流失为阻力者。<br><b>辨析：</b>深层结构 vs 文化表象；象征性互动 vs 展示性民族性。</p></div>
+    <div class="step-panel" id="k7"><h4>让"海量文本的主题"可见</h4><p><b>流程：</b>语料构建（892条歌词、11.3万字）→ 文本清洗 → jieba分词（自建歌圩词库）→ 停用词剔除 → TF-IDF → LDA主题建模（主题数5）。<br><b>发现：</b>爱情/自然/祖先仍是主干，但"现代性干扰"（直播、手机、游客）与"家族规训"浮现——歌圩正从社区仪式转向表演性文化消费。<br><b>边界：</b>LDA不提供深度语义解释，擅长结构洞察与趋势发现。</p></div>
+    <div class="step-panel" id="k8"><h4>让"情绪温度"可见</h4><p><b>微博民族团结话题：</b>关键词检索 → 98,231条原始 → 清洗后74,836条 → SnowNLP情感打分（0—1）→ CSV导出 → Stata导入回归。<br><b>发现：</b>情感呈双峰分布（0.6—0.8主峰、0.2—0.4次峰），显示情绪两极分化；构建EUSI日度指数，在重要时点明显波动，呈"议题驱动型"响应。<br><b>注意：</b>算法输出的情感分值是近似，需结合语境人工校验。</p></div>
+    <div class="step-panel" id="k9"><h4>让"未来趋势"可见</h4><p><b>三类模型比较：</b>ARIMA（长序列、趋势平稳期、可解释性强）·GM(1,1)（小样本、快速初估、误差较高）·XGBoost（多变量、结构突变期、可解释性弱）。<br><b>原则：</b>多元模型互补、理论—数据双驱、时间—空间融合。<br><b>空间扩展：</b>空间异质性（同为哈萨克族聚居区，阿勒泰与伊犁路径不同）+ GWR/geographically weighted regression 捕捉空间差异。</p></div>
+  </div>
+</div></section>
+
+<!-- P3 -->
+<section id="p3"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>概念翻转卡：六组必辨概念</h2><p>点击卡片翻面看辨析要点。</p></div></div>
+  <div class="grid2">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>资源诅咒 vs 制度陷阱</b>资源多是原罪吗？</div>
+      <div class="flip-b"><b>资源诅咒：</b>西方发展经济学描述资源丰富反而经济停滞、腐败蔓延的现象——但常被批评忽视制度结构、权力分配与历史条件。<br><b>制度陷阱：</b>强调资源管理体制失能与政治安排失衡；审批集中、地方参与不足时，资源再优越也难以转成包容性增长。<br><b>转向：</b>不把资源本身当问题，聚焦它嵌入的治理机制。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>嵌入 vs 锁定</b>参与全球价值链就一定好吗？</div>
+      <div class="flip-b"><b>嵌入：</b>地方主体与全球网络中的技术标准、制度规范、文化逻辑形成稳定联系，通过制度适应与功能升级获得更大价值份额。<br><b>锁定：</b>被动接受既定规则，长期停留在加工装配、初级原料供给，伴随资本依附与功能边缘化。<br><b>警示：</b>缺乏制度协同与创新机制时，"嵌入"极易滑向"锁定"。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>文化商品化 vs 文化空心化</b>卖文化等于毁文化吗？</div>
+      <div class="flip-b"><b>文化商品化：</b>通过创意设计、平台传播、消费符号再造，把传统文化元素转化为有市场价值的产品形态。<br><b>文化空心化：</b>脱离文化主体参与，忽略内涵与社会功能，文化被简化为表演工具与视觉符号，在认同体系中的功能退化。<br><b>要点：</b>必须构建"文化再生产机制"，维护传承者主体地位。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>民族身份资源化 vs 文化商品化</b>一个是身份，一个是内容</div>
+      <div class="flip-b"><b>身份资源化：</b>把民族身份作为获取资源、参与制度、融入市场的策略工具——以"身份"为操作对象，是主体性策略（如用"白族"身份申请非遗补助）。<br><b>文化商品化：</b>把文化表现形式包装定价投入市场——以"文化"为对象，是客体化过程（如扎染作品进电商）。<br><b>关系：</b>现实中二者交织：身份资源化推动文化市场化，文化商品化反向塑造身份表达。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>深层结构 vs 文化表象</b>看节日，还是看节日背后的语法？</div>
+      <div class="flip-b"><b>深层结构：</b>文化行为背后潜藏的普遍模式与关系网络，如对歌"男女应答"结构体现的性别秩序。<br><b>文化表象：</b>这些结构在特定时空的具体体现——服饰、仪式、节庆语言。<br><b>要求：</b>理解不能止于表象，要揭示潜在结构逻辑，避免把传统"物化"为静态民俗。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>象征性互动 vs 展示性民族性</b>自己认同，还是表演给别人看？</div>
+      <div class="flip-b"><b>象征性互动：</b>文化表达在日常社会关系中的嵌入性，群体成员通过符号协商与再造身份——立足内部秩序建构。<br><b>展示性民族性：</b>外部凝视下对民族身份的选择性重演与符号化呈现，常见于旅游演艺、网络直播——受外部符号期待驱动，有文化异化风险。<br><b>关键：</b>谁拥有文化解释权，谁决定何为"正统"。</div>
+    </div></div>
+  </div>
+  <div class="note"><b>翻转卡使用法：</b>教师逐张投影正面，请学生说出区别，再点击翻面。</div>
+</div></section>
+
+<!-- P4 -->
+<section id="p4"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>核心文本导读地图</h2><p>每个跨学科视角背后的理论源头。</p></div></div>
+  <div class="card"><table>
+    <tr><th>文本</th><th>作者/年代</th><th>核心命题</th><th>课堂用法</th></tr>
+    <tr><td>《资本论》第一卷</td><td>马克思 1867</td><td>剩余价值生产、生产资料集中；圈地运动揭示国家暴力与资本协同私有化公共资源</td><td>讲"合法剥夺"的制度逻辑</td></tr>
+    <tr><td>《资本的空间》</td><td>哈维 2001</td><td>"空间修复"——资本通过重组空间关系解决积累危机</td><td>讲资源型地区的空间分化</td></tr>
+    <tr><td>《全球城市》</td><td>萨森 1991</td><td>"系统性边缘化"——边缘区域沦为资源供给地与劳动输出地</td><td>讲GVC中心—边缘结构</td></tr>
+    <tr><td>《普通语言学教程》</td><td>索绪尔 1916</td><td>能指/所指；意义来源于差异而非本质</td><td>讲文化符号的结构分析</td></tr>
+    <tr><td>《野性的思维》</td><td>列维-斯特劳斯 1962</td><td>"野性思维"非原始非理性；不同社会文化系统存在结构同构性</td><td>讲跨文化比较的结构基础</td></tr>
+    <tr><td>《叙事语法》</td><td>格雷马斯 1970</td><td>行动元模型：主体/客体/赠与者/接受者/助力者/阻力者</td><td>讲三月三歌圩建模</td></tr>
+    <tr><td>《哥达纲领批判》《致库格曼书信》</td><td>马克思</td><td>"人不是抽象物"；认同由具体社会关系塑造</td><td>讲认同的实践性与历史性</td></tr>
+  </table></div>
+  <div class="note t"><b>教学提示：</b>跨学科最容易变成"名词拼盘"。建议做一张"视角—核心问题—工具"三列表，每学一个工具就填一行，期末自然形成方法索引。</div>
+</div></section>
+
+<!-- P5 -->
+<section id="p5"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>案例实验室：给问题选视角</h2><p>先把每个案例的三问点选一遍，再点"查看解析"对照。判断依据比答案更重要。</p></div></div>
+
+  <div class="card">
+    <h3>判断工具：选视角的三个问题</h3>
+    <div class="grid3">
+      <div><span class="tag a">问题一</span><p class="small"><b>现象的表层是什么？</b>是资源流动、身份表达，还是文本与数据？</p></div>
+      <div><span class="tag a">问题二</span><p class="small"><b>想看见什么隐藏结构？</b>权力关系→政治经济学；意义结构→符号学；关系网络→SNA。</p></div>
+      <div><span class="tag a">问题三</span><p class="small"><b>需要什么证据？</b>访谈→质性；文本→LDA/情感；面板→计量；组合→混合。</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例一 · 鄂尔多斯的"中国迪拜"</h3><div class="case">
+      <h4>一句话故事：鄂尔多斯地下全是煤。2000到2011年GDP年均增速超20%，2011年人均GDP一度超过北京上海。可煤价一跌，财政赤字激增，新城成了"鬼城"，牧民失了草场又进不了煤矿核心岗位。</h4>
+      <p class="small">书稿没有停在经济数据上，而是追问：国家掌握审批、资本获得收益、社区承担代价——这三条线怎么缠在一起？</p>
+      <div class="criteria" data-case="c1"><div class="crit" data-v="y">① 政治经济学？</div><div class="crit" data-v="p">② 计量模型？</div><div class="crit" data-v="y">③ 社区补偿？</div></div>
+      <button onclick="showVerdict('c1')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c1"><b>书稿做法：政治经济学 + 面板模型双轨。</b>理论上拆三组张力（中央/地方、国家资本/社区、身份/表达）；实证上用 <code>Inequality = α + β1 Resource + β2 Institution + β3 Resource×Institution + ...</code>，检验制度质量的调节作用。结果：资源依赖显著推高不平等，制度质量负向影响，交互项显著为负——<b>好制度能缓解资源依赖的放大效应</b>。出路是达拉特旗"资源入股、按股分红"的社区股权合作模式：社区从"受损者"变成"参与者、受益者"。</div>
+    </div></div>
+
+    <div class="card"><h3>案例二 · 瑞丽直播电商</h3><div class="case">
+      <h4>一句话故事：瑞丽原本做珠宝玉石加工和边贸，链条短、附加值低。2019年后抖音快手进来，到2022年底注册电商企业超4600家、年交易额158亿元，直播占62%。主播穿着傣族服饰，把景颇织锦、缅甸玉石讲成"文化故事"——带民族元素的商品客单价高出34.5%。</h4>
+      <p class="small">可书稿也提醒：这是"被看见的民族性"，平台算法决定谁能被看见。</p>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① GVC理论？</div><div class="crit" data-v="y">② SNA？</div><div class="crit" data-v="y">③ 平台治理批判？</div></div>
+      <button onclick="showVerdict('c2')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c2"><b>书稿做法：四层叠加。</b>① GVC看"再嵌入"：从要素嵌入走向功能嵌入（设计、品牌、平台治理）；② SNA看结构位置：头部主播是度中心性与中介中心性极高的"网络核心"，作坊依附分销；③ 平台治理批判：算法排序、流量分发构建新的经济—文化统治结构；④ 制度转向：边境数字经济试验区、地理标志、自主平台、跨境协同。<b>核心警示：</b>文化商品化可能滑向文化空心化，"降门槛"也可能变成新依附。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例三 · 白族扎染传承人</h3><div class="case">
+      <h4>一句话故事：大理喜洲的20位白族扎染传承人，年长的坚持植物染料说"祖宗留下的规矩"，中青年的学设计、做直播、讲品牌。同一个人，既是文化传承者，又是市场主体，还是拿补贴的"非遗代表"。</h4>
+      <p class="small">书稿用Q方法让他们给36条陈述强制排序，再用情感分析读访谈文本的情绪温度。</p>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="y">① Q方法？</div><div class="crit" data-v="y">② 情感分析？</div><div class="crit" data-v="y">③ 三维认同？</div></div>
+      <button onclick="showVerdict('c3')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c3"><b>书稿做法：混合方法识别认同类型。</b>36条陈述 + 20人9点强制排序 + 因子分析 → 三类：文化使命型（强调技艺神圣性、弱化市场）、市场导向型（身份是品牌资本）、政策回应型（认同来自制度认可）。情感分析补充：使命型谈族群历史时情绪最饱满，政策回应型谈认证补助时情绪波动显著。<b>结论：</b>认同不只是认知判断，更是情感动员过程。</div>
+    </div></div>
+
+    <div class="card"><h3>案例四 · 壮族"三月三"歌圩</h3><div class="case">
+      <h4>一句话故事：壮族三月三被叫"情人节"，青年男女在歌坡上自由对歌。可书稿问的是：为什么对歌有固定顺序？为什么男性主动、女性设问拒答？为什么香包既是信物又是身份交换的媒介？</h4>
+      <p class="small">用格雷马斯行动元模型拆结构，再用LDA从892条歌词里读趋势。</p>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="y">① 符号学？</div><div class="crit" data-v="y">② LDA？</div><div class="crit" data-v="p">③ 文化再生产？</div></div>
+      <button onclick="showVerdict('c4')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c4"><b>书稿做法：结构符号学 + 数字人文。</b>行动元模型：青年男女=主体，配偶与族群认同=客体，祖先传统=赠与者，服饰山歌=助力者，外来审美与语言流失=阻力者。时间结构是"准备—聚集—告别"，对应"分离—过渡—聚合"礼仪三段论。LDA跑出5主题：爱情/自然/祖先仍是主干，但"直播、手机、游客"的现代性干扰主题增势明显。<b>教学点：</b>结构解释"为什么这样"，LDA发现"正在怎么变"。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例五 · 微博"民族团结"舆情</h3><div class="case">
+      <h4>一句话故事：2020—2023年微博上带"民族团结""民族关系"等关键词的帖子，原始抓了98,231条，清洗后剩74,836条。情感打分后发现分布是两个峰——一边很积极，一边很消极，中间少。</h4>
+      <p class="small">书稿不止描述情绪，还追情绪怎么传播、谁在带节奏。</p>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① SnowNLP？</div><div class="crit" data-v="y">② SNA？</div><div class="crit" data-v="y">③ EUSI指数？</div></div>
+      <button onclick="showVerdict('c5')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c5"><b>书稿做法：Python + Stata 跨工具链。</b>SnowNLP情感打分 → CSV → Stata <code>import delimited</code>、<code>reg sentiment_score i.user_type i.region text_length</code> → 按日均值构建EUSI指数、<code>tsline</code>看趋势。SNA用nwcommands查中介中心性：认证媒体与政府号是"议题设置"节点，高活跃普通用户是"议题放大器"。<b>发现：</b>情感呈"议题驱动型"响应，在宣传月、涉疆报道、边境事件时明显波动；传播呈"多中心扩散"。</div>
+    </div></div>
+
+    <div class="card"><h3>案例六 · 新疆维吾尔族人口预测</h3><div class="case">
+      <h4>一句话故事：手里有1982—2020年新疆维吾尔族人口数据。要预测未来，是用经典时间序列、小样本灰色模型，还是机器学习？书稿把三个模型放上擂台。</h4>
+      <p class="small">结论不是"谁最先进"，而是"什么数据条件用什么模型"。</p>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="p">① ARIMA？</div><div class="crit" data-v="p">② GM(1,1)？</div><div class="crit" data-v="y">③ XGBoost？</div></div>
+      <button onclick="showVerdict('c6')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c6"><b>书稿做法：多元模型互补。</b>ARIMA（<code>dfuller</code>平稳性检验、一阶差分、arima(1,1,1)）中短期拟合好，但临界年份波动大、识别不了政策冲击；GM(1,1)累加生成降波动，小样本稳定但反应迟缓；XGBoost多变量非线性，政策干预频繁时表现最佳但可解释性弱。<b>空间扩展：</b>考虑到阿勒泰与伊犁虽同为哈萨克族聚居区却路径不同，用GWR/空间滞后捕捉空间异质性。<b>教学点：</b>模型选择是权衡，不是追新。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例七 · 资源调节效应的机制识别</h3><div class="case">
+      <h4>一句话故事：同样靠资源吃饭，有的地方越挖越不平等，有的地方却把收益转成公共服务。差别在哪？书稿把"制度质量"放进模型当调节变量。</h4>
+      <p class="small">交互项 Resource×Institution 显著为负，说明好制度能缓解资源依赖的放大效应。</p>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="y">① 交互项？</div><div class="crit" data-v="y">② margins图？</div><div class="crit" data-v="y">③ 机制解释？</div></div>
+      <button onclick="showVerdict('c7')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c7"><b>书稿做法：stata命令链。</b><code>gen res_inst = resource_share * institution_index</code> → <code>xtset regionid year</code> → <code>xtreg inequality_index resource_share institution_index res_inst ..., fe vce(cluster regionid)</code> → <code>margins, dydx(resource_share) at(institution_index=(0.2(0.2)0.8))</code> + <code>marginsplot</code>。<b>机制：</b>政策透明增强收益公共性、居民参与提升谈判权、法治遏制寻租。<b>提醒：</b>调节效应不等于因果，仍需讨论制度变量的内生性。</div>
+    </div></div>
+
+    <div class="card"><h3>案例八 · 边境产业升级的四条路径</h3><div class="case">
+      <h4>一句话故事：瑞丽做跨境电商做成了，可另一个西部内陆民族地区也有非遗和工艺，却只停留在"文化展演"，形不成商业闭环。差在哪？</h4>
+      <p class="small">书稿总结四个条件：口岸区位+政策特殊性、文化资源的视觉叙事力、平台主动嫁接、地方政府制度保障。</p>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="y">① GVC四路径？</div><div class="crit" data-v="y">② 案例比较？</div><div class="crit" data-v="y">③ 再嵌入？</div></div>
+      <button onclick="showVerdict('c8')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c8"><b>书稿做法：全球嵌入与本地再造的双向构图。</b>GVC四路径：产品升级、工艺升级、职能升级、链际升级。三转向：从生产参与到价值攫取、从成本导向到文化导向、从政策输入到制度创新。最终目标是"区域文化经济体"再定位——建立民族特色文化数字经济示范区、拓展文化经济走廊、争取平台规则话语空间。<b>关键：</b>瑞丽经验有特殊性，不能简单复制；"双重融合"才是方向。</div>
+    </div></div>
+  </div>
+  <div class="note r"><b>教学提醒：</b>视角判定不追求"唯一正确答案"。重点看学生能否说出<b>这个工具让什么变得可见</b>——说得出，就真的理解了；说不出，就只是记住了名词。</div>
+</div></section>
+
+<!-- P6 -->
+<section id="p6"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06</div><div><h2>方法组合：同一问题的三层叠加</h2><p>跨学科不是换工具，是给同一个问题加层。</p></div></div>
+  <div class="card">
+    <h3>组合示范：研究"民族文化的数字转化"</h3>
+    <svg class="vis" viewBox="0 0 1060 300" role="img" aria-label="跨学科方法组合图">
+      <defs><marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#A2652A"/></marker></defs>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <rect x="25" y="60" width="230" height="175" rx="11" fill="#FAEBE7" stroke="#9E3D32" stroke-width="2"/>
+        <text x="140" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#7E2E26" font-family="Songti SC,serif">第一层 · 结构</text>
+        <text x="140" y="124" text-anchor="middle" font-size="12" fill="#22262B">谁掌握资源与规则？</text>
+        <text x="140" y="150" text-anchor="middle" font-size="11.5" fill="#616B73">政治经济学：产权·审批·收益</text>
+        <text x="140" y="174" text-anchor="middle" font-size="11.5" fill="#616B73">GVC：嵌入还是锁定</text>
+        <text x="140" y="198" text-anchor="middle" font-size="11.5" fill="#616B73">SNA：谁在网络的中心</text>
+        <rect x="295" y="60" width="230" height="175" rx="11" fill="#E9F0F7" stroke="#2C5A86" stroke-width="2"/>
+        <text x="410" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C" font-family="Songti SC,serif">第二层 · 意义</text>
+        <text x="410" y="124" text-anchor="middle" font-size="12" fill="#22262B">文化被讲成了什么？</text>
+        <text x="410" y="150" text-anchor="middle" font-size="11.5" fill="#616B73">符号学：行动元与深层结构</text>
+        <text x="410" y="174" text-anchor="middle" font-size="11.5" fill="#616B73">LDA：主题及其演化</text>
+        <text x="410" y="198" text-anchor="middle" font-size="11.5" fill="#616B73">Q方法：认同类型</text>
+        <rect x="565" y="60" width="230" height="175" rx="11" fill="#E3F1EE" stroke="#2E7D74" stroke-width="2"/>
+        <text x="680" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#215E57" font-family="Songti SC,serif">第三层 · 情绪与趋势</text>
+        <text x="680" y="124" text-anchor="middle" font-size="12" fill="#22262B">公众怎么感受？未来如何？</text>
+        <text x="680" y="150" text-anchor="middle" font-size="11.5" fill="#616B73">情感分析：EUSI指数</text>
+        <text x="680" y="174" text-anchor="middle" font-size="11.5" fill="#616B73">传播网络：意见领袖</text>
+        <text x="680" y="198" text-anchor="middle" font-size="11.5" fill="#616B73">预测模型：ARIMA/GM/XGBoost</text>
+        <rect x="835" y="60" width="200" height="175" rx="11" fill="#FAF1DC" stroke="#B8893B" stroke-width="2"/>
+        <text x="935" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6427" font-family="Songti SC,serif">产出</text>
+        <text x="935" y="126" text-anchor="middle" font-size="12" fill="#22262B">既见结构，又见意义</text>
+        <text x="935" y="154" text-anchor="middle" font-size="12" fill="#22262B">既见当下，又见趋势</text>
+        <text x="935" y="190" text-anchor="middle" font-size="11.5" fill="#8A6427">可迁移的技术路线</text>
+        <path d="M258 148 L290 148" stroke="#A2652A" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M528 148 L560 148" stroke="#A2652A" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M798 148 L830 148" stroke="#A2652A" stroke-width="2.5" marker-end="url(#arw)"/>
+        <text x="530" y="275" text-anchor="middle" font-size="14" font-weight="bold" fill="#A2652A" font-family="Songti SC,serif">证据互相校验，而不是互相替代</text>
+      </g>
+    </svg>
+    <div class="note a"><b>课堂练习：</b>请学生用"结构—意义—趋势"三层，为自己的选题画一张方法组合图。教师检查标准：每层是否说明"解决什么问题、产出什么证据"。</div>
+  </div>
+</div></section>
+
+<!-- P7 -->
+<section id="p7"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>观点投票：先亮立场，再看解析</h2><p>用于课堂导入或中途唤醒。</p></div></div>
+  <div class="card">
+    <div class="vote-q"><p>① 资源越丰富，地区发展越差——"资源诅咒"是铁律。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>书稿立场：不同意。</b>书稿推动"资源诅咒"向"制度陷阱"的转化：资源本身不决定命运，决定命运的是制度嵌入位置与权力配置格局。鄂尔多斯与达拉特旗的对照正说明——制度设计能把"受损者"变成"受益者"。</div></div>
+    <div class="vote-q"><p>② 民族文化进入市场，必然导致文化空心化。</p><div class="vote-btns"><button onclick="vote(this,'v2',false)">同意</button><button onclick="vote(this,'v2',true)">不同意</button></div><div class="vote-res" id="v2"><b>书稿立场：不同意。</b>商品化有空心化风险，但不是必然。瑞丽案例中民族元素商品客单价高出34.5%，说明文化可以是价值溢价机制。关键在于是否建立"文化再生产机制"、维护传承者主体地位。</div></div>
+    <div class="vote-q"><p>③ 情感分析输出的分数就是真实的公众态度。</p><div class="vote-btns"><button onclick="vote(this,'v3',false)">同意</button><button onclick="vote(this,'v3',true)">不同意</button></div><div class="vote-res" id="v3"><b>书稿立场：不同意。</b>SnowNLP输出的是基于朴素贝叶斯模型的近似分值，需要结合语境人工校验、自定义词典调优。书稿将其与访谈、SNA交叉验证，而非单独作为结论。</div></div>
+    <div class="vote-q"><p>④ 预测模型越复杂越好，XGBoost一定优于ARIMA。</p><div class="vote-btns"><button onclick="vote(this,'v4',false)">同意</button><button onclick="vote(this,'v4',true)">不同意</button></div><div class="vote-res" id="v4"><b>书稿立场：不同意。</b>三种模型各有适用场景：ARIMA适合趋势平稳的长序列、可解释性强；GM(1,1)适合小样本快速初估；XGBoost在多变量、结构突变期表现更佳但可解释性弱。原则是"多元模型互补"。</div></div>
+  </div>
+</div></section>
+
+<!-- P8 -->
+<section id="p8"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>随堂测验：12题自动计分</h2><p>点击选项即时反馈。</p></div></div>
+  <div class="card" id="quizbox"></div>
+  <div class="score" id="qscore">已答 0 / 12　得分 0</div>
+</div></section>
+
+<!-- P9 -->
+<section id="p9"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">09</div><div><h2>学术实践：跨学科选题与四项训练</h2><p>书稿第四节给出两个选题与四项训练，这里改造成可直接填写的孵化卡。</p></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>选题孵化卡 A · GVC与边境产业升级</h3>
+      <p><span class="tag">背景</span>边境民族自治州在"一带一路"与"兴边富民"背景下成为跨境电商节点，却多处于低附加值环节。</p>
+      <p><span class="tag">理论</span>产业链升级四路径（产品/工艺/职能/链际）+ 区域嵌入理论。</p>
+      <p><span class="tag">路线</span>案例比较（瑞丽vs珲春）→ SNA识别平台型企业网络嵌入 → "GVC嵌入度–本地就业吸纳率–产业乘数效应"三维模型。</p>
+      <div class="note"><b>西藏大学适配：</b>可迁移到涉藏地区的文旅、非遗、特色农牧产品电商，考察"文化标识型品牌"如何形成又如何避免空心化。</div>
+    </div>
+    <div class="card">
+      <h3>选题孵化卡 B · 网络民族叙事的传播机制</h3>
+      <p><span class="tag">背景</span>民族文化从线下传承转向"平台化—流量化—符号化"，青年用户与算法共同参与再生产。</p>
+      <p><span class="tag">理论</span>象征互动主义 + 媒介事件 + 阿帕杜莱景观理论 + 霍尔身份政治。</p>
+      <p><span class="tag">路线</span>200条以上抖音/B站视频 + 高互动评论 → NVivo开放编码 → Python情感分析与LDA → 比较官方与用户内容的叙事张力。</p>
+      <div class="note t"><b>西藏大学适配：</b>可聚焦涉藏短视频中的"文化骄傲/猎奇凝视/家乡感"叙事类型，分析"底层认同建构"与"上层文化输出"的差异。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>训练一 · 社会网络分析与边境组织结构图谱</h3>
+    <p><span class="tag a">目标</span>掌握节点、边、密度、中心性，用UCINET/Gephi建模，识别关键节点与治理瓶颈。</p>
+    <p><b>流程：</b>构建节点—关系矩阵 → 导入UCINET/Gephi → 计算度数中心性、中介中心性、模块度 → 输出图谱与结构解释。</p>
+    <p class="small"><b>案例：</b>中缅边境某州10个行政村、3个电商基地、2个政府平台组成合作网络，发现两个村寨是"中介桥梁"，应在这些节点强化培训与引导。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练二 · 数字民族志与抖音符号互动记录</h3>
+    <p><span class="tag a">目标</span>训练"网络空间田野"的观察与记录能力。</p>
+    <p><b>流程：</b>选题与平台定位 → 记录推荐机制（点赞/浏览/推流排名）→ 截取前100条弹幕评论 → 保存互动时间轴 → 开放编码（认同表达/娱乐观看/他者化）。</p>
+    <p class="small"><b>案例：</b>彝族火把节短视频传播中，发现"民族文化=视觉奇观"的符号重构，以及"猎奇—民族美学—文化消费"的参与路径。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练三 · LDA主题建模与数字人文</h3>
+    <p><span class="tag a">目标</span>从海量非结构化文本中发现结构洞察与趋势。</p>
+    <p><b>流程：</b>语料构建 → 文本清洗 → jieba分词（自建词库）→ 停用词剔除 → TF-IDF矩阵 → LDA主题建模 → pyLDAvis可视化。</p>
+    <p class="small"><b>可迁移：</b>节日祝词、朋友圈节日留言、抖音话题评论——形成"符号—话语—数据"三位一体的文化分析策略。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练四 · 民族人口预测编程与比较</h3>
+    <p><span class="tag a">目标</span>掌握数据整理、模型建构比较、空间预测与政策模拟四项能力。</p>
+    <div class="code-wrap"><button class="copy">复制</button><pre>import excel "xinjiang_population_data.xlsx", firstrow clear
+rename 年份 year
+rename 维吾尔族人口 uygur_pop
+gen log_pop = log(uygur_pop)
+tsset year
+import excel "uygur_population.xlsx", firstrow clear
+gen year = yq(year, 1)
+tsset year
+dfuller population, lags(1)
+gen d_population = D.population
+arima population, arima(1,1,1)
+predict arima_fitted, xb
+tsappend, add(8)
+tsline population arima_fitted</pre></div>
+    <p class="small"><b>报告结构：</b>研究背景与问题界定 → 模型选择与技术路径 → 预测结果与误差分析 → 空间分布变化 → 政策启示与建议。</p>
+  </div>
+
+  <div class="card">
+    <h3>经典文献精读清单（书稿表5-3）</h3>
+    <table><tr><th>序号</th><th>文献标题</th><th>作者</th><th>刊物</th><th>年份/期</th></tr>
+    <tr><td>1</td><td>全球价值链嵌入与民族地区跨境电商发展路径</td><td>陈建兵</td><td>《民族研究》</td><td>2023年第2期</td></tr>
+    <tr><td>2</td><td>民族叙事的数字传播机制研究</td><td>王晓芳</td><td>《民族艺术研究》</td><td>2022年第4期</td></tr>
+    <tr><td>3</td><td>数字民族志的理论基础与方法革新</td><td>刘筱雅</td><td>《社会学研究》</td><td>2021年第6期</td></tr>
+    <tr><td>4</td><td>社会网络分析在边疆民族治理中的应用评估</td><td>吴强</td><td>《西南民族大学学报》</td><td>2020年第6期</td></tr>
+    </table>
+    <div class="note"><b>精读要求：</b>每篇文献写一张"三句话卡片"——① 借用了哪个学科的工具？② 解决了民族研究的什么问题？③ 可以支撑我技术路线的哪一层？</div>
+  </div>
+</div></section>
+
+<!-- P10 -->
+<section id="p10"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>授课要点与常见误解纠偏</h2><p>各环节的讲授要点 + 学生最易出错的六个点。</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>授课要点</h3>
+      <details open><summary>开场：为什么要跨学科</summary><div class="body">因为一个问题往往同时是经济的、意义的、情绪的。本章不是工具展览，而是训练"给同一个问题加层"：结构层看权力，意义层看符号，趋势层看数据与预测。判断学到没有，看学生能否画出自己的三层方法组合图。</div></details>
+      <details><summary>讲资源诅咒时</summary><div class="body">关键不是否定资源禀赋，而是把"资源诅咒"转化为"制度陷阱"。<b>资源本身不决定命运，制度嵌入位置与权力配置才决定。</b>鄂尔多斯是反面样本，达拉特旗股权合作是正面样本——同一片煤田，不同制度安排，结果不同。</div></details>
+      <details><summary>讲GVC时</summary><div class="body">重点讲"嵌入"与"锁定"的一线之隔。瑞丽的成功有四个特殊条件，不能简单复制。<b>平台既降门槛，也制造新依附</b>——"被看见的民族性"要警惕文化工具化与表演化。</div></details>
+      <details><summary>讲白族扎染与歌圩时</summary><div class="body">两个案例都是"质性+量化"的组合：Q方法识别认同类型，情感分析补情绪温度；行动元模型拆结构，LDA看变迁。<b>结构是解释"为什么这样"，主题模型是发现"正在怎么变"</b>——两者不可互相替代。</div></details>
+      <details><summary>讲舆情与预测时</summary><div class="body">情感分值、预测结果都是模型输出，不是事实本身。SnowNLP需语境校验；三个预测模型各有适用边界。结论要写成"在这个模型与假设下……"，而不是"数据表明必然……"。</div></details>
+      <details><summary>结课：给博士生的三句话</summary><div class="body">① 工具没有高低，只有匹配不匹配。② 跨学科不是堆方法，是让多层证据互相校验。③ 研究西藏，要警惕把鲜活经验压成别人框架里的一个变量。</div></details>
+    </div>
+    <div class="card"><h3>六个常见误解纠偏</h3>
+      <table><tr><th>误解</th><th>纠偏</th></tr>
+      <tr><td>资源诅咒是铁律</td><td>关键是制度陷阱：同样的资源，不同制度安排结果不同</td></tr>
+      <tr><td>嵌入全球价值链就是发展</td><td>嵌入可能滑向锁定；要区分要素嵌入与功能嵌入</td></tr>
+      <tr><td>文化商品化必然毁文化</td><td>有空心化风险，但建立再生产机制可实现"美美与共"</td></tr>
+      <tr><td>民族认同是稳定标签</td><td>是文化/经济/政治三维动态互构的策略性过程</td></tr>
+      <tr><td>情感分值等于真实态度</td><td>是模型近似输出，需语境校验与多源互证</td></tr>
+      <tr><td>预测模型越复杂越好</td><td>ARIMA/GM/XGBoost各有适用场景，原则是多元互补</td></tr>
+      </table>
+      <div class="note r"><b>板书建议：</b>黑板只写三行——① "结构·意义·趋势" ② "让什么变得可见" ③ "证据互校，不互相替代"。其余用投影。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>学生任务单</h3>
+    <div class="ws"><h4>任务一 · 视角判定单（30分）</h4><p class="small">从"案例实验室"任选3个案例，写出应选视角、该工具让什么变得可见、书稿依据。只写工具名不给分。</p></div>
+    <div class="ws"><h4>任务二 · 三层方法组合图（30分）</h4><p class="small">为自己的选题画"结构—意义—趋势"三层图，每层写明研究问题、工具、产出证据。</p></div>
+    <div class="ws"><h4>任务三 · 选题孵化卡（40分）</h4><p class="small">从两个推荐选题中选一个，结合西藏大学民族学博士培养方向，写出：① 研究对象 ② 核心问题（含理论张力）③ 三层方法组合 ④ 数据来源 ⑤ 预期贡献与边界。</p></div>
+    <div class="note t"><b>评分要点：</b>不看工具是否"高级"，看问题—工具是否匹配、多层证据是否互校、是否说明方法边界。</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>《社会科学研究手册》第五章教学工具 · 西藏大学民族学博士研究生</b><br>
+  内容依据：书稿第五章正文、表5-1（歌圩行动元）、表5-2（LDA主题）、表5-3（模型性能比较）、文献精读清单。
+</div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.stepper button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.stepper button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.querySelectorAll('.step-panel').forEach(function(p){p.classList.remove('on')});
+    var el=document.getElementById(b.getAttribute('data-s'));if(el)el.classList.add('on');
+  })});
+  document.querySelectorAll('.crit').forEach(function(c){c.addEventListener('click',function(){
+    var st=['','y','n','p'],i=st.indexOf(c.dataset.cur||'');i=(i+1)%4;c.dataset.cur=st[i];
+    c.classList.remove('y','n','p');if(st[i])c.classList.add(st[i]);
+  })});
+  window.showVerdict=function(id){var el=document.getElementById(id);if(el)el.classList.add('show')};
+  window.vote=function(btn,id){var box=btn.closest('.vote-q');
+    box.querySelectorAll('.vote-btns button').forEach(function(x){x.style.background='#fff';x.style.color=''});
+    btn.style.background='var(--amber)';btn.style.color='#fff';
+    var res=document.getElementById(id);if(res)res.classList.add('show');
+  };
+  document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){
+    var code=btn.parentElement.querySelector('pre').innerText;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(function(){flash(btn,'已复制')})}
+    else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');flash(btn,'已复制')}catch(e){flash(btn,'请手动复制')}document.body.removeChild(ta)}
+  })});
+  function flash(btn,text){var old=btn.textContent;btn.textContent=text;setTimeout(function(){btn.textContent=old},1400)}
+  var Q=[
+   {q:'1. 书稿对"资源诅咒"的批判性转化强调？',o:['资源本身是原罪','制度质量与权力配置才是关键','应放弃资源开发',' GDP增速决定一切'],a:1,e:'资源不决定命运，决定命运的是资源所处的制度嵌入位置与权力配置格局。'},
+   {q:'2. 鄂尔多斯案例中的"鬼城"指的是？',o:['人口过多的城市','住房供给远超人口需求的新城','煤炭枯竭的城市','旅游城市'],a:1,e:'资源型城市"增长幻境"下大规模建新城，康巴什新区房屋供给远超需求。'},
+   {q:'3. 资源依赖与不平等模型中的交互项用于检验？',o:['资源的主效应','制度质量的调节效应','时间趋势','随机误差'],a:1,e:'Resource×Institution 系数显著为负，说明制度质量高时资源依赖的放大效应被缓解。'},
+   {q:'4. GVC理论中"锁定"指的是？',o:['主动获得高附加值环节','长期滞留低端、资本依附','建立自主平台','完成品牌升级'],a:1,e:'锁定是被动接受既定规则、停留在加工装配与原料供给，伴随路径依赖与功能边缘化。'},
+   {q:'5. 社会网络分析中"中介中心性"衡量？',o:['节点连接数量','节点作为桥梁的作用','邻居的影响力','网络密度'],a:1,e:'中介中心性高的节点处于其他节点通信路径上，是资源与信息的"桥梁"与"瓶颈"。'},
+   {q:'6. 白族扎染传承人的三类认同是？',o:['传统/现代/后现代','文化使命型/市场导向型/政策回应型','城市/乡村/边疆','老年/中年/青年'],a:1,e:'Q方法识别出的三类：文化使命型、市场导向型、政策回应型。'},
+   {q:'7. 格雷马斯行动元模型中的"助力者"在歌圩案例中对应？',o:['青年男女','祖先神灵','民族服饰与山歌','外来文化冲击'],a:2,e:'主体=青年男女，客体=配偶与认同，赠与者=祖先传统，助力者=服饰山歌，阻力者=外来审美与语言流失。'},
+   {q:'8. LDA主题建模在三月三歌词分析中的主要发现是？',o:['爱情主题已消失','现代性干扰与家族规训主题浮现','歌词全是政治叙事','主题之间高度重叠'],a:1,e:'爱情/自然/祖先仍是主干，但"直播、手机、游客"的现代性干扰主题增势明显。'},
+   {q:'9. 微博民族团结话题情感分布呈？',o:['单峰正态分布','双峰结构','完全均匀分布','无任何规律'],a:1,e:'主峰0.6—0.8、次峰0.2—0.4，显示情绪两极分化。'},
+   {q:'10. 三种人口预测模型中，适合小样本快速初估的是？',o:['ARIMA','GM(1,1)','XGBoost','Logit'],a:1,e:'GM(1,1)通过累加生成降低波动，适合样本小、波动大但趋势明确的序列。'},
+   {q:'11. 空间异质性在民族人口研究中的含义是？',o:['所有地区人口增长相同','民族构成相似地区因地理差异路径不同','只受时间影响','与政策无关'],a:1,e:'如同为哈萨克族聚居区，阿勒泰与伊犁在政策扶持、城镇化、自然增长率上差异显著。'},
+   {q:'12. "展示性民族性"的主要风险是？',o:['增强内部认同','在外部凝视下选择性重演，导致文化异化','提高经济收入','扩大文化传承范围'],a:1,e:'展示性民族性受外部符号期待驱动，常见于旅游演艺与网络直播，有一定文化异化风险。'}
+  ];
+  var box=document.getElementById('quizbox'),answered=0,score=0;
+  Q.forEach(function(item,idx){
+    var d=document.createElement('div');d.className='quiz';
+    var html='<p>'+item.q+'</p><div class="opts">';
+    item.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'" data-qi="'+idx+'">'+String.fromCharCode(65+i)+'. '+o+'</button>'});
+    html+='</div><div class="ans" id="qa'+idx+'">'+item.e+'</div>';
+    d.innerHTML=html;box.appendChild(d);
+  });
+  document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    var qi=parseInt(b.getAttribute('data-qi')),i=parseInt(b.getAttribute('data-i')),item=Q[qi];
+    var grp=document.querySelectorAll('.opt[data-qi="'+qi+'"]');if(grp[0].dataset.done)return;
+    grp.forEach(function(x){x.dataset.done='1';x.disabled=true;if(parseInt(x.getAttribute('data-i'))===item.a)x.classList.add('right')});
+    if(i===item.a)score++;else b.classList.add('wrong');
+    document.getElementById('qa'+qi).classList.add('show');answered++;
+    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=10?'优秀：跨学科工具箱已掌握。':score>=8?'良好：错题对应视角需回顾。':'需复习：建议重读本章。'):'');
+  })});
+  window.beforePrint=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  window.addEventListener('scroll',function(){var y=window.scrollY+130,cur=secs[0];
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
+    links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id)});
+  });
+})();
+</script>
+</body>
+</html>

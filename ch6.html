@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第六章教学工具｜案例研究与政策评估实践</title>
+<style>
+:root{
+  --paper:#FBF9F4;--card:#FFF;--ink:#22262B;--muted:#616B73;
+  --green:#2F7A5B;--green-d:#235A43;--green-soft:#E5F2EA;
+  --indigo:#1B3A5C;--indigo-2:#2C5A86;--indigo-soft:#E9F0F7;
+  --gold:#B8893B;--gold-soft:#FAF1DC;
+  --crimson:#9E3D32;--crimson-soft:#FAEBE7;
+  --teal:#2E7D74;--teal-soft:#E3F1EE;
+  --line:#E6DFD4;--shadow:0 6px 22px rgba(27,58,92,.07);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.78;font-size:15px}
+a{color:var(--indigo-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(125deg,#1B3A5C 0%,#2F7A5B 130%);color:#fff;padding:48px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-100px;width:330px;height:330px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.35;margin:0 0 8px}
+.hero h1 small{display:block;font-size:16px;font-weight:400;opacity:.9;margin-top:8px}
+.hero p{margin:12px 0 18px;max-width:800px;opacity:.94;font-size:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.hero-stats div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 14px;font-size:13px}
+.hero-stats b{font-family:var(--serif);font-size:19px;color:#F6DDB0;margin-right:6px}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:9px 22px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:7px 10px;border-radius:7px;transition:.18s}
+nav a:hover{background:var(--green-soft);color:var(--green-d)}
+nav a.active{background:var(--green);color:#fff}
+.print-btn{margin-left:auto;white-space:nowrap;background:var(--gold);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+section{padding:48px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;border-left:5px solid var(--green);padding-left:15px}
+.sec-num{font-family:var(--serif);font-size:31px;line-height:1;color:var(--green);min-width:48px}
+.sec-head h2{font-family:var(--serif);font-size:24px;margin:0 0 3px;color:var(--indigo)}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:21px;margin-bottom:17px}
+.card h3{margin:0 0 12px;font-size:17px;color:var(--indigo);font-family:var(--serif)}
+.card h4{margin:16px 0 7px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+@media(max-width:850px){.grid2,.grid3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--indigo-soft);color:var(--indigo);margin:0 5px 5px 0}
+.tag.gr{background:var(--green-soft);color:var(--green-d)}
+.tag.g{background:var(--gold-soft);color:#8A6427}
+.tag.r{background:var(--crimson-soft);color:var(--crimson)}
+.tag.t{background:var(--teal-soft);color:var(--teal)}
+.note{background:var(--gold-soft);border-left:4px solid var(--gold);padding:11px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:13px 0}
+.note.r{background:var(--crimson-soft);border-color:var(--crimson)}
+.note.t{background:var(--teal-soft);border-color:var(--teal)}
+.note.gr{background:var(--green-soft);border-color:var(--green)}
+.small{font-size:12.8px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:11px 0}
+th{background:var(--indigo);color:#fff;text-align:left;padding:9px 11px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#FAF7F2}
+.stage{display:inline-block;background:var(--green);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-right:5px}
+.vis{width:100%;height:auto;display:block;margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff;overflow:hidden}
+details summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--indigo);list-style:none;display:flex;align-items:center;gap:9px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸";color:var(--gold);font-size:16px;transition:.2s}
+details[open] summary:before{transform:rotate(90deg)}
+details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
+.flip{perspective:900px;height:190px;cursor:pointer;margin:10px 0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:11px;padding:14px;overflow:auto;font-size:13px}
+.flip-f{background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.flip-f b{font-family:var(--serif);font-size:16px;margin-bottom:6px;color:#F6DDB0}
+.flip-b{background:var(--green-soft);border:1px solid #B5D6C3;transform:rotateY(180deg);color:#1B4A36}
+.flip-b b{color:var(--crimson)}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stepper button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px;color:var(--muted)}
+.stepper button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.step-panel{display:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:#FAF7F2}
+.step-panel.on{display:block}
+.vote-q{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:14px;margin:11px 0}
+.vote-q p{margin:0 0 9px;font-weight:600}
+.vote-btns{display:flex;gap:9px;flex-wrap:wrap}
+.vote-btns button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 15px;cursor:pointer;font-size:13px}
+.vote-res{display:none;margin-top:10px;background:var(--green-soft);border-left:3px solid var(--green);padding:10px 12px;border-radius:0 6px 6px 0;font-size:13px}
+.vote-res.show{display:block}
+.quiz{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
+.quiz p{margin:0 0 8px;font-weight:600;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--indigo-2)}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.ans{display:none;margin-top:8px;font-size:12.5px;background:var(--teal-soft);border-left:3px solid var(--teal);padding:8px 11px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.score{background:var(--indigo);color:#fff;border-radius:10px;padding:13px 17px;margin-top:14px;font-size:14px}
+.score b{font-size:21px;color:#F6DDB0}
+.case{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:14px;background:#fff;margin:11px 0}
+.case h4{margin:0 0 7px;color:var(--green-d);font-family:var(--serif);font-size:14.5px}
+.criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+@media(max-width:760px){.criteria{grid-template-columns:1fr}}
+.crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+.crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
+.verdict{display:none;margin-top:9px;background:var(--green-soft);border-radius:8px;padding:10px 12px;font-size:13px}
+.verdict.show{display:block}
+.ws{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;margin:10px 0}
+.ws h4{margin:0 0 8px;color:var(--indigo);font-family:var(--serif)}
+pre{background:#16283C;color:#E8F1F8;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.7;margin:10px 0;font-family:Consolas,"Courier New",monospace}
+.code-wrap{position:relative}
+.copy{position:absolute;right:9px;top:9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer}
+footer{background:var(--indigo);color:#DCE7F0;margin-top:45px;padding:27px 0;font-size:12.5px}
+footer b{color:#F6DDB0}
+@media print{
+ body{background:#fff;font-size:11.5px}
+ nav,.print-btn,.vote-btns,.opts,.crit,.copy{display:none!important}
+ .hero{background:#1B3A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0}
+ section{padding:15px 0;break-inside:avoid}
+ .card,.case,.ws{box-shadow:none;break-inside:avoid}
+ details .body{display:block!important}
+ .flip{height:auto!important;perspective:none!important}
+ .flip-in{transform:none!important;position:static!important}
+ .flip-f,.flip-b{position:static!important;backface-visibility:visible!important;transform:none!important;margin-bottom:6px}
+ .ans,.vote-res,.verdict,.step-panel{display:block!important}
+ pre{background:#F2F4F6;color:#16283C;border:1px solid #ccc}
+ .grid2,.grid3{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">《社会科学研究手册》第六章 · 配套教学工具 · 西藏大学民族学博士研究生</span>
+  <h1>政策评估与案例研究：从"效果如何"到"为什么有效"<small>多维评估框架 · 竞争性假设 · 断点回归 · SNA与设计思维</small></h1>
+  <p>本章把书稿三节内容转化为可直接在课堂上使用的教学组件：授课流程、知识地图、评估工具箱、概念翻转卡、案例实验室、通俗案例、技术链、随堂测验与四项训练。所有交互无需联网，可打印成讲义。</p>
+  <div class="hero-stats">
+    <div><b>3</b>节内容全覆盖</div>
+    <div><b>8</b>个案例实验室</div>
+    <div><b>12</b>道随堂测验</div>
+    <div><b>4</b>项方法训练</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html" style="background:var(--gold);color:#fff;font-weight:700">⌂ 课程首页</a>
+  <a href="#p0">授课总览</a>
+  <a href="#p1">知识地图</a>
+  <a href="#p2">评估工具箱</a>
+  <a href="#p3">概念翻转卡</a>
+  <a href="#p4">文本导读</a>
+  <a href="#p5">案例实验室</a>
+  <a href="#p6">评估流程</a>
+  <a href="#p7">观点投票</a>
+  <a href="#p8">随堂测验</a>
+  <a href="#p9">学术实践</a>
+  <a href="#p10">授课要点</a>
+  <button class="print-btn" onclick="beforePrint();window.print()">打印讲义</button>
+</div></nav>
+
+<!-- P0 -->
+<section id="p0"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>核心任务：让学生把"政策有没有用"这个模糊问题，拆成可评估的维度、可检验的假设、可识别的因果。</p></div></div>
+  <div class="card">
+    <h3>教学闭环与产出物</h3>
+    <table>
+      <tr><th>课时</th><th>环节</th><th>工具</th><th>教师动作</th><th>学生产出</th></tr>
+      <tr><td rowspan="5">第1课时<br>评估方法</td><td><span class="stage">导入</span>5′</td><td>观点投票</td><td>抛出"GDP涨了政策就成功吗"，现场投票</td><td>立场表态</td></tr>
+      <tr><td><span class="stage">讲授</span>25′</td><td>评估工具箱 + 知识地图</td><td>讲四位一体框架与竞争性假设</td><td>评估框架笔记</td></tr>
+      <tr><td><span class="stage">辨析</span>20′</td><td>概念翻转卡</td><td>绩效vs执行、竞争性vs对立性等六组</td><td>辨析表</td></tr>
+      <tr><td><span class="stage">实操</span>30′</td><td>案例实验室（8个）</td><td>带学生用"三问"判断评估设计</td><td>评估判定单</td></tr>
+      <tr><td><span class="stage">收束</span>10′</td><td>评估流程全图</td><td>点明"从目标到政策含义"的闭环</td><td>一页纸流程图</td></tr>
+      <tr><td rowspan="5">第2课时<br>案例与路径</td><td><span class="stage">讲授</span>20′</td><td>毕节搬迁案例</td><td>拆 RDD + 口述史的量质互证</td><td>技术链笔记</td></tr>
+      <tr><td><span class="stage">深描</span>25′</td><td>SNA + 设计思维案例</td><td>讲共同体意识路径的五步法</td><td>路径设计图</td></tr>
+      <tr><td><span class="stage">训练</span>20′</td><td>竞争性假设/RDD/SNA/设计思维</td><td>四项方法训练的操作路径</td><td>方法选择表</td></tr>
+      <tr><td><span class="stage">检测</span>15′</td><td>随堂测验</td><td>12题自动计分，错题即时讲评</td><td>测验得分</td></tr>
+      <tr><td><span class="stage">延伸</span>10′</td><td>学术实践：选题孵化</td><td>把选题改造成可执行评估方案</td><td>评估设计卡</td></tr>
+    </table>
+    <div class="note"><b>课堂纪律：</b>本章最容易停在"讲方法名"。务必坚持一条：<b>每个评估设计都要回答"这个数字能支撑什么结论、不能支撑什么"</b>。学生报出一个效应值不算完成，能说出识别前提与政策含义才算完成。</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>教学目标</h3><p class="small"><b>知识：</b>掌握多维评估、主客观赋权、竞争性假设、RDD、PSM、SNA与设计思维。<br><b>能力：</b>能设计评估方案、检验因果、做量质互证。<br><b>价值：</b>理解政策评估不能抽象于人之上。</p></div>
+    <div class="card"><h3>课前准备</h3><p class="small">通读书稿第六章；精读《政府再造》《公共政策分析导论》相关段落与《政治经济学批判·导言》；预览本工具的评估工具箱与案例实验室。</p></div>
+    <div class="card"><h3>课后产出</h3><p class="small">一份评估判定单（3个案例）+ 一张评估流程图 + 一份评估设计卡。三者合一即为本章学习档案，可作为开题报告的政策评估部分初稿。</p></div>
+  </div>
+</div></section>
+
+<!-- P1 -->
+<section id="p1"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>知识地图：一图看懂第六章</h2><p>三条主线：评估方法论 → 典型案例分析 → 学术实践。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1080 470" role="img" aria-label="第六章知识结构图">
+      <rect x="20" y="20" width="1040" height="430" rx="16" fill="#FAF7F2" stroke="#E6DFD4"/>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <text x="540" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F7A5B" font-family="Songti SC,serif">第六章　案例研究与政策评估实践</text>
+        <rect x="45" y="85" width="330" height="335" rx="11" fill="#E5F2EA" stroke="#2F7A5B"/>
+        <text x="210" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#235A43">第一节　政策评估方法论</text>
+        <text x="62" y="145" font-size="12.5" fill="#22262B">一、多维度评估框架</text>
+        <text x="78" y="168" font-size="11.5" fill="#616B73">目标—指标—权重—评分四位一体</text>
+        <text x="78" y="189" font-size="11.5" fill="#616B73">经济·社会·文化三维度</text>
+        <text x="78" y="210" font-size="11.5" fill="#616B73">德尔菲法 + 熵值法综合赋权</text>
+        <text x="62" y="238" font-size="12.5" fill="#22262B">得分解释：比较·结构·演变</text>
+        <text x="78" y="261" font-size="11.5" fill="#616B73">标准化→加权求和→空间聚类</text>
+        <text x="62" y="289" font-size="12.5" fill="#22262B">二、竞争性假设检验</text>
+        <text x="78" y="312" font-size="11.5" fill="#616B73">内蒙古双语教育：A社会流动/B认同建构</text>
+        <text x="78" y="333" font-size="11.5" fill="#616B73">PSM + 双样本t检验</text>
+        <text x="78" y="354" font-size="11.5" fill="#616B73">匹配→平衡检验→ATT→异质性</text>
+        <text x="78" y="385" font-size="11.5" fill="#235A43" font-weight="bold">竞争性 ≠ 对立性：路径比较而非排他</text>
+
+        <rect x="395" y="85" width="330" height="335" rx="11" fill="#FAF1DC" stroke="#B8893B"/>
+        <text x="560" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6427">第二节　典型案例分析</text>
+        <text x="412" y="145" font-size="12.5" fill="#22262B">一、毕节易地扶贫搬迁</text>
+        <text x="428" y="168" font-size="11.5" fill="#616B73">断点变量：贫困识别评分60分</text>
+        <text x="428" y="189" font-size="11.5" fill="#616B73">rdrobust：收入+1860元·教育+0.8年</text>
+        <text x="428" y="210" font-size="11.5" fill="#616B73">稳健性：带宽·高阶·伪断点·PSM</text>
+        <text x="428" y="231" font-size="11.5" fill="#616B73">口述史：身份漂浮感·"打伙伙"消失</text>
+        <text x="412" y="259" font-size="12.5" fill="#22262B">三层嵌套评估逻辑</text>
+        <text x="428" y="282" font-size="11.5" fill="#616B73">因果识别—经验调查—文化解释</text>
+        <text x="412" y="310" font-size="12.5" fill="#22262B">二、共同体意识路径设计</text>
+        <text x="428" y="333" font-size="11.5" fill="#616B73">广西社区：276份问卷·4187条关系边</text>
+        <text x="428" y="354" font-size="11.5" fill="#616B73">SNA看结构 + 设计思维五步法</text>
+        <text x="428" y="385" font-size="11.5" fill="#8A6427" font-weight="bold">群众是共创者，不是接受者</text>
+
+        <rect x="745" y="85" width="290" height="335" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="890" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">第三节　学术实践</text>
+        <text x="762" y="145" font-size="12.5" fill="#22262B">选题一</text>
+        <text x="778" y="168" font-size="11.5" fill="#616B73">多级治理协同（QCA+网络图谱）</text>
+        <text x="762" y="196" font-size="12.5" fill="#22262B">选题二</text>
+        <text x="778" y="219" font-size="11.5" fill="#616B73">RDD搬迁社会融合（ISI指数）</text>
+        <line x1="762" y1="240" x2="1015" y2="240" stroke="#B9D0E4"/>
+        <text x="762" y="266" font-size="12.5" fill="#22262B">四项训练</text>
+        <text x="778" y="289" font-size="11.5" fill="#616B73">竞争性假设实操</text>
+        <text x="778" y="310" font-size="11.5" fill="#616B73">RDD因果识别</text>
+        <text x="778" y="331" font-size="11.5" fill="#616B73">SNA示范创建应用</text>
+        <text x="778" y="352" font-size="11.5" fill="#616B73">设计思维路径建构</text>
+        <text x="778" y="385" font-size="11.5" fill="#1B3A5C" font-weight="bold">表6-2 文献精读</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- P2 -->
+<section id="p2"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>评估工具箱：七件工具的操作链</h2><p>点击看每件工具解决什么问题、怎么操作、常见坑在哪。</p></div></div>
+  <div class="card">
+    <div class="stepper">
+      <button class="on" data-s="e1">多维评估框架</button>
+      <button data-s="e2">指标筛选与数据</button>
+      <button data-s="e3">德尔菲法</button>
+      <button data-s="e4">熵值法</button>
+      <button data-s="e5">综合得分</button>
+      <button data-s="e6">竞争性假设</button>
+      <button data-s="e7">RDD与设计思维</button>
+    </div>
+    <div class="step-panel on" id="e1"><h4>把"好不好"拆成可测的维度</h4><p><b>四位一体：</b>多维度目标（经济/社会/文化并行）→ 指标体系（科学、代表、可比、可得、层次）→ 权重机制（主客观结合）→ 综合评分。<br><b>兴边富民三维度：</b>经济（GDP增长、收入、失业率、市场主体）·社会（入学率、医保覆盖、通村公路、满意度）·文化（语言活力指数、非遗传承人、节庆参与、认同评分）。<br><b>要点：</b>不能只以GDP论成败，要关注教育公平、文化传承等"软绩效"。</p></div>
+    <div class="step-panel" id="e2"><h4>从目标到可用数据</h4><p><b>五类来源：</b>官方统计（统计年鉴、进展通报）·专项调查（CSS、CFPS、边疆专项）·政务平台（教育、医疗、文化实时数据）·学术第三方数据库·数字网络数据（爬虫+情感分析）。<br><b>数据结构：</b>建议建"单位×时间"面板（县×年、自治州×年），支持动态分析、区域对比、因果建模（DID/RDD/FE/HLM）。</p><div class="code-wrap"><button class="copy">复制</button><pre>xtset county year
+append using "gdp_2020.dta"
+gen inc_gap = urban_income / rural_income
+label variable inc_gap "城乡收入差距比值"
+gen policy_treat = (county == "兴边富民试点县")</pre></div></div>
+    <div class="step-panel" id="e3"><h4>主观赋权：专家共识</h4><p><b>原理：</b>匿名、多轮、结构化专家调查，避免"意见领袖效应"，能处理民族认同等软变量。<br><b>步骤：</b>遴选≥15位专家 → 五级李克特打分 → 第一轮算均值与变异系数、对分歧大者反馈 → 第二轮重估（通常两轮收敛）→ 均值归一化得权重。</p><div class="code-wrap"><button class="copy">复制</button><pre>use delphi_scores.dta, clear
+collapse (mean) score1-score10, by(indicator)
+egen sum_score = total(score1)
+foreach var of varlist score1-score10 {
+  gen weight_`var' = `var' / sum_score
+}</pre></div></div>
+    <div class="step-panel" id="e4"><h4>客观赋权：差异越大越重要</h4><p><b>原理：</b>指标变异性越大，区分能力越强，权重越高；若所有单位数值一致，熵最大、信息量为零、权重为零。<br><b>流程：</b>指标正向化与标准化 → 计算pij → 信息熵ej → 冗余度dj=1−ej → 权重wj=dj/Σdj。</p><div class="code-wrap"><button class="copy">复制</button><pre>egen sum_norm1 = total(norm1)
+gen p1 = norm1 / sum_norm1
+gen ln_p1 = p1 * ln(p1)
+gen entropy1 = -1 * ln_p1
+egen E1 = mean(entropy1)
+gen d1 = 1 - E1
+gen w1 = d1 / (d1 + d2 + d3)</pre></div><p class="small"><b>综合赋权：</b>Wj = α·Wj(德尔菲) + (1−α)·Wj(熵值)，常取α=0.5。</p></div>
+    <div class="step-panel" id="e5"><h4>把多个指标合成一个分数</h4><p><b>标准化：</b>Min-Max归一化消除量纲差异。<b>加权求和：</b>score = w1·z1 + w2·z2 + w3·z3。</p><div class="code-wrap"><button class="copy">复制</button><pre>foreach var of varlist gdp_rate health_cover culture_index {
+  quietly sum `var', detail
+  gen z_`var' = (`var' - r(min)) / (r(max) - r(min))
+}
+gen score = w1*z_gdp_rate + w2*z_health_cover + w3*z_culture_index
+spmap score using china_shp.dta, id(idcode) ///
+  clmethod(quantile) fcolor(Blues)
+cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="small"><b>三种解释：</b>比较性（横向谁高谁低）·结构性（哪个维度是短板）·演变性（"激励—跃升—趋缓"三阶段）。</p></div>
+    <div class="step-panel" id="e6"><h4>让多种因果机制同台竞技</h4><p><b>核心：</b>一种政策可能同时有多条影响路径，先提出竞争性假设，再用数据比较解释力。<br><b>双语教育双假设：</b>A社会流动路径（通用语言→人力资本→收入）vs B认同建构路径（民族语言→文化归属→教育自尊）。<br><b>四步：</b>logit估倾向得分 → psmatch2最近邻+卡尺(0.05) → pstest平衡检验（标准化差异&lt;10%）→ 双样本t检验比较两因变量。<br><b>四种结果：</b>A显著/B不显著 / A不显著/B显著 / 都显著（双路径并存）/ 都不显著（反思执行力）。</p></div>
+    <div class="step-panel" id="e7"><h4>找政策门槛 + 让群众共创</h4><p><b>RDD：</b>利用硬门槛（贫困评分60分）在断点附近构造近似随机——<code>rdplot</code>看跳跃、<code>rdrobust income score, c(60)</code>估局部效应、带宽敏感性/高阶拟合/伪断点做稳健性。<br><b>设计思维五步：</b>共情（访谈理解体验）→ 定义（提炼核心问题）→ 构思（头脑风暴）→ 原型（民族邻里卡/节日互访周）→ 测试（小范围试行迭代）。<br><b>共同点：</b>都强调"从真实场景出发"，而非自上而下套方案。</p></div>
+  </div>
+</div></section>
+
+<!-- P3 -->
+<section id="p3"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>概念翻转卡：六组必辨概念</h2><p>点击卡片翻面看辨析要点。</p></div></div>
+  <div class="grid2">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>政策绩效评估 vs 政策执行评估</b>看结果还是看过程？</div>
+      <div class="flip-b"><b>绩效评估：</b>目标导向，关注政策实现初始目标的有效性、效率与公平性——"结果视角"，重整体效应。<br><b>执行评估：</b>过程分析，聚焦执行链条中的资源配置、制度协调与落实障碍——"中间环节"，利于识别治理瓶颈。<br><b>互补：</b>绩效告诉你"有没有用"，执行告诉你"为什么没到位"。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>竞争性假设 vs 对立性假设</b>并存还是排他？</div>
+      <div class="flip-b"><b>竞争性假设：</b>理论驱动下提出的、可能并存、解释路径各异的机制命题，目的是对比不同机制的解释力。如双语教育既是工具也是象征。<br><b>对立性假设：</b>传统统计中的H₀与H₁，具排他性，检验某假设是否被否定。<br><b>混淆后果：</b>研究设计逻辑不清、分析目标模糊。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>政策因果路径 vs 政策绩效指标</b>机制与结果不是一回事</div>
+      <div class="flip-b"><b>因果路径：</b>"政策为何有效"的机制性解释，如通过国家语言教育促进社会流动。<br><b>绩效指标：</b>衡量成效的结果变量，如就业率、认同感得分。<br><b>误区：</b>只看指标忽视路径，会陷入"结果导向"的线性评估，无法判断政策是否达成其本体目标。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>易地扶贫搬迁 vs 强制移民</b>差别在"协商"二字</div>
+      <div class="flip-b"><b>易地扶贫搬迁：</b>为生存条件恶劣群体提供可持续居住与生计，强调"群众自愿、科学评估、政府主导、后续跟进"。<br><b>强制移民：</b>常见于他国发展主义工程的行政迁徙，忽视文化适应、社区重建与主体意愿。<br><b>根本区别：</b>是否实现"制度嵌入"与"文化协商"——避免"搬得出"却"留不住""融不进"。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>政策绩效 vs 社会嵌入效果</b>数字之外的效果</div>
+      <div class="flip-b"><b>政策绩效：</b>收入增长率、贫困发生率等可量化经济目标的实现。<br><b>社会嵌入：</b>制度如何与地方文化逻辑、日常实践、伦理关系有机结合。<br><b>互补：</b>脱贫不是短期经济扶助，而是深度社会转型。如莫斯所言"政策不仅是意图，更是实践中的协商与演绎"。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>量化指标体系 vs 定性深描路径</b>指标主义 vs 经验感知</div>
+      <div class="flip-b"><b>量化：</b>可度量、可比，但常忽视文化复杂性与非结构性反馈。<br><b>定性深描：</b>重视政策接受者的体验与认同，但缺乏标准化与可推广性。<br><b>正确关系：</b>"定量构架—定性补充"——结构化数据建全貌，深描访谈还原语境，二者互补而非对立。</div>
+    </div></div>
+  </div>
+  <div class="note"><b>翻转卡使用法：</b>教师逐张投影正面，请学生说出区别，再点击翻面。</div>
+</div></section>
+
+<!-- P4 -->
+<section id="p4"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>核心文本导读地图</h2><p>评估方法论与竞争假设的理论源头。</p></div></div>
+  <div class="card"><table>
+    <tr><th>文本</th><th>作者/年代</th><th>核心命题</th><th>课堂用法</th></tr>
+    <tr><td>《政府再造：在企业化政府中竞争》</td><td>Osborne & Gaebler 1992</td><td>"结果导向型政府"；"衡量绩效才能管理绩效"</td><td>讲评估为何必要</td></tr>
+    <tr><td>《公共政策分析导论》</td><td>Dunn 1994</td><td>"目标—效能—反馈"闭环；投入—产出—结果—影响四阶段</td><td>讲全过程评估逻辑</td></tr>
+    <tr><td>《民族政策体系和治理能力现代化建设实施纲要》</td><td>2021—2035</td><td>健全监测、评估与反馈机制；文化社会经济三位一体追踪</td><td>讲中国情境的制度依据</td></tr>
+    <tr><td>《政治经济学批判·导言》</td><td>马克思 1857</td><td>"如果不提出假设，将永远无法理解事物的发展动力"；从抽象上升到具体</td><td>讲竞争性假设的哲学基础</td></tr>
+    <tr><td>《路德维希·费尔巴哈与德国古典哲学的终结》</td><td>恩格斯 1886</td><td>唯物主义出发点是感性经验的多样性，而非单一视角教条</td><td>讲路径多元的认识论</td></tr>
+    <tr><td>Minimum Wages and Employment</td><td>Card & Krueger 1994</td><td>新泽西与宾州快餐业自然实验；竞争性解释策略</td><td>讲PSM与双样本检验源流</td></tr>
+    <tr><td>脱贫攻坚三年行动指导意见等</td><td>2018/2021</td><td>六个精准、易地搬迁、巩固拓展与乡村振兴衔接</td><td>讲毕节案例的政策文本依据</td></tr>
+  </table></div>
+  <div class="note t"><b>教学提示：</b>评估方法的技术细节容易记，哲学前提容易忘。建议做"工具—哲学立场"对照表，答辩时最常被追问的正是这一层。</div>
+</div></section>
+
+<!-- P5 -->
+<section id="p5"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>案例实验室：给评估问题选设计</h2><p>先把每个案例的三问点选一遍，再点"查看解析"对照。判断依据比答案更重要。</p></div></div>
+
+  <div class="card">
+    <h3>判断工具：选评估设计的三个问题</h3>
+    <div class="grid3">
+      <div><span class="tag gr">问题一</span><p class="small"><b>问的是什么？</b>成效如何→多维评估；为何有效→竞争假设；有没有因果→准实验。</p></div>
+      <div><span class="tag gr">问题二</span><p class="small"><b>有没有门槛或对照？</b>有硬门槛→RDD；有处理/对照→PSM/DID；都没有→先建指标。</p></div>
+      <div><span class="tag gr">问题三</span><p class="small"><b>数字够不够？</b>不够就要配访谈、口述史、参与观察——量质互证。</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例一 · 兴边富民行动成效</h3><div class="case">
+      <h4>一句话故事：国家投了钱修路、建学校、搞产业，边疆地区面貌变了。可"有没有用"这句话太大——到底该看什么？</h4>
+      <p class="small">书稿把目标拆成经济、社会、文化三维度，每维度再设一级、二级指标，最后合成综合得分。</p>
+      <div class="criteria" data-case="c1"><div class="crit" data-v="y">① 多维指标？</div><div class="crit" data-v="y">② 赋权？</div><div class="crit" data-v="y">③ 三维解释？</div></div>
+      <button onclick="showVerdict('c1')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c1"><b>书稿做法：四位一体框架。</b>经济维度看GDP、收入、市场主体；社会维度看入学率、医保、通村公路、民族关系和谐度；文化维度看语言活力指数、非遗传承人、节庆参与、认同评分。权重用德尔菲+熵值融合，得分做比较性、结构性、演变性解释。<b>关键：</b>某地区经济好但文化认同低，后续政策就要补文化短板——评估的目的是"改得动"。</div>
+    </div></div>
+
+    <div class="card"><h3>案例二 · 内蒙古双语教育的效果</h3><div class="case">
+      <h4>一句话故事：有人说双语教育让孩子学会了普通话、考上了好学校；也有人说民族语言被边缘化、孩子丢了文化根基。两边都对——问题出在只问了"有没有用"。</h4>
+      <p class="small">书稿提出两条竞争性假设，让它们同台接受数据检验。</p>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① 假设A？</div><div class="crit" data-v="y">② 假设B？</div><div class="crit" data-v="y">③ PSM+t检验？</div></div>
+      <button onclick="showVerdict('c2')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c2"><b>书稿做法：竞争性假设 + PSM。</b>假设A社会流动路径（通用语言→人力资本→收入），假设B认同建构路径（民族语言→文化归属→教育自尊）。用logit估倾向得分、psmatch2最近邻卡尺匹配、pstest平衡检验，再对hanlang_score与ethnic_id_score分别做t检验。<b>四种结果：</b>只A显著/只B显著/都显著（双路径并存）/都不显著（反思执行）。<b>教学点：</b>竞争性假设不是非此即彼，而是比较解释力。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例三 · 毕节易地扶贫搬迁</h3><div class="case">
+      <h4>一句话故事：某县规定贫困风险指数低于60分才能搬迁。59分和61分的两户人家条件几乎一样，却一个搬一个不搬——这就是天然的准实验。</h4>
+      <p class="small">书稿用RDD识别因果，再用口述史补上数字讲不出的"失根感"。</p>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="y">① RDD？</div><div class="crit" data-v="y">② 稳健性检验？</div><div class="crit" data-v="y">③ 质性补充？</div></div>
+      <button onclick="showVerdict('c3')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c3"><b>书稿做法：三层嵌套评估。</b>RDD：<code>rdplot income score, c(60)</code>看跳跃，<code>rdrobust income score, c(60) p(1) kernel(triangular)</code>估效应——收入+1860元、教育+0.8年、融入+12.7个百分点。稳健性：带宽±5/10/15、高阶多项式、伪断点55/65、PSM交叉验证。质性：42户口述史，一位老人说"住上了楼房，但'打伙伙'再也没有了"。<b>结论：</b>经济改善显著，文化整合仍需努力。</div>
+    </div></div>
+
+    <div class="card"><h3>案例四 · 广西民族团结示范社区</h3><div class="case">
+      <h4>一句话故事：社区里壮族、汉族、苗族、瑶族混居，表面其乐融融。可谁和谁真的来往？谁是连接各民族的桥梁？问卷看不出来，网络图能看出来。</h4>
+      <p class="small">书稿用SNA"看见"结构，再用设计思维"想象"路径。</p>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="y">① SNA？</div><div class="crit" data-v="y">② 设计思维？</div><div class="crit" data-v="p">③ 制度配套？</div></div>
+      <button onclick="showVerdict('c4')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c4"><b>书稿做法：276份问卷+98项活动记录+12万字访谈，构建4187条关系边。</b>指标：度中心性（高频交往者）、介数中心性（民族沟通枢纽）、模块度（族群封闭性）、结构洞（桥接型个体）。发现少数民族居民处于边缘节点的概率更高。设计思维五步：共情→定义→构思（民族文化共创空间、结对机制）→原型（民族邻里卡、节日互访周）→测试迭代。<b>关键：</b>群众是"共创者"而非"接受者"。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例五 · 权重之争：谁说了算</h3><div class="case">
+      <h4>一句话故事：评估方案里，经济指标该占多少？文化认同这种"软"指标怎么定权重？专家说重要，数据说差异不大——听谁的？</h4>
+      <p class="small">书稿给出主客观融合的答案。</p>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① 德尔菲？</div><div class="crit" data-v="y">② 熵值法？</div><div class="crit" data-v="y">③ 融合？</div></div>
+      <button onclick="showVerdict('c5')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c5"><b>书稿做法：Wj = α·Wj(德尔菲) + (1−α)·Wj(熵值)。</b>德尔菲法用≥15位专家、两轮李克特打分、均值归一化，能处理软变量但带主观性；熵值法按指标变异性赋权，消除人为干预但只看数据结构。<b>教学点：</b>权重不是纯技术问题，它决定评估的价值导向——必须公开说明来源，这是方法论正当性问题。</div>
+    </div></div>
+
+    <div class="card"><h3>案例六 · 双语教育结果的四种可能</h3><div class="case">
+      <h4>一句话故事：t检验跑出来了：普通话成绩涨了7.5分（p&lt;0.01），民族认同涨了2.1分（p&lt;0.05）。这说明什么？</h4>
+      <p class="small">书稿给出标准解读模板，也提醒反向结果的Handling。</p>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="y">① 都显著？</div><div class="crit" data-v="p">② 一显著一不显著？</div><div class="crit" data-v="y">③ 异质性？</div></div>
+      <button onclick="showVerdict('c6')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c6"><b>书稿结论模板：</b>"双语教育显著提升了学生的国家语言能力与文化认同水平，政策路径呈现功能性与象征性双重效应，印证了双路径竞争性假设。"若某项不显著或负向，须结合区域文化氛围、教师配置、课程结构解释；若方向相反，提示政策存在认知张力或目标偏离。<b>异质性：</b><code>reg hanlang_score c.treat##i.minority</code>揭示不同民族、城乡的差异化响应。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例七 · 搬迁政策的稳健性检验</h3><div class="case">
+      <h4>一句话故事：RDD跑出收入+1860元。可如果换带宽、换多项式、把断点挪到55分，结果还在吗？</h4>
+      <p class="small">书稿用四道检验排除"模型设定碰巧显著"的可能。</p>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="y">① 带宽？</div><div class="crit" data-v="y">② 高阶？</div><div class="crit" data-v="y">③ 伪断点+PSM？</div></div>
+      <button onclick="showVerdict('c7')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c7"><b>书稿做法：四重稳健性。</b>① 带宽±5/10/15分，收入效应始终为正且显著；② 阶数从一次提高至二次三次，方向不变；③ 伪断点55/65处效应不显著，说明真实断点有政策因果基础；④ PSM再匹配，结果变量依旧差异。<b>教学点：</b>因果结论的可信度来自"经得起折腾"，不是首次跑出的那个p值。</div>
+    </div></div>
+
+    <div class="card"><h3>案例八 · "民族记忆地图"课程试点</h3><div class="case">
+      <h4>一句话故事：某自治区高一民族班让学生用数字工具记录家庭口述迁徙史。参与率92%，认同得分上升0.46分，老师说"教学代入感提升"。</h4>
+      <p class="small">这是设计思维在共同体意识培育中的落地样本。</p>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="y">① 共情定义？</div><div class="crit" data-v="y">② 原型测试？</div><div class="crit" data-v="p">③ 制度嵌入？</div></div>
+      <button onclick="showVerdict('c8')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c8"><b>书稿做法：五步法落地。</b>共情（焦点小组提"教材与生活脱节"）→ 定义 → 原型（三代人文化对话、数字地图记录迁徙史）→ 小范围测试（三类数据：问卷/口述反馈/课堂表现）。<b>制度配套：</b>把试点路径写入社区议事章程、专项资金保障、建"共同体意识培育指标体系"、成立居民自组织。<b>西藏大学适配：</b>可迁移到藏族家庭口述史与迁徙记忆的数字地图项目。</div>
+    </div></div>
+  </div>
+  <div class="note r"><b>教学提醒：</b>评估设计不追求"方法越复杂越好"。重点看学生能否说出<b>这个设计能支撑什么结论、不能支撑什么</b>——说得出，才是真懂评估。</div>
+</div></section>
+
+<!-- P6 -->
+<section id="p6"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06</div><div><h2>评估全流程：从目标到政策含义</h2><p>书稿"四位一体"框架展开后的完整链条。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1060 330" role="img" aria-label="民族政策评估流程图">
+      <defs><marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2F7A5B"/></marker></defs>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <rect x="25" y="50" width="160" height="170" rx="10" fill="#E9F0F7" stroke="#2C5A86" stroke-width="2"/>
+        <text x="105" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#1B3A5C">① 目标</text>
+        <text x="105" y="112" text-anchor="middle" font-size="11.5" fill="#616B73">经济·社会·文化</text>
+        <text x="105" y="136" text-anchor="middle" font-size="11.5" fill="#616B73">并行目标结构</text>
+        <text x="105" y="170" text-anchor="middle" font-size="11" fill="#1B3A5C">目标结构化</text>
+        <rect x="210" y="50" width="160" height="170" rx="10" fill="#E5F2EA" stroke="#2F7A5B" stroke-width="2"/>
+        <text x="290" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#235A43">② 指标</text>
+        <text x="290" y="112" text-anchor="middle" font-size="11.5" fill="#616B73">维度—一级—二级</text>
+        <text x="290" y="136" text-anchor="middle" font-size="11.5" fill="#616B73">科学·代表·可比</text>
+        <text x="290" y="160" text-anchor="middle" font-size="11.5" fill="#616B73">可得·层次</text>
+        <text x="290" y="190" text-anchor="middle" font-size="11" fill="#235A43">五类数据来源</text>
+        <rect x="395" y="50" width="160" height="170" rx="10" fill="#FAF1DC" stroke="#B8893B" stroke-width="2"/>
+        <text x="475" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#8A6427">③ 权重</text>
+        <text x="475" y="112" text-anchor="middle" font-size="11.5" fill="#616B73">德尔菲（主观）</text>
+        <text x="475" y="136" text-anchor="middle" font-size="11.5" fill="#616B73">熵值法（客观）</text>
+        <text x="475" y="160" text-anchor="middle" font-size="11.5" fill="#616B73">线性加权融合</text>
+        <text x="475" y="190" text-anchor="middle" font-size="11" fill="#8A6427">方法论正当性</text>
+        <rect x="580" y="50" width="160" height="170" rx="10" fill="#E3F1EE" stroke="#2E7D74" stroke-width="2"/>
+        <text x="660" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#215E57">④ 评分</text>
+        <text x="660" y="112" text-anchor="middle" font-size="11.5" fill="#616B73">Min-Max标准化</text>
+        <text x="660" y="136" text-anchor="middle" font-size="11.5" fill="#616B73">加权求和</text>
+        <text x="660" y="160" text-anchor="middle" font-size="11.5" fill="#616B73">热力图·K-means</text>
+        <text x="660" y="190" text-anchor="middle" font-size="11" fill="#215E57">比较·结构·演变</text>
+        <rect x="765" y="50" width="160" height="170" rx="10" fill="#FAEBE7" stroke="#9E3D32" stroke-width="2"/>
+        <text x="845" y="82" text-anchor="middle" font-size="14" font-weight="bold" fill="#7E2E26">⑤ 政策含义</text>
+        <text x="845" y="112" text-anchor="middle" font-size="11.5" fill="#616B73">补社会短板</text>
+        <text x="845" y="136" text-anchor="middle" font-size="11.5" fill="#616B73">强文化教育</text>
+        <text x="845" y="160" text-anchor="middle" font-size="11.5" fill="#616B73">精准调资源</text>
+        <text x="845" y="190" text-anchor="middle" font-size="11" fill="#7E2E26">分类施策</text>
+        <rect x="945" y="50" width="90" height="170" rx="10" fill="#EEEAF7" stroke="#5B4B8A" stroke-width="2"/>
+        <text x="990" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#433A69">⑥</text>
+        <text x="990" y="120" text-anchor="middle" font-size="12" fill="#22262B">因果</text>
+        <text x="990" y="144" text-anchor="middle" font-size="12" fill="#22262B">识别</text>
+        <text x="990" y="175" text-anchor="middle" font-size="11" fill="#433A69">RDD/PSM</text>
+
+        <path d="M188 135 L205 135" stroke="#2F7A5B" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M373 135 L390 135" stroke="#2F7A5B" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M558 135 L575 135" stroke="#2F7A5B" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M743 135 L760 135" stroke="#2F7A5B" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M928 135 L940 135" stroke="#2F7A5B" stroke-width="2.5" marker-end="url(#arw)"/>
+        <text x="530" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#2F7A5B" font-family="Songti SC,serif">看得见 · 比得出 · 改得动 · 说得清</text>
+      </g>
+    </svg>
+    <div class="note gr"><b>课堂练习：</b>请学生选一项自己关注的民族政策，沿六步画出评估流程，每步写出具体内容与数据来源。检查标准：能否回答"为什么选这套指标而不是另一套"。</div>
+  </div>
+</div></section>
+
+<!-- P7 -->
+<section id="p7"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>观点投票：先亮立场，再看解析</h2><p>用于课堂导入或中途唤醒。</p></div></div>
+  <div class="card">
+    <div class="vote-q"><p>① GDP涨了、收入高了，政策就算成功了。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>书稿立场：不同意。</b>民族政策目标具有复合性——经济、社会、文化并行。书稿强调不能仅以GDP为标准，还要关注教育公平、民族文化传承等"软绩效"；毕节案例中收入显著改善但文化认同无变化，正说明单一经济指标不够。</div></div>
+    <div class="vote-q"><p>② 指标权重应由数据自己决定，专家意见不科学。</p><div class="vote-btns"><button onclick="vote(this,'v2',false)">同意</button><button onclick="vote(this,'v2',true)">不同意</button></div><div class="vote-res" id="v2"><b>书稿立场：不同意。</b>德尔菲法能处理"民族认同""文化参与"这类无法直接量化的软变量，熵值法消除人为干预。二者融合（Wj=α·主观+(1−α)·客观）才是书稿推荐路径。权重不只是技术问题，更关乎方法论正当性。</div></div>
+    <div class="vote-q"><p>③ 竞争性假设就是设两个互斥的假设，看哪个被推翻。</p><div class="vote-btns"><button onclick="vote(this,'v3',false)">同意</button><button onclick="vote(this,'v3',true)">不同意</button></div><div class="vote-res" id="v3"><b>书稿立场：不同意。</b>竞争性假设可能并存、解释路径各异，目的是比较解释力；对立性假设（H₀/H₁）才具排他性。双语教育案例的结果可能"两条路径都显著"——这正是双路径并存，而非二选一。</div></div>
+    <div class="vote-q"><p>④ RDD跑出显著效应，因果识别就成立了。</p><div class="vote-btns"><button onclick="vote(this,'v4',false)">同意</button><button onclick="vote(this,'v4',true)">不同意</button></div><div class="vote-res" id="v4"><b>书稿立场：不同意。</b>还需带宽敏感性、高阶多项式、伪断点检验、PSM交叉验证四重稳健性。真正让结论可信的是"经得起折腾"，不是首个p值。还要检验个体能否操控断点变量。</div></div>
+  </div>
+</div></section>
+
+<!-- P8 -->
+<section id="p8"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>随堂测验：12题自动计分</h2><p>点击选项即时反馈。</p></div></div>
+  <div class="card" id="quizbox"></div>
+  <div class="score" id="qscore">已答 0 / 12　得分 0</div>
+</div></section>
+
+<!-- P9 -->
+<section id="p9"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">09</div><div><h2>学术实践：选题与四项训练</h2><p>书稿第三节给出两个选题与四项训练，这里改造成可直接填写的评估设计卡。</p></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>选题孵化卡 A · 多级治理协同机制</h3>
+      <p><span class="tag">背景</span>"上有政策、下有对策"——政策在中央—省区—县乡—村社区传导中出现解释偏移、资源错位、责任模糊。</p>
+      <p><span class="tag">理论</span>治理网络理论 + 多中心治理（Ostrom 2010）：主体结构—协同机制—治理绩效。</p>
+      <p><span class="tag">路线</span>QCA识别关键变量组合 → Gephi治理网络图谱 → "政策协同指数+基层满意度"计量回归。</p>
+      <div class="note"><b>西藏大学适配：</b>可聚焦驻村工作队在涉藏县乡的政策传导，研究"翻译中介"机制如何化解语言文化差异带来的执行偏移。</div>
+    </div>
+    <div class="card">
+      <h3>选题孵化卡 B · RDD与搬迁社会融合</h3>
+      <p><span class="tag">背景</span>搬迁改善居住却带来文化适应、身份认同挑战，融合状况差异显著。</p>
+      <p><span class="tag">理论</span>RDD因果识别 + 社会融合理论：社区参与、邻里信任、文化认同、语言适应、教育融入。</p>
+      <p><span class="tag">路线</span>以贫困指数设断点 → 局部线性回归 → 构建ISI多维融合指数 → 异质性分析（民族/性别/教育）与敏感性检验。</p>
+      <div class="note t"><b>西藏大学适配：</b>可聚焦高海拔生态移民安置区，考察"文化适应干预"（语言课程、宗教设施）对融合阻力的缓冲作用。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>训练一 · 竞争性假设检验实操</h3>
+    <p><span class="tag gr">目标</span>构建对立性机制模型、设计实证框架、分辨多重因果。</p>
+    <p><b>双假设：</b>社会认同路径（民族语言→文化认同）vs 工具理性路径（通用语言→升学流动）。</p>
+    <div class="code-wrap"><button class="copy">复制</button><pre>psmatch2 bilingual_policy covariates, out(matched)
+xtset id year
+xtreg identity_index treat##post, fe robust
+xtreg score_chinese treat##post, fe robust</pre></div>
+    <p class="small"><b>案例结果：</b>认同+0.38分（p&lt;0.05），语文+5.6分（p&lt;0.01）——工具路径更显著；乡村学生工具路径占优，文化氛围浓厚学校认同路径突出。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练二 · RDD与民族地区政策因果识别</h3>
+    <p><span class="tag gr">目标</span>用政策阈值构造准自然实验，识别边缘效应。</p>
+    <div class="code-wrap"><button class="copy">复制</button><pre>* 断点变量：建档立卡综合评分0-100，断点100
+* 收集断点两侧±5分样本
+rdrobust integration_index score, c(100)
+* 稳健性：变量跳跃·密度平衡·协变量连续·不同窗口宽度</pre></div>
+    <p class="small"><b>案例结果：</b>社区参与度+0.42点（p&lt;0.01）、邻里网络密度+12%，文化认同无明显变化——搬迁主要改善外部结构而非文化整合。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练三 · SNA在民族团结示范创建中的应用</h3>
+    <p><span class="tag gr">目标</span>描绘协同网络、识别关键节点与薄弱环节。</p>
+    <p><b>网络构建：</b>节点=学校/党支部/村委会/非遗承办方；边=联合活动/互聘专家/资源共享。Gephi导入边列表，算degree/betweenness、团体密度、模块度。</p>
+    <p class="small"><b>案例：</b>广西某县23个共建单位中，社区党支部为网络中心（承担89%资源分发），某小学与非遗传习所处于外围却连接两个子社群——典型"结构洞填补者"，建议增加其正式合作地位。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练四 · 设计思维与共同体意识路径建构</h3>
+    <p><span class="tag gr">目标</span>结合定性调研与原型测试，训练干预方案设计与试点反馈。</p>
+    <p><b>五步：</b>共情（焦点小组）→ 定义（"教材与生活脱节"）→ 构思 → 原型（三代人文化对话、民族记忆地图）→ 测试（问卷/口述/课堂表现三类数据）。</p>
+    <p class="small"><b>案例：</b>"民族记忆地图"项目参与率92%、认同+0.46分、教师反馈代入感显著提升。<b>制度配套：</b>写入社区章程、专项资金、培育指标体系、居民自组织。</p>
+  </div>
+
+  <div class="card">
+    <h3>经典文献精读清单（书稿表6-2）</h3>
+    <table><tr><th>序号</th><th>文献标题</th><th>作者</th><th>刊物</th><th>年份/期</th></tr>
+    <tr><td>1</td><td>民族政策绩效评估方法的比较研究</td><td>李平</td><td>《民族研究》</td><td>2022年第1期</td></tr>
+    <tr><td>2</td><td>易地扶贫搬迁政策与民族融合路径分析</td><td>王秀兰</td><td>《贵州民族研究》</td><td>2021年第4期</td></tr>
+    <tr><td>3</td><td>社会网络视角下的民族团结建立机制研究</td><td>赵德成</td><td>《西南民族大学学报》</td><td>2020年第6期</td></tr>
+    <tr><td>4</td><td>中华民族共同体意识培育的制度机制探索</td><td>朱凌云</td><td>《思想战线》</td><td>2023年第2期</td></tr>
+    </table>
+    <div class="note"><b>精读要求：</b>每篇文献写一张"三句话卡片"——① 评估的是什么政策？② 用了什么识别策略？③ 可以支撑我评估设计的哪一步？</div>
+  </div>
+</div></section>
+
+<!-- P10 -->
+<section id="p10"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>授课要点与常见误解纠偏</h2><p>各环节的讲授要点 + 学生最易出错的六个点。</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>授课要点</h3>
+      <details open><summary>开场：政策评估不是"打分游戏"</summary><div class="body">学生容易把评估等同于算综合分。本章主线是<b>从目标到政策含义的闭环</b>：分数只是中间产物，最终要能回答"改哪里、怎么改"。四条标语：看得见、比得出、改得动、说得清。</div></details>
+      <details><summary>讲多维框架时</summary><div class="body">强调民族政策目标是<b>复合并行</b>的。经济、社会、文化三条线缺一不可。指标筛选五原则中"可得性"最容易被忽视——再好的指标拿不到数据也是空谈。</div></details>
+      <details><summary>讲赋权时</summary><div class="body">权重不是纯技术。德尔菲法让软变量被承认，熵值法让数据结构说话，融合赋权是方法论自觉。<b>必须在论文中公开权重来源</b>——这是答辩高频追问点。</div></details>
+      <details><summary>讲竞争性假设时</summary><div class="body">最大误区是当成二选一。书稿的双语教育案例结论是"双路径并存"、且存在城乡与民族文化氛围的异质性。<b>竞争性假设的价值是揭示结构性张力</b>，不是判一个输赢。</div></details>
+      <details><summary>讲毕节案例时</summary><div class="body">数字说收入+1860元，口述史说"打伙伙"没有了。两者不矛盾——这正是<b>量质互证</b>。三层嵌套：因果识别回答"是否有效"，质性研究回答"为何有效、对谁有效"。政策评估不能抽象于人之上。</div></details>
+      <details><summary>结课：给博士生的三句话</summary><div class="body">① 评估不是证明政策正确，是发现问题在哪里。② 因果结论要经得起带宽、伪断点、替代模型的折腾。③ 研究西藏政策，要把"文化适应"和"社区重构"放进评估框架，而不是只看收入曲线。</div></details>
+    </div>
+    <div class="card"><h3>六个常见误解纠偏</h3>
+      <table><tr><th>误解</th><th>纠偏</th></tr>
+      <tr><td>经济指标好=政策成功</td><td>目标是复合的；软绩效（教育公平、文化传承）同样重要</td></tr>
+      <tr><td>权重由数据决定更客观</td><td>德尔菲处理软变量，熵值看变异性，需融合并公开来源</td></tr>
+      <tr><td>竞争性假设=互斥假设</td><td>前者可并存、比解释力；后者才是H₀/H₁排他检验</td></tr>
+      <tr><td>RDD显著即因果成立</td><td>需带宽、高阶、伪断点、PSM四重稳健性检验</td></tr>
+      <tr><td>搬迁就是物理空间转移</td><td>还涉及身份认同、社会关系、文化实践的深层重构</td></tr>
+      <tr><td>群众是政策接受者</td><td>设计思维强调群众是"共创者"，自下而上</td></tr>
+      </table>
+      <div class="note r"><b>板书建议：</b>黑板只写三行——① "目标—指标—权重—评分" ② "量质互证" ③ "看得见·比得出·改得动"。其余用投影。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>学生任务单</h3>
+    <div class="ws"><h4>任务一 · 评估判定单（30分）</h4><p class="small">从"案例实验室"任选3个案例，写出应选评估设计、能支撑什么结论、不能支撑什么、书稿依据。</p></div>
+    <div class="ws"><h4>任务二 · 评估流程图（30分）</h4><p class="small">选一项民族政策，按"目标—指标—权重—评分—政策含义—因果识别"六步画图，每步写明内容与数据来源。</p></div>
+    <div class="ws"><h4>任务三 · 评估设计卡（40分）</h4><p class="small">从两个推荐选题中选一个，结合西藏大学民族学博士培养方向，写出：① 评估对象 ② 核心问题 ③ 指标体系与权重方案 ④ 识别策略与稳健性检验 ⑤ 质性补充方案 ⑥ 预期政策含义与边界。</p></div>
+    <div class="note t"><b>评分要点：</b>不看方法是否"高级"，看目标—指标—方法是否匹配、量质是否互证、是否说明结论边界。</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>《社会科学研究手册》第六章教学工具 · 西藏大学民族学博士研究生</b><br>
+  内容依据：书稿第六章正文、表6-1（熵值法流程）、表6-2（经典文献精读清单）、图6-1（共同体意识构建机制）。
+</div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.stepper button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.stepper button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.querySelectorAll('.step-panel').forEach(function(p){p.classList.remove('on')});
+    var el=document.getElementById(b.getAttribute('data-s'));if(el)el.classList.add('on');
+  })});
+  document.querySelectorAll('.crit').forEach(function(c){c.addEventListener('click',function(){
+    var st=['','y','n','p'],i=st.indexOf(c.dataset.cur||'');i=(i+1)%4;c.dataset.cur=st[i];
+    c.classList.remove('y','n','p');if(st[i])c.classList.add(st[i]);
+  })});
+  window.showVerdict=function(id){var el=document.getElementById(id);if(el)el.classList.add('show')};
+  window.vote=function(btn,id){var box=btn.closest('.vote-q');
+    box.querySelectorAll('.vote-btns button').forEach(function(x){x.style.background='#fff';x.style.color=''});
+    btn.style.background='var(--green)';btn.style.color='#fff';
+    var res=document.getElementById(id);if(res)res.classList.add('show');
+  };
+  document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){
+    var code=btn.parentElement.querySelector('pre').innerText;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(function(){flash(btn,'已复制')})}
+    else{var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');flash(btn,'已复制')}catch(e){flash(btn,'请手动复制')}document.body.removeChild(ta)}
+  })});
+  function flash(btn,text){var old=btn.textContent;btn.textContent=text;setTimeout(function(){btn.textContent=old},1400)}
+  var Q=[
+   {q:'1. 民族政策多维评估框架的核心逻辑是？',o:['只看GDP增长','目标—指标—权重—评分四位一体','只做访谈','只算平均分'],a:1,e:'多维度目标、指标体系、权重机制、综合评分四位一体。'},
+   {q:'2. 兴边富民评估的文化维度指标不包括？',o:['语言活力指数','非遗传承人数量','节庆参与率','失业率'],a:3,e:'失业率属经济维度；文化维度包括语言活力、非遗、节庆参与、认同评分等。'},
+   {q:'3. 德尔菲法的主要优势是？',o:['完全客观','能处理难以量化的软变量','不需要专家','只适合大样本'],a:1,e:'匿名多轮专家调查能避免意见领袖效应，处理民族认同、文化参与等软变量权重。'},
+   {q:'4. 熵值法赋权的依据是？',o:['专家经验','指标变异性（差异越大权重越高）','政策目标','样本量大小'],a:1,e:'变异性越大，区分能力越强，信息熵越小，权重越高；数值一致的指标权重为零。'},
+   {q:'5. 综合赋权公式正确的是？',o:['Wj=主观+客观','Wj=α·主观+(1−α)·客观','Wj=主观−客观','Wj=客观/主观'],a:1,e:'线性加权融合：Wj=α·Wj(德尔菲)+(1−α)·Wj(熵值)，常取α=0.5。'},
+   {q:'6. 竞争性假设与对立性假设的区别是？',o:['完全等价','前者可并存、比解释力；后者排他','后者可并存','前者只用于统计'],a:1,e:'竞争性假设强调路径比较与多元机制共存；对立性假设如H₀/H₁具有排他性。'},
+   {q:'7. 内蒙古双语教育的假设B是？',o:['社会流动路径','认同建构路径','经济增长路径','人口迁移路径'],a:1,e:'假设B认同建构路径：通过强化民族语言教学与文化课程，增强族群认同、文化归属感与教育自尊。'},
+   {q:'8. PSM匹配后平衡性检验的合格标准是？',o:['p<0.01','标准化差异降至10%以下','样本量>1000','R²>0.5'],a:1,e:'pstest后各协变量标准化差异降至10%以下，可认为匹配质量良好。'},
+   {q:'9. 毕节搬迁案例的断点设定在？',o:['贫困识别评分40分','贫困识别评分60分','收入10000元','年龄60岁'],a:1,e:'某县将贫困风险指数60分设为搬迁资格门槛，形成天然政策断点。'},
+   {q:'10. RDD结果"收入+1860元"说明？',o:['政策对所有人都有效','断点附近处理组的局部平均处理效应','长期均衡效应','相关关系'],a:1,e:'RDD识别的是门槛附近的局部平均处理效应（LATE），不能无条件推广到远离断点的人群。'},
+   {q:'11. 伪断点检验（55、65分）的作用是？',o:['提高样本量','验证真实断点处跳跃具有政策因果基础','降低标准误','替代平衡检验'],a:1,e:'在非真实阈值处效应不显著，说明60分处的跳跃确实来自政策而非模型设定。'},
+   {q:'12. 设计思维五步法的正确顺序是？',o:['定义—共情—构思—测试—原型','共情—定义—构思—原型—测试','构思—共情—定义—原型—测试','测试—原型—构思—定义—共情'],a:1,e:'共情(Empathize)→定义(Define)→构思(Ideate)→原型(Prototype)→测试(Test)。'}
+  ];
+  var box=document.getElementById('quizbox'),answered=0,score=0;
+  Q.forEach(function(item,idx){
+    var d=document.createElement('div');d.className='quiz';
+    var html='<p>'+item.q+'</p><div class="opts">';
+    item.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'" data-qi="'+idx+'">'+String.fromCharCode(65+i)+'. '+o+'</button>'});
+    html+='</div><div class="ans" id="qa'+idx+'">'+item.e+'</div>';
+    d.innerHTML=html;box.appendChild(d);
+  });
+  document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    var qi=parseInt(b.getAttribute('data-qi')),i=parseInt(b.getAttribute('data-i')),item=Q[qi];
+    var grp=document.querySelectorAll('.opt[data-qi="'+qi+'"]');if(grp[0].dataset.done)return;
+    grp.forEach(function(x){x.dataset.done='1';x.disabled=true;if(parseInt(x.getAttribute('data-i'))===item.a)x.classList.add('right')});
+    if(i===item.a)score++;else b.classList.add('wrong');
+    document.getElementById('qa'+qi).classList.add('show');answered++;
+    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=10?'优秀：评估体系已掌握。':score>=8?'良好：错题对应工具需回顾。':'需复习：建议重读本章。'):'');
+  })});
+  window.beforePrint=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  window.addEventListener('scroll',function(){var y=window.scrollY+130,cur=secs[0];
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
+    links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id)});
+  });
+})();
+</script>
+</body>
+</html>

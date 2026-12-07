@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第四章教学工具｜Stata 在民族研究中的实证分析技术</title>
+<style>
+:root{
+  --paper:#FBF9F4;--card:#FFF;--ink:#22262B;--muted:#616B73;
+  --blue:#1F6E8C;--blue-d:#17536B;--blue-soft:#E5F1F6;
+  --indigo:#1B3A5C;--indigo-2:#2C5A86;--indigo-soft:#E9F0F7;
+  --gold:#B8893B;--gold-soft:#FAF1DC;
+  --crimson:#9E3D32;--crimson-soft:#FAEBE7;
+  --teal:#2E7D74;--teal-soft:#E3F1EE;
+  --line:#E6DFD4;--shadow:0 6px 22px rgba(27,58,92,.07);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.78;font-size:15px}
+a{color:var(--indigo-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(125deg,#1B3A5C 0%,#1F6E8C 125%);color:#fff;padding:48px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-100px;width:330px;height:330px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.35;margin:0 0 8px}
+.hero h1 small{display:block;font-size:16px;font-weight:400;opacity:.9;margin-top:8px}
+.hero p{margin:12px 0 18px;max-width:800px;opacity:.94;font-size:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.hero-stats div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 14px;font-size:13px}
+.hero-stats b{font-family:var(--serif);font-size:19px;color:#F6DDB0;margin-right:6px}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:9px 22px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:7px 10px;border-radius:7px;transition:.18s}
+nav a:hover{background:var(--blue-soft);color:var(--blue-d)}
+nav a.active{background:var(--blue);color:#fff}
+.print-btn{margin-left:auto;white-space:nowrap;background:var(--gold);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+section{padding:48px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;border-left:5px solid var(--blue);padding-left:15px}
+.sec-num{font-family:var(--serif);font-size:31px;line-height:1;color:var(--blue);min-width:48px}
+.sec-head h2{font-family:var(--serif);font-size:24px;margin:0 0 3px;color:var(--indigo)}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:21px;margin-bottom:17px}
+.card h3{margin:0 0 12px;font-size:17px;color:var(--indigo);font-family:var(--serif)}
+.card h4{margin:16px 0 7px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+@media(max-width:850px){.grid2,.grid3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--indigo-soft);color:var(--indigo);margin:0 5px 5px 0}
+.tag.b{background:var(--blue-soft);color:var(--blue-d)}
+.tag.g{background:var(--gold-soft);color:#8A6427}
+.tag.r{background:var(--crimson-soft);color:var(--crimson)}
+.tag.t{background:var(--teal-soft);color:var(--teal)}
+.note{background:var(--gold-soft);border-left:4px solid var(--gold);padding:11px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:13px 0}
+.note.r{background:var(--crimson-soft);border-color:var(--crimson)}
+.note.t{background:var(--teal-soft);border-color:var(--teal)}
+.note.b{background:var(--blue-soft);border-color:var(--blue)}
+.small{font-size:12.8px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:11px 0}
+th{background:var(--indigo);color:#fff;text-align:left;padding:9px 11px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#FAF7F2}
+.stage{display:inline-block;background:var(--blue);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-right:5px}
+.vis{width:100%;height:auto;display:block;margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff;overflow:hidden}
+details summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--indigo);list-style:none;display:flex;align-items:center;gap:9px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸";color:var(--gold);font-size:16px;transition:.2s}
+details[open] summary:before{transform:rotate(90deg)}
+details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
+.flip{perspective:900px;height:180px;cursor:pointer;margin:10px 0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:11px;padding:14px;overflow:auto;font-size:13px}
+.flip-f{background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.flip-f b{font-family:var(--serif);font-size:16px;margin-bottom:6px;color:#F6DDB0}
+.flip-b{background:var(--blue-soft);border:1px solid #B9D8E6;transform:rotateY(180deg);color:#174558}
+.flip-b b{color:var(--crimson)}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stepper button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px;color:var(--muted)}
+.stepper button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.step-panel{display:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:#FAF7F2}
+.step-panel.on{display:block}
+pre{background:#16283C;color:#E8F1F8;border-radius:10px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.7;margin:10px 0;font-family:Consolas,"Courier New",monospace}
+pre .cm{color:#8FB3CE}
+.code-wrap{position:relative}
+.copy{position:absolute;right:9px;top:9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer}
+.vote-q{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:14px;margin:11px 0}
+.vote-q p{margin:0 0 9px;font-weight:600}
+.vote-btns{display:flex;gap:9px;flex-wrap:wrap}
+.vote-btns button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 15px;cursor:pointer;font-size:13px}
+.vote-res{display:none;margin-top:10px;background:var(--blue-soft);border-left:3px solid var(--blue);padding:10px 12px;border-radius:0 6px 6px 0;font-size:13px}
+.vote-res.show{display:block}
+.quiz{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
+.quiz p{margin:0 0 8px;font-weight:600;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--indigo-2)}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.ans{display:none;margin-top:8px;font-size:12.5px;background:var(--teal-soft);border-left:3px solid var(--teal);padding:8px 11px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.score{background:var(--indigo);color:#fff;border-radius:10px;padding:13px 17px;margin-top:14px;font-size:14px}
+.score b{font-size:21px;color:#F6DDB0}
+.case{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:9px;padding:14px;background:#fff;margin:11px 0}
+.case h4{margin:0 0 7px;color:var(--blue-d);font-family:var(--serif);font-size:14.5px}
+.criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+@media(max-width:760px){.criteria{grid-template-columns:1fr}}
+.crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+.crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
+.verdict{display:none;margin-top:9px;background:var(--blue-soft);border-radius:8px;padding:10px 12px;font-size:13px}
+.verdict.show{display:block}
+.ws{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;margin:10px 0}
+.ws h4{margin:0 0 8px;color:var(--indigo);font-family:var(--serif)}
+footer{background:var(--indigo);color:#DCE7F0;margin-top:45px;padding:27px 0;font-size:12.5px}
+footer b{color:#F6DDB0}
+@media print{
+ body{background:#fff;font-size:11.5px}
+ nav,.print-btn,.vote-btns,.opts,.crit,.copy{display:none!important}
+ .hero{background:#1B3A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0}
+ section{padding:15px 0;break-inside:avoid}
+ .card,.case,.ws{box-shadow:none;break-inside:avoid}
+ details .body{display:block!important}
+ .flip{height:auto!important;perspective:none!important}
+ .flip-in{transform:none!important;position:static!important}
+ .flip-f,.flip-b{position:static!important;backface-visibility:visible!important;transform:none!important;margin-bottom:6px}
+ .ans,.vote-res,.verdict,.step-panel{display:block!important}
+ pre{background:#F2F4F6;color:#16283C;border:1px solid #ccc}
+ .grid2,.grid3{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">《社会科学研究手册》第四章 · 配套教学工具 · 西藏大学民族学博士研究生</span>
+  <h1>Stata 实证技术：从数据到证据<small>数据清洗 · OLS与因果推断 · 面板与空间计量 · PSM与RDD</small></h1>
+  <p>本章把书稿四节内容转化为可直接在课堂上使用的教学组件：授课流程、知识地图、命令工具箱、代码实验室、方法选择决策树、通俗案例、随堂测验、四项训练。所有交互无需联网，代码一键复制，可打印成讲义。</p>
+  <div class="hero-stats">
+    <div><b>4</b>节内容全覆盖</div>
+    <div><b>8</b>个代码实验室</div>
+    <div><b>12</b>道随堂测验</div>
+    <div><b>30+</b>条可复制命令</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html" style="background:var(--gold);color:#fff;font-weight:700">⌂ 课程首页</a>
+  <a href="#p0">授课总览</a>
+  <a href="#p1">知识地图</a>
+  <a href="#p2">命令工具箱</a>
+  <a href="#p3">概念翻转卡</a>
+  <a href="#p4">代码实验室</a>
+  <a href="#p5">方法决策树</a>
+  <a href="#p6">因果阶梯</a>
+  <a href="#p7">观点投票</a>
+  <a href="#p8">随堂测验</a>
+  <a href="#p9">学术实践</a>
+  <a href="#p10">授课要点</a>
+  <button class="print-btn" onclick="beforePrint();window.print()">打印讲义</button>
+</div></nav>
+
+<!-- P0 -->
+<section id="p0"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>核心任务：让学生为给定的研究问题选对命令，并说清每一步在识别什么。</p></div></div>
+  <div class="card">
+    <h3>教学闭环与产出物</h3>
+    <table>
+      <tr><th>课时</th><th>环节</th><th>工具</th><th>教师动作</th><th>学生产出</th></tr>
+      <tr><td rowspan="5">第1课时<br>数据与基础模型</td><td><span class="stage">导入</span>5′</td><td>观点投票</td><td>抛出"回归显著就有因果吗"，现场投票</td><td>立场表态</td></tr>
+      <tr><td><span class="stage">讲授</span>25′</td><td>命令工具箱 + 知识地图</td><td>讲清洗、描述、OLS 三阶段的命令逻辑</td><td>命令链条笔记</td></tr>
+      <tr><td><span class="stage">实操</span>30′</td><td>代码实验室（8个）</td><td>带学生为场景选命令并解释系数</td><td>命令判定单</td></tr>
+      <tr><td><span class="stage">训练</span>20′</td><td>变量构建与数据清洗</td><td>gen/egen/replace/xtset 实操</td><td>分析用数据集</td></tr>
+      <tr><td><span class="stage">收束</span>10′</td><td>方法决策树</td><td>点明"问题决定命令，不是命令决定问题"</td><td>一页纸决策图</td></tr>
+      <tr><td rowspan="5">第2课时<br>因果与高级模型</td><td><span class="stage">讲授</span>20′</td><td>因果识别阶梯</td><td>OLS→IV→DID→PSM/RDD 的识别逻辑</td><td>方法阶梯图</td></tr>
+      <tr><td><span class="stage">实操</span>25′</td><td>面板与空间计量代码</td><td>xtreg、Hausman、Moran's I、spregress 实操</td><td>do 文件片段</td></tr>
+      <tr><td><span class="stage">辨析</span>20′</td><td>概念翻转卡</td><td>固定效应vs随机效应、空间滞后vs空间误差等</td><td>辨析表</td></tr>
+      <tr><td><span class="stage">检测</span>15′</td><td>随堂测验</td><td>12题自动计分，错题即时讲评</td><td>测验得分</td></tr>
+      <tr><td><span class="stage">延伸</span>10′</td><td>学术实践：选题孵化</td><td>把选题改造成可执行的技术路线</td><td>技术路线卡</td></tr>
+    </table>
+    <div class="note"><b>课堂纪律：</b>本章最容易上成"命令背诵课"。务必坚持一条：<b>每条命令都要回答"它在识别什么"</b>。学生跑出结果不算完成，能解释系数含义、识别前提与一句警告才算完成。</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>教学目标</h3><p class="small"><b>知识：</b>掌握清洗、描述、OLS、IV/DID、面板、空间计量的适用场景。<br><b>能力：</b>能为研究问题选对模型，写好可复现 do 文件，解释结果。<br><b>价值：</b>拒绝"先跑回归再倒推假说"的技术炫技。</p></div>
+    <div class="card"><h3>课前准备</h3><p class="small">通读书稿第四章；预览本工具的命令工具箱与代码实验室；准备一台装有 Stata 的电脑或纸面抄写代码。</p></div>
+    <div class="card"><h3>课后产出</h3><p class="small">一份命令判定单（3个场景）+ 一段可复现 do 文件 + 一张技术路线卡。三者合一即为本章学习档案，可作为开题报告的技术部分初稿。</p></div>
+  </div>
+</div></section>
+
+<!-- P1 -->
+<section id="p1"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>知识地图：一图看懂第四章</h2><p>四条主线：数据基础 → 回归因果 → 高级模型 → 学术实践。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1080 460" role="img" aria-label="第四章知识结构图">
+      <rect x="20" y="20" width="1040" height="420" rx="16" fill="#FAF7F2" stroke="#E6DFD4"/>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <text x="540" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F6E8C" font-family="Songti SC,serif">第四章　Stata 在民族研究中的实证分析技术</text>
+        <rect x="45" y="85" width="245" height="330" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="167" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">第一节　数据整理与描述</text>
+        <text x="62" y="145" font-size="12.5" fill="#22262B">数据清洗</text>
+        <text x="78" y="168" font-size="11.5" fill="#616B73">mi impute 多重插补</text>
+        <text x="78" y="189" font-size="11.5" fill="#616B73">异常值识别（±3标准差）</text>
+        <text x="78" y="210" font-size="11.5" fill="#616B73">民族变量哑文化</text>
+        <text x="78" y="231" font-size="11.5" fill="#616B73">因子分析提文化潜变量</text>
+        <text x="62" y="259" font-size="12.5" fill="#22262B">描述统计与可视化</text>
+        <text x="78" y="282" font-size="11.5" fill="#616B73">summarize·tabstat</text>
+        <text x="78" y="303" font-size="11.5" fill="#616B73">histogram·kdensity·graph combine</text>
+        <text x="78" y="324" font-size="11.5" fill="#616B73">spmap 空间热力图</text>
+        <text x="78" y="345" font-size="11.5" fill="#616B73">graph export 输出</text>
+        <text x="78" y="380" font-size="11.5" fill="#1B3A5C" font-weight="bold">数据是研究可信度的根基</text>
+
+        <rect x="305" y="85" width="245" height="330" rx="11" fill="#E5F1F6" stroke="#1F6E8C"/>
+        <text x="427" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#17536B">第二节　回归与因果推断</text>
+        <text x="322" y="145" font-size="12.5" fill="#22262B">OLS：三区三州教育扶贫</text>
+        <text x="338" y="168" font-size="11.5" fill="#616B73">regress + i.ethnicity</text>
+        <text x="338" y="189" font-size="11.5" fill="#616B73">中介路径·分组·交互项</text>
+        <text x="338" y="210" font-size="11.5" fill="#616B73">margins 边际效应图</text>
+        <text x="338" y="231" font-size="11.5" fill="#616B73">estat hettest / vif</text>
+        <text x="322" y="259" font-size="12.5" fill="#22262B">IV：西部大开发</text>
+        <text x="338" y="282" font-size="11.5" fill="#616B73">工具变量=距省会距离</text>
+        <text x="338" y="303" font-size="11.5" fill="#616B73">ivregress 2sls + firststage</text>
+        <text x="322" y="331" font-size="12.5" fill="#22262B">DID：一带一路贸易</text>
+        <text x="338" y="352" font-size="11.5" fill="#616B73">gen did = treated×post</text>
+        <text x="338" y="373" font-size="11.5" fill="#17536B" font-weight="bold">平行趋势检验不可省</text>
+
+        <rect x="565" y="85" width="245" height="330" rx="11" fill="#E3F1EE" stroke="#2E7D74"/>
+        <text x="687" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#215E57">第三节　面板与空间计量</text>
+        <text x="582" y="145" font-size="12.5" fill="#22262B">面板数据：30个自治州</text>
+        <text x="598" y="168" font-size="11.5" fill="#616B73">xtset id year</text>
+        <text x="598" y="189" font-size="11.5" fill="#616B73">FE / RE + Hausman检验</text>
+        <text x="598" y="210" font-size="11.5" fill="#616B73">双向固定效应 i.year</text>
+        <text x="598" y="231" font-size="11.5" fill="#616B73">系统GMM（xtabond2）</text>
+        <text x="582" y="259" font-size="12.5" fill="#22262B">空间计量：文化线路</text>
+        <text x="598" y="282" font-size="11.5" fill="#616B73">权重矩阵 W1/W2</text>
+        <text x="598" y="303" font-size="11.5" fill="#616B73">Moran I 空间自相关</text>
+        <text x="598" y="324" font-size="11.5" fill="#616B73">空间滞后 lag / 误差 error</text>
+        <text x="598" y="345" font-size="11.5" fill="#616B73">LISA 与 spmap 热点图</text>
+        <text x="598" y="380" font-size="11.5" fill="#215E57" font-weight="bold">文化要素超越行政边界</text>
+
+        <rect x="825" y="85" width="210" height="330" rx="11" fill="#FAF1DC" stroke="#B8893B"/>
+        <text x="930" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6427">第四节　学术实践</text>
+        <text x="842" y="145" font-size="12.5" fill="#22262B">选题一：PSM</text>
+        <text x="858" y="168" font-size="11.5" fill="#616B73">政策干预因果效应</text>
+        <text x="842" y="196" font-size="12.5" fill="#22262B">选题二：固定效应</text>
+        <text x="858" y="219" font-size="11.5" fill="#616B73">公共服务可及性空间差异</text>
+        <line x1="842" y1="238" x2="1015" y2="238" stroke="#DDC79A"/>
+        <text x="842" y="264" font-size="12.5" fill="#22262B">四项训练</text>
+        <text x="858" y="287" font-size="11.5" fill="#616B73">变量构建与面板清洗</text>
+        <text x="858" y="308" font-size="11.5" fill="#616B73">双向固定效应实操</text>
+        <text x="858" y="329" font-size="11.5" fill="#616B73">PSM 操作流程</text>
+        <text x="858" y="350" font-size="11.5" fill="#616B73">RDD 实证训练</text>
+        <text x="858" y="380" font-size="11.5" fill="#8A6427" font-weight="bold">表4-1 文献精读</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- P2 -->
+<section id="p2"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>命令工具箱：七组命令的用途</h2><p>点击看每组命令解决什么问题、关键命令是什么、常见坑在哪。</p></div></div>
+  <div class="card">
+    <div class="stepper">
+      <button class="on" data-s="t1">数据清洗</button>
+      <button data-s="t2">描述统计</button>
+      <button data-s="t3">OLS</button>
+      <button data-s="t4">IV 与 DID</button>
+      <button data-s="t5">面板模型</button>
+      <button data-s="t6">空间计量</button>
+      <button data-s="t7">PSM 与 RDD</button>
+    </div>
+    <div class="step-panel on" id="t1"><h4>让数据可用</h4><p><b>解决什么：</b>缺失、异常、类别变量不能直接进模型。</p><div class="code-wrap"><button class="copy">复制</button><pre>mi set mlong
+mi register imputed income
+mi register regular age education ethnicity
+mi impute regress income age education ethnicity, add(5)
+mi estimate: regress income age education
+
+summarize income, meanonly
+gen income_outlier = abs(income - r(mean)) &gt; 3*r(sd)
+tabulate ethnicity, generate(ethnic_)
+factor q1 q2 q3 q4 q5
+predict culture_index</pre></div><p class="small"><b>关键：</b>多重插补适用于非完全随机缺失（MAR）；因子分析可把"文化认同"这类潜变量变成连续变量。</p></div>
+    <div class="step-panel" id="t2"><h4>先看清楚数据长什么样</h4><p><b>解决什么：</b>建模前建立直觉、发现空间格局与分组依据。</p><div class="code-wrap"><button class="copy">复制</button><pre>summarize gdp_pc pop_density minority_share
+tabstat gdp_pc minority_share, by(region) ///
+  statistics(mean sd min max)
+histogram gdp_pc, percent normal
+kdensity gdp_pc, lwidth(medthick)
+graph combine g1 g2 g3, col(1)
+spmap gdp_pc using "china_gis_shp.dta", id(id) ///
+  fcolor(Blues) clmethod(quantile)
+graph export gdp_density.png, width(800) replace</pre></div><p class="small"><b>关键：</b>图形用于提出假设，本身不是因果证据。</p></div>
+    <div class="step-panel" id="t3"><h4>基准回归与异质性</h4><p><b>解决什么：</b>变量初步筛选、方向性验证、效应量估计。</p><div class="code-wrap"><button class="copy">复制</button><pre>regress score policy_zone income parent_edu ///
+  gender i.ethnicity
+regress score policy_zone motivation income ///
+  parent_edu gender i.ethnicity
+gen inter_ethnicity = policy_zone * (ethnicity == 2)
+regress score policy_zone inter_ethnicity ///
+  income parent_edu gender
+margins ethnicity, at(policy_zone=(0 1))
+marginsplot
+estat hettest
+estat vif
+regress score policy_zone income parent_edu ///
+  gender i.ethnicity, vce(robust)</pre></div><p class="small"><b>关键：</b><code>i.ethnicity</code>自动生成哑变量；异方差用 <code>vce(robust)</code>。</p></div>
+    <div class="step-panel" id="t4"><h4>处理内生性</h4><p><b>解决什么：</b>政策选择非随机、遗漏变量、反向因果。</p><div class="code-wrap"><button class="copy">复制</button><pre>* 工具变量：西部大开发
+ivregress 2sls gdp (policy = distance_to_capital) controls
+estat firststage
+estat endog
+
+* 双重差分：一带一路
+gen did = treated * post
+xtset id year
+xtreg trade_total treated##post controls, fe vce(cluster id)
+did_multiplegt trade_total treated year id, robust dynamic
+gen year2011 = year == 2011
+reg trade_total year2011 year2012 year2013 ///
+  treated post did, vce(cluster id)</pre></div><div class="note r"><b>关键前提：</b>IV 需相关性与外生性（F&gt;10）；DID 需平行趋势——政策前交互项不显著。这两个检验不通过，结果就不能讲因果。</div></div>
+    <div class="step-panel" id="t5"><h4>控制不可观测的个体与时间</h4><p><b>解决什么：</b>民族地区特有的制度、文化、历史背景差异（不随时间变）；宏观政策与经济周期（随地区不变）。</p><div class="code-wrap"><button class="copy">复制</button><pre>xtset id year
+xtreg gdp_pc capital labor fdi, fe vce(cluster id)
+xtreg gdp_pc capital labor fdi, re vce(cluster id)
+estimates store fe_model
+estimates store re_model
+hausman fe_model re_model
+xtreg gdp_pc capital labor fdi i.year, fe vce(cluster id)
+xtabond2 gdp_pc L.gdp_pc capital labor fdi, ///
+  gmm(L.gdp_pc capital fdi, lag(2 .)) ///
+  ivstyle(labor, equation(level)) twostep robust
+estat abond
+estat sargan</pre></div><p class="small"><b>关键：</b>Hausman 显著（p&lt;0.05）选 FE；路径依赖用系统GMM，并做 AR 与 Sargan 检验。</p></div>
+    <div class="step-panel" id="t6"><h4>让空间进入模型</h4><p><b>解决什么：</b>文化要素传播超越行政边界，存在空间扩散与区域依赖。</p><div class="code-wrap"><button class="copy">复制</button><pre>spmatrix create idistance W1 xcoord ycoord, normalize
+spmatrix create knearest W2 xcoord ycoord, k(4) normalize
+spmatrix set W1
+spatgsa culture_index, name(W1)
+spregress culture_index income transport_access ///
+  minority_share, lag(W1) vce(robust)
+spregress culture_index income transport_access ///
+  minority_share, error(W1) vce(robust)
+spmap culture_index using "shapefile.dta", id(id) ///
+  fcolor(Reds) clmethod(quantile)</pre></div><p class="small"><b>关键：</b>Moran's I&gt;0 且显著才有空间聚集；滞后模型看"传染"，误差模型看"遗漏变量的空间聚集"。</p></div>
+    <div class="step-panel" id="t7"><h4>近似实验的两种设计</h4><p><b>解决什么：</b>无法做随机实验时，构造可比的对照组或利用制度门槛。</p><div class="code-wrap"><button class="copy">复制</button><pre>* PSM：参与民族团结创建项目
+logit treat edu age urban
+predict pscore
+psmatch2 treat (income) edu age urban, ///
+  method(knn) neighbor(1)
+pstest edu age urban, both
+
+* RDD：搬迁政策收入门槛
+gen treat = income &gt;= 10000
+rdplot satisfy income, c(10000)
+rdrobust satisfy income, c(10000)</pre></div><p class="small"><b>关键：</b>PSM 必须做匹配后平衡检验（pstest）；RDD 必须画图看断点处是否有跳跃，并报告 LATE 与置信区间。</p></div>
+  </div>
+</div></section>
+
+<!-- P3 -->
+<section id="p3"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>概念翻转卡：六组必辨概念</h2><p>点击卡片翻面看辨析要点。</p></div></div>
+  <div class="grid2">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>OLS vs IV</b>什么时候最小二乘法不够用？</div>
+      <div class="flip-b"><b>OLS：</b>简洁、易解释，适合探索性验证；但要求解释变量与误差项不相关。<br><b>IV：</b>当政策变量与不可观测的经济基础、动员能力相关（内生）时，用外生工具变量（如距省会距离）剥离外生变动。<br><b>检验：</b>estat firststage 看 F 值是否远大于10，estat endog 检验内生性。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>DID vs 普通前后对比</b>为什么必须找对照？</div>
+      <div class="flip-b"><b>前后对比：</b>把政策前后的变化都归因于政策——但经济本来就在增长，会高估效果。<br><b>DID：</b>比较处理组与控制组"变化量的差异"，减掉共同时间趋势。<br><b>前提：</b>平行趋势假设——政策前两组趋势应相似。用年份虚拟变量检验，政策前交互项不显著才成立。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>固定效应 FE vs 随机效应 RE</b>该用哪个？</div>
+      <div class="flip-b"><b>FE：</b>假设每个个体有不随时间变的不可观测效应，自动剔除时间不变变量（如地理特征），聚焦个体内部变化。<br><b>RE：</b>假设个体效应与解释变量不相关，更节省自由度。<br><b>选择：</b>Hausman 检验显著（p&lt;0.05）则拒绝RE，用FE。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>空间滞后 vs 空间误差</b>都是空间相关，差别在哪？</div>
+      <div class="flip-b"><b>空间滞后（lag）：</b>一个地区的文化特征受邻近地区文化状态直接影响——"传染效应"，系数rho衡量扩散强度。<br><b>空间误差（error）：</b>主变量间无直接传染，但误差项存在空间相关——由测量误差或遗漏变量引起，系数lambda衡量关联程度。<br><b>前提：</b>先看Moran's I，不显著就别硬上空间模型。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>PSM vs RDD</b>两种准实验怎么选？</div>
+      <div class="flip-b"><b>PSM：</b>根据可观测特征（年龄、教育、城乡）给处理组找"双胞胎"，估计ATT。适合处理是自选的、有明确协变量。<br><b>RDD：</b>利用制度门槛（如收入10000元），门槛附近个体近似随机分配，估计局部平均处理效应LATE。<br><b>共同点：</b>都需画图和平衡/稳健性检验，不是跑一条命令就完事。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>显著性 vs 因果性</b>p&lt;0.05 说明什么？</div>
+      <div class="flip-b"><b>显著性：</b>说明在既定模型与假设下，系数不太可能为零——是统计关系。<br><b>因果性：</b>要求满足识别策略的前提（IV外生、DID平行趋势、PSM平衡、RDD连续）。<br><b>教学底线：</b>先有问题与假说，再选模型；不能"先跑回归，再按显著性倒推故事"。</div>
+    </div></div>
+  </div>
+  <div class="note"><b>翻转卡使用法：</b>教师逐张投影正面，请学生说出区别，再点击翻面。</div>
+</div></section>
+
+<!-- P4 -->
+<section id="p4"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>代码实验室：给场景选命令</h2><p>先把每个场景的三问点选一遍，再点"查看解析"对照。判断依据比答案更重要。</p></div></div>
+
+  <div class="card">
+    <h3>判断工具：选命令的三个问题</h3>
+    <div class="grid3">
+      <div><span class="tag b">问题一</span><p class="small"><b>要识别什么？</b>描述差异→sum/tabstat；净效应→OLS；因果→IV/DID/PSM/RDD。</p></div>
+      <div><span class="tag b">问题二</span><p class="small"><b>数据结构是什么？</b>截面→regress；面板→xtset+xtreg；地理→spmatrix+spregress。</p></div>
+      <div><span class="tag b">问题三</span><p class="small"><b>前提能成立吗？</b>IV外生？平行趋势？平衡性？Moran's I显著？不能就别硬上。</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景一 · 收入变量缺失15%</h3><div class="case">
+      <h4>一句话故事：CFPS数据里收入有约15%没填，而且缺失跟教育程度有关——受教育高的人更不愿报收入。</h4>
+      <p class="small">直接删掉会系统性丢掉一群人；简单填均值会把分布压平。</p>
+      <div class="criteria" data-case="c1"><div class="crit" data-v="y">① 多重插补？</div><div class="crit" data-v="n">② 直接删除？</div><div class="crit" data-v="p">③ 均值替代？</div></div>
+      <button onclick="showVerdict('c1')" style="border:1px solid var(--blue);background:#fff;color:var(--blue-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c1"><b>书稿做法：多重插补。</b>mi set mlong → mi register imputed income → mi impute regress income age education ethnicity, add(5) → mi estimate: regress。适用于非完全随机缺失（MAR），生成5组插补样本后再估计。<b>警告：</b>插补模型要包含与缺失相关的变量，否则仍是偏的。</div>
+    </div></div>
+
+    <div class="card"><h3>场景二 · 想看政策对不同民族的效果</h3><div class="case">
+      <h4>一句话故事：三区三州教育扶贫是不是对藏族学生更有效？分组跑回归当然可以，可两组样本量差很多，系数能不能直接比？</h4>
+      <p class="small">书稿给出两条路：分组回归，或加交互项后在同一模型里检验差异。</p>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① 分组回归？</div><div class="crit" data-v="y">② 交互项？</div><div class="crit" data-v="y">③ marginsplot？</div></div>
+      <button onclick="showVerdict('c2')" style="border:1px solid var(--blue);background:#fff;color:var(--blue-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c2"><b>书稿做法：异质性分析三步。</b>① <code>regress ... if ethnicity==2</code> 分组；② <code>gen inter_ethnicity = policy_zone * (ethnicity == 2)</code> 加交互项，检验特定民族是否响应更敏感；③ <code>margins ethnicity, at(policy_zone=(0 1))</code> + <code>marginsplot</code> 画图。<b>关键：</b>交互项系数的显著性才是"差异是否显著"的证据。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景三 · 西部大开发对GDP的影响</h3><div class="case">
+      <h4>一句话故事：政策不是随机落的——基础好的地方更容易被选上。直接回归说"政策提高了GDP"，可能是把原有优势算成了政策效果。</h4>
+      <p class="small">书稿用"距省会城市直线距离"当工具变量，捕捉政策倾向性投放的外生部分。</p>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="y">① IV？</div><div class="crit" data-v="y">② firststage？</div><div class="crit" data-v="y">③ exogeneity？</div></div>
+      <button onclick="showVerdict('c3')" style="border:1px solid var(--blue);background:#fff;color:var(--blue-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c3"><b>书稿做法：ivregress 2sls gdp (policy = distance_to_capital) controls。</b>随后 estat firststage 看F值是否远大于10（弱工具检验），estat endog 检验内生性。<b>警告：</b>"距省会距离"是否真的只通过政策影响GDP？若它本身影响交通与市场可达性，排他性假设就站不住——这是必须讨论的边界。</div>
+    </div></div>
+
+    <div class="card"><h3>场景四 · 一带一路对边境贸易的冲击</h3><div class="case">
+      <h4>一句话故事：2013年政策启动，沿边民族地区是对照组还是处理组？贸易额本来就在涨，怎么把"趋势"和"政策"分开？</h4>
+      <p class="small">书稿用DID：处理组是沿边地区，政策后为post，交互项才是政策净效应。</p>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="y">① DID？</div><div class="crit" data-v="y">② 平行趋势？</div><div class="crit" data-v="p">③ 多期DID？</div></div>
+      <button onclick="showVerdict('c4')" style="border:1px solid var(--blue);background:#fff;color:var(--blue-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c4"><b>书稿做法：gen did = treated*post；xtset id year；xtreg trade_total treated##post controls, fe vce(cluster id)。</b>平行趋势检验：生成政策前年份虚拟变量加入模型，若政策前交互项不显著则成立。处理时间不一致时用 did_multiplegt。<b>警告：</b>平行趋势不成立，DID 的"因果"就无从谈起。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景五 · 30个自治州20年经济增长</h3><div class="case">
+      <h4>一句话故事：手上有1998—2023年30个自治州的面板。每个州有自己的地理、历史、制度底色，全国又shared同样的经济周期——怎么同时控制这两头？</h4>
+      <p class="small">书稿用双向固定效应：个体FE管"不随时间变的"，i.year管"不随地区变的"。</p>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① FE？</div><div class="crit" data-v="y">② 双向FE？</div><div class="crit" data-v="y">③ Hausman？</div></div>
+      <button onclick="showVerdict('c5')" style="border:1px solid var(--blue);background:#fff;color:var(--blue-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c5"><b>书稿做法：xtset id year → xtreg gdp_pc capital labor fdi, fe vce(cluster id) → 加 i.year 做双向固定效应 → hausman 检验FE/RE。</b>若增长有路径依赖（去年GDP影响今年），用系统GMM：<code>xtabond2 gdp_pc L.gdp_pc ..., gmm(...) ivstyle(...) twostep robust</code>，再做 estat abond 与 estat sargan。<b>警告：</b>FE会自动剔除所有时间不变变量——如果你的核心解释变量恰恰是不随时间变的（如地理），FE就估不出来。</div>
+    </div></div>
+
+    <div class="card"><h3>场景六 · 民族文化交流是否跨边界</h3><div class="case">
+      <h4>一句话故事：滇黔桂藏交界，语言、节庆、习俗沿着"空间邻接—族群迁移—仪式互动"跨界流动。一个县的文化活动强度，可能受邻县影响。</h4>
+      <p class="small">普通回归假设观测独立，这里显然不成立——需要空间计量。</p>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="y">① 权重矩阵？</div><div class="crit" data-v="y">② Moran I？</div><div class="crit" data-v="p">③ lag还是error？</div></div>
+      <button onclick="showVerdict('c6')" style="border:1px solid var(--blue);background:#fff;color:var(--blue-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c6"><b>书稿做法：spmatrix create idistance W1 xcoord ycoord, normalize → spatgsa culture_index, name(W1) 检验Moran's I → 若显著，lag(W1) 做空间滞后模型（看传染效应）或 error(W1) 做空间误差模型 → spmap 画热点图。</b><b>警告：</b>矩阵怎么定义（反距离/近邻/邻接）会直接影响结果，须做敏感性讨论；I不显著就别硬上空间模型。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景七 · 民族团结创建项目有没有用</h3><div class="case">
+      <h4>一句话故事：有人参加了创建项目、有人没参加，直接比收入不公平——参加的人本来可能就更积极、教育更好。</h4>
+      <p class="small">书稿用PSM：给每个参加者在未参加者中找一个"教育、年龄、城乡都像"的双胞胎。</p>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="y">① logit估倾向？</div><div class="crit" data-v="y">② psmatch2？</div><div class="crit" data-v="y">③ pstest平衡？</div></div>
+      <button onclick="showVerdict('c7')" style="border:1px solid var(--blue);background:#fff;color:var(--blue-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c7"><b>书稿做法：logit treat edu age urban → predict pscore → psmatch2 treat (income) edu age urban, method(knn) neighbor(1) → pstest edu age urban, both → 报告ATT与置信区间，画Love Plot。</b><b>警告：</b>匹配只能平衡<b>可观测</b>变量；不可观测的动机差异仍可能残留。这是PSM的边界，不能回避。</div>
+    </div></div>
+
+    <div class="card"><h3>场景八 · 搬迁政策收入门槛</h3><div class="case">
+      <h4>一句话故事：政策规定年人均收入低于10000元的家庭才能获得易地搬迁支持。门槛上下的人几乎一样，只差一点点——这是天然的准实验。</h4>
+      <p class="small">书稿用RDD：看满意度在10000元这个断点处有没有跳跃。</p>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="y">① rdplot看图？</div><div class="crit" data-v="y">② rdrobust估计？</div><div class="crit" data-v="p">③ LATE边界？</div></div>
+      <button onclick="showVerdict('c8')" style="border:1px solid var(--blue);background:#fff;color:var(--blue-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c8"><b>书稿做法：gen treat = income &gt;= 10000 → rdplot satisfy income, c(10000) 观察断点处跳跃 → rdrobust satisfy income, c(10000) 估计LATE与置信区间。</b><b>警告：</b>RDD识别的是<b>门槛附近</b>的局部平均处理效应，不能推广到远离门槛的人群；还要检验个体能否精确操控门槛变量。</div>
+    </div></div>
+  </div>
+  <div class="note r"><b>教学提醒：</b>命令选择不追求"越高级越好"。重点看学生能否说出<b>识别前提</b>——用什么假设把相关变成因果，这个假设在数据里站不站得住。</div>
+</div></section>
+
+<!-- P5 -->
+<section id="p5"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>方法决策树：从研究问题到 Stata 命令</h2><p>先看问题类型与数据结构，再选命令。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1060 420" role="img" aria-label="Stata方法选择决策树">
+      <defs><marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1F6E8C"/></marker></defs>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <rect x="400" y="25" width="260" height="52" rx="10" fill="#1B3A5C"/>
+        <text x="530" y="58" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">我的研究问题是什么？</text>
+        <path d="M530 77 L530 105" stroke="#1F6E8C" stroke-width="2" marker-end="url(#arw)"/>
+        <rect x="400" y="110" width="260" height="48" rx="10" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="530" y="140" text-anchor="middle" font-size="13.5" fill="#1B3A5C">结构是什么 · 差异有多大 · 关系是否显著</text>
+
+        <rect x="30" y="195" width="235" height="150" rx="10" fill="#E9F0F7" stroke="#2C5A86" stroke-width="2"/>
+        <text x="147" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#1B3A5C">描述与探索</text>
+        <text x="147" y="252" text-anchor="middle" font-size="11.5" fill="#616B73">summarize · tabstat</text>
+        <text x="147" y="274" text-anchor="middle" font-size="11.5" fill="#616B73">histogram · kdensity</text>
+        <text x="147" y="296" text-anchor="middle" font-size="11.5" fill="#616B73">graph combine · spmap</text>
+        <text x="147" y="326" text-anchor="middle" font-size="11" fill="#1B3A5C">产出：假设，不是因果</text>
+
+        <rect x="290" y="195" width="235" height="150" rx="10" fill="#E5F1F6" stroke="#1F6E8C" stroke-width="2"/>
+        <text x="407" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#17536B">净效应估计</text>
+        <text x="407" y="252" text-anchor="middle" font-size="11.5" fill="#616B73">截面：regress + vce(robust)</text>
+        <text x="407" y="274" text-anchor="middle" font-size="11.5" fill="#616B73">面板：xtset + xtreg, fe</text>
+        <text x="407" y="296" text-anchor="middle" font-size="11.5" fill="#616B73">异质性：交互项 + margins</text>
+        <text x="407" y="326" text-anchor="middle" font-size="11" fill="#17536B">产出：条件相关关系</text>
+
+        <rect x="550" y="195" width="235" height="150" rx="10" fill="#E3F1EE" stroke="#2E7D74" stroke-width="2"/>
+        <text x="667" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#215E57">因果识别</text>
+        <text x="667" y="252" text-anchor="middle" font-size="11.5" fill="#616B73">IV：ivregress 2sls</text>
+        <text x="667" y="274" text-anchor="middle" font-size="11.5" fill="#616B73">DID：treated×post</text>
+        <text x="667" y="296" text-anchor="middle" font-size="11.5" fill="#616B73">PSM / RDD</text>
+        <text x="667" y="326" text-anchor="middle" font-size="11" fill="#215E57">产出：带前提的因果</text>
+
+        <rect x="810" y="195" width="220" height="150" rx="10" fill="#FAF1DC" stroke="#B8893B" stroke-width="2"/>
+        <text x="920" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#8A6427">空间结构</text>
+        <text x="920" y="252" text-anchor="middle" font-size="11.5" fill="#616B73">spmatrix 权重矩阵</text>
+        <text x="920" y="274" text-anchor="middle" font-size="11.5" fill="#616B73">spatgsa Moran I</text>
+        <text x="920" y="296" text-anchor="middle" font-size="11.5" fill="#616B73">spregress lag/error</text>
+        <text x="920" y="326" text-anchor="middle" font-size="11" fill="#8A6427">产出：空间依赖效应</text>
+
+        <path d="M460 158 L160 190" stroke="#1F6E8C" stroke-width="2" marker-end="url(#arw)"/>
+        <path d="M500 158 L400 190" stroke="#1F6E8C" stroke-width="2" marker-end="url(#arw)"/>
+        <path d="M560 158 L660 190" stroke="#1F6E8C" stroke-width="2" marker-end="url(#arw)"/>
+        <path d="M600 158 L910 190" stroke="#1F6E8C" stroke-width="2" marker-end="url(#arw)"/>
+        <text x="530" y="395" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F6E8C" font-family="Songti SC,serif">问题决定命令，不是命令决定问题</text>
+      </g>
+    </svg>
+    <div class="note b"><b>课堂练习：</b>请学生给出自己的选题，沿决策树走一遍，写出拟用命令与识别前提。教师检查标准：能否回答"为什么不用另一种方法"。</div>
+  </div>
+</div></section>
+
+<!-- P6 -->
+<section id="p6"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06</div><div><h2>因果识别阶梯：从相关到因果</h2><p>越往上，识别前提越强，能讲的话也越谨慎。</p></div></div>
+  <div class="card">
+    <div class="stepper">
+      <button class="on" data-s="s1">第一级 · 描述相关</button>
+      <button data-s="s2">第二级 · 净效应</button>
+      <button data-s="s3">第三级 · 准实验</button>
+      <button data-s="s4">第四级 · 前提检验</button>
+    </div>
+    <div class="step-panel on" id="s1"><h4>先看数据长什么样</h4><p>summarize、tabstat、histogram、kdensity、spmap。这个阶段只能说"什么和什么一起变化"，不能说"因为A所以B"。<br><span class="small">书稿强调：图形用于发现空间格局与分组依据，为后续建模提出假设——但它本身不是因果证据。</span></p></div>
+    <div class="step-panel" id="s2"><h4>控制可观测的混淆因素</h4><p>regress 加控制变量；面板用 xtreg fe 控制不随时间变的个体特征；双向FE再加 i.year 控制时间冲击。<br><span class="small">局限：只能控制<b>能观测到</b>的东西。遗漏变量偏误仍在。</span></p></div>
+    <div class="step-panel" id="s3"><h4>构造近似随机</h4><p>IV 借外生工具变量；DID 借群体与时间的双重差分；PSM 借可观测特征的匹配；RDD 借制度门槛附近的近似随机。<br><span class="small">这一步才谈得上"因果效应"，但每一条路都有自己的前提。</span></p></div>
+    <div class="step-panel" id="s4"><h4>检验前提，而不是只报系数</h4><p><b>IV：</b>estat firststage（F&gt;10）、estat endog。<br><b>DID：</b>政策前年份虚拟变量交互项不显著。<br><b>PSM：</b>pstest 匹配后平衡、Love Plot。<br><b>RDD：</b>rdplot 看跳跃、rdrobust 报LATE、检验门槛操控。<br><b>面板：</b>hausman、estat abond、estat sargan。</p><div class="note r"><b>结课一句：</b>识别前提不成立时，最诚实的表述是"这是一组条件相关关系"，而不是"政策提高了……"。</div></div>
+  </div>
+</div></section>
+
+<!-- P7 -->
+<section id="p7"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>观点投票：先亮立场，再看解析</h2><p>用于课堂导入或中途唤醒。</p></div></div>
+  <div class="card">
+    <div class="vote-q"><p>① 回归系数显著且有预期方向，就可以说"政策提高了……"。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>书稿立场：不同意。</b>显著只是统计关系。OLS 在书中被定位为"探索性或初步验证性工具，为因果推断提供实证基础"——要谈因果，还需 IV/DID/PSM/RDD 的识别策略与前提检验。</div></div>
+    <div class="vote-q"><p>② 民族变量是分类变量，直接放进回归当连续变量也没关系。</p><div class="vote-btns"><button onclick="vote(this,'v2',false)">同意</button><button onclick="vote(this,'v2',true)">不同意</button></div><div class="vote-res" id="v2"><b>书稿立场：不同意。</b>要用 <code>i.ethnicity</code> 前缀自动生成哑变量，或先 <code>tabulate ethnicity, generate(ethnic_)</code>。把1、2、3当连续数值会强加"等距"假设。</div></div>
+    <div class="vote-q"><p>③ 面板模型中，固定效应能控制所有混淆因素。</p><div class="vote-btns"><button onclick="vote(this,'v3',false)">同意</button><button onclick="vote(this,'v3',true)">不同意</button></div><div class="vote-res" id="v3"><b>书稿立场：不同意。</b>FE 只控制不随时间变的个体特征；随时间变的遗漏变量仍会造成偏误。而且它会自动剔除所有时间不变变量——若核心解释变量恰是地理、民族这类不变量，FE 就估不出来。</div></div>
+    <div class="vote-q"><p>④ 空间计量只要跑出 Moran's I 就可以直接用空间滞后模型。</p><div class="vote-btns"><button onclick="vote(this,'v4',false)">同意</button><button onclick="vote(this,'v4',true)">不同意</button></div><div class="vote-res" id="v4"><b>书稿立场：不同意。</b>Moran's I 只说明存在空间自相关；还要判断是"主变量的空间传染"（用lag）还是"误差项的空间聚集"（用error）。权重矩阵的定义方式也需做敏感性讨论。</div></div>
+  </div>
+</div></section>
+
+<!-- P8 -->
+<section id="p8"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>随堂测验：12题自动计分</h2><p>点击选项即时反馈。</p></div></div>
+  <div class="card" id="quizbox"></div>
+  <div class="score" id="qscore">已答 0 / 12　得分 0</div>
+</div></section>
+
+<!-- P9 -->
+<section id="p9"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">09</div><div><h2>学术实践：从选题到技术路线</h2><p>书稿第四节给出两个选题与四项训练，这里改造成可直接填写的技术路线卡。</p></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>选题孵化卡 A · 民族政策干预的因果效应（PSM）</h3>
+      <p><span class="tag">背景</span>双语教育、民族团结创建难以做实验设计，需构造"准实验"识别平均处理效应ATT。</p>
+      <p><span class="tag">数据</span>全国民族团结进步创建工作社会调查数据（新疆、宁夏、广西样本）。</p>
+      <p><span class="tag">路线</span>logit 估倾向得分 → psmatch2 匹配（最近邻/核/半径）→ teffects 算ATT与置信区间 → pstest 平衡检验 + Love Plot。</p>
+      <div class="note"><b>西藏大学适配：</b>可把处理变量设为"是否参与驻村工作队覆盖村寨"，结果变量为公共服务满意度或国家认同量表得分。</div>
+    </div>
+    <div class="card">
+      <h3>选题孵化卡 B · 公共服务可及性的空间差异（面板FE）</h3>
+      <p><span class="tag">背景</span>教育、医疗、基础设施存在空间不均衡，行政边界、地理障碍与民族分布交错。</p>
+      <p><span class="tag">数据</span>《中国县域统计年鉴》+ 教育财政数据集 + 西部民族地区公共服务调查。</p>
+      <p><span class="tag">路线</span>xtset 区县编号 年份 → xtreg 双向固定效应 → xtgls/xtscc 校正异方差与序列相关 → 门槛变化时加分组哑变量交互。</p>
+      <div class="note t"><b>西藏大学适配：</b>可聚焦涉藏地区县域的千人医生数、小学入学率，考察财政转移支付强度的可及性效应。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>训练一 · Stata 变量构建与面板数据清洗</h3>
+    <p><span class="tag b">目标</span>从原始数据到分析数据集的转换能力。</p>
+    <div class="code-wrap"><button class="copy">复制</button><pre>gen edu_intensity = edu_expenditure / population
+gen log_gdp = ln(gdp)
+gen dens = population / land_area
+replace edu_intensity = . if edu_intensity &gt; 99
+egen mean_income = mean(income), by(county)
+xtset countyid year
+sum edu_intensity log_gdp dens
+hist log_gdp, percent normal</pre></div>
+    <p class="small"><b>技能提升：</b>根据理论假设生成变量；建立从原始数据到分析数据集的转换意识。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练二 · 双向固定效应模型实操</h3>
+    <p><span class="tag b">目标</span>同时控制时间不变的区域特征与地区不变的时间冲击。</p>
+    <div class="code-wrap"><button class="copy">复制</button><pre>xtset countyid year
+xtreg id_index minority_exp edu_exp urban_rate ///
+  income_gap, fe vce(cluster countyid)
+reg id_index minority_exp edu_exp urban_rate ///
+  income_gap i.year i.county
+xttest3</pre></div>
+    <p class="small"><b>案例：</b>民族认同感（id_index）受民族事务专项支出（minority_exp）的影响。稳健性：剔除特定年份、滞后变量设定。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练三 · PSM 操作流程与结果解释</h3>
+    <div class="code-wrap"><button class="copy">复制</button><pre>logit treat edu age urban
+predict pscore
+psmatch2 treat (income) edu age urban, ///
+  method(knn) neighbor(1)
+pstest edu age urban, both</pre></div>
+    <p class="small"><b>技能提升：</b>掌握最近邻/核/半径匹配的适用性；学会平衡性检验与ATT解释；建立因果识别的逻辑框架。</p>
+  </div>
+
+  <div class="card">
+    <h3>训练四 · 断点回归设计（RDD）实证训练</h3>
+    <div class="code-wrap"><button class="copy">复制</button><pre>gen treat = income &gt;= 10000
+rdplot satisfy income, c(10000)
+rdrobust satisfy income, c(10000)</pre></div>
+    <p class="small"><b>案例：</b>以人均年收入10000元为门槛的扶贫搬迁政策对生活满意度的影响。<b>要点：</b>理解门槛变量设定与局部平均处理效应LATE。</p>
+  </div>
+
+  <div class="card">
+    <h3>经典文献精读清单（书稿表4-1）</h3>
+    <table><tr><th>序号</th><th>文献标题</th><th>作者</th><th>刊物</th><th>年份/期</th></tr>
+    <tr><td>1</td><td>双语教育政策对少数民族学生认同构建的实证研究</td><td>李晓晨</td><td>《民族教育研究》</td><td>2022年第2期</td></tr>
+    <tr><td>2</td><td>民族地区公共服务配置效率的区域异质性分析</td><td>张志宏</td><td>《民族研究》</td><td>2021年第5期</td></tr>
+    <tr><td>3</td><td>PSM方法在民族社会政策评估中的适用性探讨</td><td>马慧琴</td><td>《西北民族大学学报》</td><td>2020年第4期</td></tr>
+    <tr><td>4</td><td>Stata在社会科学中的实证分析技术述评</td><td>陈桂林</td><td>《社会科学战线》</td><td>2023年第1期</td></tr>
+    </table>
+    <div class="note"><b>精读要求：</b>每篇文献写一张"三句话卡片"——① 用了什么识别策略？② 关键前提是什么？③ 可以支撑我技术路线的哪一步？</div>
+  </div>
+</div></section>
+
+<!-- P10 -->
+<section id="p10"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>授课要点与常见误解纠偏</h2><p>各环节的讲授要点 + 学生最易出错的六个点。</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>授课要点</h3>
+      <details open><summary>开场：这章不是命令背诵课</summary><div class="body">判断标准只有一条：学生能否回答"这条命令在识别什么"。跑出结果不算完成，能解释系数含义、识别前提与一句警告才算完成。</div></details>
+      <details><summary>讲数据清洗时</summary><div class="body">强调数据质量决定结论可信度。缺失值与异常值不是"技术细节"，而是会影响参数估计偏误的实质问题。<b>多重插补适用于MAR</b>，直接删除会系统性丢样本。</div></details>
+      <details><summary>讲OLS时</summary><div class="body">三区三州案例中，重点不是跑出显著系数，而是三件事：① <code>i.ethnicity</code> 处理类别变量；② 加motivation看系数是否减弱（中介线索）；③ 异质性用交互项与marginsplot。<b>OLS的定位：</b>探索性与方向性验证，不是因果终点。</div></details>
+      <details><summary>讲IV与DID时</summary><div class="body">IV 的核心是"工具变量只通过政策影响结果"——距省会距离是否真的满足排他性，必须讨论。DID 的核心是平行趋势——政策前两组趋势相似，这个假设要用数据检验，不能口头声明。</div></details>
+      <details><summary>讲面板与空间时</summary><div class="body">FE剔除时间不变变量——这是优点也是限制。空间模型不是"更高级的回归"，它回应的是"观测不独立"这一数据结构事实；Moran's I不显著就别硬上。</div></details>
+      <details><summary>结课：给博士生的三句话</summary><div class="body">① 先有问题与假说，再选模型；不要先跑回归再倒推故事。② 每个因果结论都要能说出它的前提，以及前提不成立时会怎样。③ 用西藏数据做研究时， methodological 的谨慎不能省——越是热门议题，越要讲清识别策略。</div></details>
+    </div>
+    <div class="card"><h3>六个常见误解纠偏</h3>
+      <table><tr><th>误解</th><th>纠偏</th></tr>
+      <tr><td>回归显著即有因果</td><td>显著只是统计关系；因果需识别策略与前提检验</td></tr>
+      <tr><td>民族编码可直接当连续变量</td><td>用 i. 前缀或 tabulate generate 生成哑变量</td></tr>
+      <tr><td>固定效应控制一切混淆</td><td>只控制不随时间变的；随时间变的遗漏仍在</td></tr>
+      <tr><td>DID不用检验平行趋势</td><td>政策前交互项必须不显著，否则因果不成立</td></tr>
+      <tr><td>Moran's I显著就用lag</td><td>还要区分空间传染(lag)与误差聚集(error)</td></tr>
+      <tr><td>PSM做完就能断言因果</td><td>只能平衡可观测变量；不可观测动机差异仍可能残留</td></tr>
+      </table>
+      <div class="note r"><b>板书建议：</b>黑板只写三行——① "问题决定命令" ② "识别前提" ③ "系数含义+一句警告"。其余用投影。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>学生任务单</h3>
+    <div class="ws"><h4>任务一 · 命令判定单（30分）</h4><p class="small">从"代码实验室"任选3个场景，写出拟用命令、识别前提与一句警告。命令写对但不讲前提，不给分。</p></div>
+    <div class="ws"><h4>任务二 · 可复现 do 文件（30分）</h4><p class="small">基于课程数据与书稿命令，完成从清洗到建模的 do 文件，附结果解释便签（系数含义、识别前提、一句警告）。</p></div>
+    <div class="ws"><h4>任务三 · 技术路线卡（40分）</h4><p class="small">从两个推荐选题中选一个，结合西藏大学民族学博士培养方向，写出：① 研究问题 ② 数据结构 ③ 核心识别策略及理由 ④ 具体命令序列 ⑤ 前提检验方案 ⑥ 结论边界。</p></div>
+    <div class="note t"><b>评分要点：</b>不看模型是否"高级"，看问题—数据—方法是否匹配、前提是否检验、结论是否留有余地。</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>《社会科学研究手册》第四章教学工具 · 西藏大学民族学博士研究生</b><br>
+  内容依据：书稿第四章正文、图3-1至图3-10延续编号、表4-1（经典文献精读清单）、第四章Stata命令示例。
+</div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.stepper button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.stepper button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.querySelectorAll('.step-panel').forEach(function(p){p.classList.remove('on')});
+    var el=document.getElementById(b.getAttribute('data-s'));if(el)el.classList.add('on');
+  })});
+  document.querySelectorAll('.crit').forEach(function(c){c.addEventListener('click',function(){
+    var st=['','y','n','p'],i=st.indexOf(c.dataset.cur||'');i=(i+1)%4;c.dataset.cur=st[i];
+    c.classList.remove('y','n','p');if(st[i])c.classList.add(st[i]);
+  })});
+  window.showVerdict=function(id){var el=document.getElementById(id);if(el)el.classList.add('show')};
+  window.vote=function(btn,id){var box=btn.closest('.vote-q');
+    box.querySelectorAll('.vote-btns button').forEach(function(x){x.style.background='#fff';x.style.color=''});
+    btn.style.background='var(--blue)';btn.style.color='#fff';
+    var res=document.getElementById(id);if(res)res.classList.add('show');
+  };
+  document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){
+    var code=btn.parentElement.querySelector('pre').innerText;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(function(){flash(btn,'已复制')});
+    }else{
+      var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');flash(btn,'已复制')}catch(e){flash(btn,'请手动复制')}
+      document.body.removeChild(ta);
+    }
+  })});
+  function flash(btn,text){var old=btn.textContent;btn.textContent=text;setTimeout(function(){btn.textContent=old},1400)}
+  var Q=[
+   {q:'1. 收入变量为非完全随机缺失（MAR）时，书稿推荐？',o:['直接删除样本','均值替代','多重插补 mi impute','忽略缺失'],a:2,e:'mi set mlong → mi register imputed → mi impute regress ..., add(5) → mi estimate:'},
+   {q:'2. 把民族变量放进回归的正确做法是？',o:['直接当连续变量','用 i.ethnicity 前缀生成哑变量','删掉民族变量','取对数'],a:1,e:'i.前缀自动生成哑变量；也可用 tabulate ethnicity, generate(ethnic_)。'},
+   {q:'3. 检验异方差并采用稳健标准误的命令组合是？',o:['estat vif + vce(cluster)','estat hettest + vce(robust)','hausman + fe','estat abond + gmm'],a:1,e:'Breusch-Pagan异方差检验用estat hettest；存在异方差用vce(robust)。estat vif检验多重共线性。'},
+   {q:'4. 工具变量有效性的两个关键检验是？',o:['平行趋势与平衡性','相关性与外生性（firststage与endog）','Moran I与LISA','Hausman与Sargan'],a:1,e:'estat firststage看F值是否远大于10（相关性/弱工具），estat endog检验内生性；排他性（外生性）需理论论证。'},
+   {q:'5. DID识别的致命前提是什么？',o:['样本量足够大','平行趋势假设','工具变量相关','没有缺失值'],a:1,e:'政策前处理组与控制组趋势应相似。用政策前年份虚拟变量交互项检验，不显著才成立。'},
+   {q:'6. 判断FE还是RE应使用？',o:['Breusch-Pagan检验','Hausman检验','Sargan检验','Moran检验'],a:1,e:'Hausman检验显著（p<0.05）则拒绝随机效应假设，建议用固定效应。'},
+   {q:'7. 双向固定效应中的 i.year 用来控制？',o:['个体不随时间变特征','全国共性时间波动','空间相关性','缺失值'],a:1,e:'个体FE控制不随时间变的地区特征；i.year控制宏观政策、经济周期等随地区不变的时间冲击。'},
+   {q:'8. 动态面板引入滞后项后应使用的估计方法是？',o:['OLS','系统GMM（xtabond2）','Logit','PSM'],a:1,e:'经济增长存在路径依赖时用系统GMM，并做estat abond（自相关）与estat sargan（工具有效性）检验。'},
+   {q:'9. 空间自相关的全局检验指标是？',o:['Gini系数','Moran I指数','Cronbach alpha','VIF'],a:1,e:'spatgsa 计算全局Moran I：大于0且显著表示正向空间自相关；不显著则不宜做空间模型。'},
+   {q:'10. 空间滞后模型中的 rho 表示？',o:['误差项空间关联','空间传染效应强度','时间趋势','个体固定效应'],a:1,e:'lag(W1)模型的rho衡量一个地区受邻近地区影响的空间扩散程度；error(W1)的lambda衡量误差项空间关联。'},
+   {q:'11. PSM匹配后必须做的检验是？',o:['平行趋势检验','平衡性检验 pstest','Hausman检验','Moran检验'],a:1,e:'pstest 检验匹配前后协变量平衡性，配合Love Plot；平衡不成立则匹配质量不足。'},
+   {q:'12. RDD估计的效应类型是？',o:['平均处理效应ATT','局部平均处理效应LATE','条件相关关系','空间溢出效应'],a:1,e:'RDD识别门槛附近的局部平均处理效应，不能推广到远离门槛的人群。'}
+  ];
+  var box=document.getElementById('quizbox'),answered=0,score=0;
+  Q.forEach(function(item,idx){
+    var d=document.createElement('div');d.className='quiz';
+    var html='<p>'+item.q+'</p><div class="opts">';
+    item.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'" data-qi="'+idx+'">'+String.fromCharCode(65+i)+'. '+o+'</button>'});
+    html+='</div><div class="ans" id="qa'+idx+'">'+item.e+'</div>';
+    d.innerHTML=html;box.appendChild(d);
+  });
+  document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    var qi=parseInt(b.getAttribute('data-qi')),i=parseInt(b.getAttribute('data-i')),item=Q[qi];
+    var grp=document.querySelectorAll('.opt[data-qi="'+qi+'"]');if(grp[0].dataset.done)return;
+    grp.forEach(function(x){x.dataset.done='1';x.disabled=true;if(parseInt(x.getAttribute('data-i'))===item.a)x.classList.add('right')});
+    if(i===item.a)score++;else b.classList.add('wrong');
+    document.getElementById('qa'+qi).classList.add('show');answered++;
+    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=10?'优秀：技术路线已掌握。':score>=8?'良好：错题对应命令需回顾。':'需复习：建议重读本章。'):'');
+  })});
+  window.beforePrint=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  window.addEventListener('scroll',function(){var y=window.scrollY+130,cur=secs[0];
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
+    links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id)});
+  });
+})();
+</script>
+</body>
+</html>

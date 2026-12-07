@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二章教学工具｜中国化实践</title>
+<style>
+:root{
+  --paper:#FBF9F4;--card:#FFF;--ink:#22262B;--muted:#616B73;
+  --teal:#2E7D74;--teal-d:#215E57;--teal-soft:#E3F1EE;
+  --indigo:#1B3A5C;--indigo-2:#2C5A86;--indigo-soft:#E9F0F7;
+  --gold:#B8893B;--gold-soft:#FAF1DC;
+  --crimson:#9E3D32;--crimson-soft:#FAEBE7;
+  --line:#E6DFD4;--shadow:0 6px 22px rgba(27,58,92,.07);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.78;font-size:15px}
+a{color:var(--indigo-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(125deg,#1B3A5C 0%,#2E7D74 120%);color:#fff;padding:48px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-100px;width:330px;height:330px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.35;margin:0 0 8px}
+.hero h1 small{display:block;font-size:16px;font-weight:400;opacity:.9;margin-top:8px}
+.hero p{margin:12px 0 18px;max-width:800px;opacity:.94;font-size:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.hero-stats div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 14px;font-size:13px}
+.hero-stats b{font-family:var(--serif);font-size:19px;color:#F6DDB0;margin-right:6px}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:9px 22px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:7px 10px;border-radius:7px;transition:.18s}
+nav a:hover{background:var(--teal-soft);color:var(--teal-d)}
+nav a.active{background:var(--teal);color:#fff}
+.print-btn{margin-left:auto;white-space:nowrap;background:var(--gold);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+section{padding:48px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;border-left:5px solid var(--teal);padding-left:15px}
+.sec-num{font-family:var(--serif);font-size:31px;line-height:1;color:var(--teal);min-width:48px}
+.sec-head h2{font-family:var(--serif);font-size:24px;margin:0 0 3px;color:var(--indigo)}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:21px;margin-bottom:17px}
+.card h3{margin:0 0 12px;font-size:17px;color:var(--indigo);font-family:var(--serif)}
+.card h4{margin:16px 0 7px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+@media(max-width:850px){.grid2,.grid3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--indigo-soft);color:var(--indigo);margin:0 5px 5px 0}
+.tag.t{background:var(--teal-soft);color:var(--teal-d)}
+.tag.g{background:var(--gold-soft);color:#8A6427}
+.tag.r{background:var(--crimson-soft);color:var(--crimson)}
+.note{background:var(--gold-soft);border-left:4px solid var(--gold);padding:11px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:13px 0}
+.note.r{background:var(--crimson-soft);border-color:var(--crimson)}
+.note.t{background:var(--teal-soft);border-color:var(--teal)}
+.small{font-size:12.8px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:11px 0}
+th{background:var(--indigo);color:#fff;text-align:left;padding:9px 11px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#FAF7F2}
+.stage{display:inline-block;background:var(--teal);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-right:5px}
+.vis{width:100%;height:auto;display:block;margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff;overflow:hidden}
+details summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--indigo);list-style:none;display:flex;align-items:center;gap:9px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸";color:var(--gold);font-size:16px;transition:.2s}
+details[open] summary:before{transform:rotate(90deg)}
+details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
+.flip{perspective:900px;height:178px;cursor:pointer;margin:10px 0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:11px;padding:14px;overflow:auto;font-size:13px}
+.flip-f{background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.flip-f b{font-family:var(--serif);font-size:16px;margin-bottom:6px;color:#F6DDB0}
+.flip-b{background:var(--teal-soft);border:1px solid #A9D0C9;transform:rotateY(180deg);color:#1B4843}
+.flip-b b{color:var(--crimson-d)}
+.tl{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 14px;margin:8px 0}
+.tl button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;min-width:88px;cursor:pointer;text-align:center;color:var(--muted)}
+.tl button b{display:block;font-family:var(--serif);font-size:15px;color:var(--indigo)}
+.tl button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tl button.on b{color:#F6DDB0}
+.tl-panel{display:none;background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:16px}
+.tl-panel.on{display:block}
+.tl-panel .yr{font-family:var(--serif);font-size:18px;color:var(--teal-d);font-weight:bold}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stepper button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px;color:var(--muted)}
+.stepper button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.step-panel{display:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:#FAF7F2}
+.step-panel.on{display:block}
+.vote-q{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:14px;margin:11px 0}
+.vote-q p{margin:0 0 9px;font-weight:600}
+.vote-btns{display:flex;gap:9px;flex-wrap:wrap}
+.vote-btns button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 15px;cursor:pointer;font-size:13px}
+.vote-res{display:none;margin-top:10px;background:var(--teal-soft);border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 6px 6px 0;font-size:13px}
+.vote-res.show{display:block}
+.quiz{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
+.quiz p{margin:0 0 8px;font-weight:600;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--indigo-2)}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.ans{display:none;margin-top:8px;font-size:12.5px;background:var(--teal-soft);border-left:3px solid var(--teal);padding:8px 11px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.score{background:var(--indigo);color:#fff;border-radius:10px;padding:13px 17px;margin-top:14px;font-size:14px}
+.score b{font-size:21px;color:#F6DDB0}
+.case{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:9px;padding:14px;background:#fff;margin:11px 0}
+.case h4{margin:0 0 7px;color:var(--teal-d);font-family:var(--serif);font-size:14.5px}
+.criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+@media(max-width:760px){.criteria{grid-template-columns:1fr}}
+.crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-d)}
+.crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+.crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
+.verdict{display:none;margin-top:9px;background:var(--indigo-soft);border-radius:8px;padding:10px 12px;font-size:13px}
+.verdict.show{display:block}
+.matchrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed var(--line)}
+.matchrow .l{flex:1;min-width:180px;font-size:13.5px}
+.matchrow select{border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:13px;background:#fff;font-family:var(--sans);min-width:200px}
+.matchrow .fb{font-size:12px;min-width:26px}
+.ws{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;margin:10px 0}
+.ws h4{margin:0 0 8px;color:var(--indigo);font-family:var(--serif)}
+footer{background:var(--indigo);color:#DCE7F0;margin-top:45px;padding:27px 0;font-size:12.5px}
+footer b{color:#F6DDB0}
+@media print{
+ body{background:#fff;font-size:11.5px}
+ nav,.print-btn,.tl,.vote-btns,.opts,.crit{display:none!important}
+ .hero{background:#1B3A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0}
+ section{padding:15px 0;break-inside:avoid}
+ .card,.case,.ws{box-shadow:none;break-inside:avoid}
+ details .body{display:block!important}
+ .flip{height:auto!important;perspective:none!important}
+ .flip-in{transform:none!important;position:static!important}
+ .flip-f,.flip-b{position:static!important;backface-visibility:visible!important;transform:none!important;margin-bottom:6px}
+ .tl-panel,.ans,.vote-res,.verdict,.step-panel{display:block!important}
+ .grid2,.grid3{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">《社会科学研究手册》第二章 · 配套教学工具 · 西藏大学民族学博士研究生</span>
+  <h1>中国化实践：从制度设计到认同建构<small>民族区域自治制度 · 中华民族共同体意识 · 全球比较与理论反哺</small></h1>
+  <p>本章把书稿五节内容转化为可直接在课堂上使用的教学组件：授课流程、知识地图、制度时间轴、概念翻转卡、案例实验室、认同统合机制图、全球比较擂台、随堂测验、选题孵化与方法训练。所有交互无需联网，可打印成讲义。</p>
+  <div class="hero-stats">
+    <div><b>5</b>节内容全覆盖</div>
+    <div><b>9</b>个案例实验室</div>
+    <div><b>12</b>道随堂测验</div>
+    <div><b>2</b>课时授课流程</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html" style="background:var(--gold);color:#fff;font-weight:700">⌂ 课程首页</a>
+  <a href="#p0">授课总览</a>
+  <a href="#p1">知识地图</a>
+  <a href="#p2">制度时间轴</a>
+  <a href="#p3">概念翻转卡</a>
+  <a href="#p4">文本导读</a>
+  <a href="#p5">案例实验室</a>
+  <a href="#p6">制度逻辑</a>
+  <a href="#p7">认同统合</a>
+  <a href="#p8">全球比较</a>
+  <a href="#p9">观点投票</a>
+  <a href="#p10">随堂测验</a>
+  <a href="#p11">学术实践</a>
+  <a href="#p12">授课要点</a>
+  <button class="print-btn" onclick="beforePrint();window.print()">打印讲义</button>
+</div></nav>
+
+<!-- P0 -->
+<section id="p0"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>核心任务：让学生用"制度空间—执行能力—文化语境"三问，独立判断一项制度实践为什么成功或失灵。</p></div></div>
+  <div class="card">
+    <h3>教学闭环与产出物</h3>
+    <table>
+      <tr><th>课时</th><th>环节</th><th>工具</th><th>教师动作</th><th>学生产出</th></tr>
+      <tr><td rowspan="5">第1课时<br>制度演进</td><td><span class="stage">导入</span>5′</td><td>观点投票</td><td>抛出"自治权越大越容易分裂吗"，现场投票</td><td>立场表态</td></tr>
+      <tr><td><span class="stage">讲授</span>25′</td><td>时间轴 + 知识地图</td><td>讲清从共同纲领到共同体意识的制度演进</td><td>时间轴笔记</td></tr>
+      <tr><td><span class="stage">辨析</span>20′</td><td>概念翻转卡</td><td>三级自治、单一制/联邦制、两种认同等六组对照</td><td>辨析表</td></tr>
+      <tr><td><span class="stage">实操</span>30′</td><td>案例实验室（9个）</td><td>带学生用"三问"判断制度落地效果</td><td>案例判定单</td></tr>
+      <tr><td><span class="stage">收束</span>10′</td><td>制度逻辑图</td><td>点明"统一与自治的辩证统一"</td><td>一页纸框架</td></tr>
+      <tr><td rowspan="5">第2课时<br>认同与比较</td><td><span class="stage">讲授</span>20′</td><td>认同统合机制图</td><td>讲四条实践路径与三类风险</td><td>机制图</td></tr>
+      <tr><td><span class="stage">比较</span>25′</td><td>全球比较擂台</td><td>苏联、去民族化、族裔自治与中国方案四方对照</td><td>四方矩阵</td></tr>
+      <tr><td><span class="stage">训练</span>20′</td><td>扎根理论 + CHA</td><td>三级编码与比较历史分析的操作路径</td><td>方法选择表</td></tr>
+      <tr><td><span class="stage">检测</span>15′</td><td>随堂测验</td><td>12题自动计分，错题即时讲评</td><td>测验得分</td></tr>
+      <tr><td><span class="stage">延伸</span>10′</td><td>学术实践：选题孵化</td><td>把两个推荐选题改造成自己的开题方向</td><td>选题孵化卡</td></tr>
+    </table>
+    <div class="note"><b>课堂纪律：</b>本章制度概念多、案例密，务必"少讲多判"。教师讲透<b>"制度空间—执行能力—文化语境"三问</b>这一把尺子，其余时间交给学生用它去判案例。</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>教学目标</h3><p class="small"><b>知识：</b>掌握民族区域自治制度的法理基础、三级构型、五项自治权与四项功能。<br><b>能力：</b>能判断一项民族政策为何成功或失灵，并能做中外制度比较。<br><b>价值：</b>理解从"差别治理"到"共同体建构"的范式转型。</p></div>
+    <div class="card"><h3>课前准备</h3><p class="small">通读书稿第二章；精读《共同纲领》相关条款、1954年宪法、1984年《民族区域自治法》；预览本工具的概念翻转卡与案例实验室。</p></div>
+    <div class="card"><h3>课后产出</h3><p class="small">一份案例判定单（3个案例）+ 一张认同统合机制图 + 一份选题孵化卡。三者合一即为本章学习档案，可作为开题报告的理论与制度部分初稿。</p></div>
+  </div>
+</div></section>
+
+<!-- P1 -->
+<section id="p1"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>知识地图：一图看懂第二章</h2><p>五条主线：历史进程 → 制度逻辑 → 认同建构 → 全球比较 → 学术实践。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1080 470" role="img" aria-label="第二章知识结构图">
+      <rect x="20" y="20" width="1040" height="430" rx="16" fill="#FAF7F2" stroke="#E6DFD4"/>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <text x="540" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#2E7D74" font-family="Songti SC,serif">第二章　中国化实践</text>
+        <rect x="45" y="85" width="195" height="335" rx="11" fill="#E3F1EE" stroke="#2E7D74"/>
+        <text x="142" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#215E57">第一节　历史进程</text>
+        <text x="62" y="145" font-size="12.5" fill="#22262B">新民主主义革命时期</text>
+        <text x="62" y="171" font-size="12.5" fill="#22262B">社会主义建设初期</text>
+        <text x="62" y="197" font-size="12.5" fill="#22262B">改革开放以来</text>
+        <line x1="62" y1="214" x2="223" y2="214" stroke="#A9D0C9"/>
+        <text x="62" y="240" font-size="11.5" fill="#616B73">宪法+自治法多层体系</text>
+        <text x="62" y="263" font-size="11.5" fill="#616B73">5自治区/30+自治州/100+自治县</text>
+        <text x="62" y="286" font-size="11.5" fill="#616B73">民族干部·双语教育</text>
+        <text x="62" y="309" font-size="11.5" fill="#616B73">青藏川藏公路·农垦·灌溉</text>
+        <text x="62" y="332" font-size="11.5" fill="#616B73">从权利保障到认同建构</text>
+        <text x="62" y="363" font-size="11.5" fill="#215E57" font-weight="bold">历史经验与制度反思</text>
+
+        <rect x="255" y="85" width="205" height="335" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="357" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">第二节　制度逻辑</text>
+        <text x="272" y="145" font-size="12.5" fill="#22262B">制度构型与法理基础</text>
+        <text x="284" y="168" font-size="11.5" fill="#616B73">自治区/州/县三级</text>
+        <text x="284" y="188" font-size="11.5" fill="#616B73">立法·行政·文化·干部·资源</text>
+        <text x="272" y="216" font-size="12.5" fill="#22262B">执行中的上下互动</text>
+        <text x="284" y="239" font-size="11.5" fill="#616B73">中央主导—地方落实</text>
+        <text x="284" y="259" font-size="11.5" fill="#616B73">区域差异与地方创制</text>
+        <text x="272" y="287" font-size="12.5" fill="#22262B">面向未来的四条优化</text>
+        <text x="284" y="310" font-size="11.5" fill="#616B73">法治化·治理能力</text>
+        <text x="284" y="330" font-size="11.5" fill="#616B73">认同整合·数字赋能</text>
+        <text x="284" y="361" font-size="11.5" fill="#1B3A5C" font-weight="bold">制度空间—执行能力—文化语境</text>
+
+        <rect x="475" y="85" width="205" height="335" rx="11" fill="#FAF1DC" stroke="#B8893B"/>
+        <text x="577" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6427">第三节　认同建构</text>
+        <text x="492" y="145" font-size="12.5" fill="#22262B">话语体系三阶段</text>
+        <text x="504" y="168" font-size="11.5" fill="#616B73">萌芽·转型·系统建构</text>
+        <text x="492" y="196" font-size="12.5" fill="#22262B">国家认同 + 文化认同</text>
+        <text x="504" y="219" font-size="11.5" fill="#616B73">教育·文化·基层·媒体</text>
+        <text x="504" y="239" font-size="11.5" fill="#616B73">双轮驱动，四类风险</text>
+        <text x="492" y="267" font-size="12.5" fill="#22262B">示范区构建逻辑</text>
+        <text x="504" y="290" font-size="11.5" fill="#616B73">制度促发展·文化促融合</text>
+        <text x="504" y="310" font-size="11.5" fill="#616B73">基层治理促情感交融</text>
+        <text x="504" y="341" font-size="11.5" fill="#8A6427" font-weight="bold">五个认同：价值共识结构</text>
+
+        <rect x="695" y="85" width="180" height="335" rx="11" fill="#FAEBE7" stroke="#9E3D32"/>
+        <text x="785" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#7E2E26">第四节　全球比较</text>
+        <text x="712" y="145" font-size="12.5" fill="#22262B">与苏联经验比较</text>
+        <text x="724" y="168" font-size="11.5" fill="#616B73">联邦分权 vs 单一制</text>
+        <text x="724" y="188" font-size="11.5" fill="#616B73">族裔政治 vs 共同体</text>
+        <text x="712" y="216" font-size="12.5" fill="#22262B">两种路径的回应</text>
+        <text x="724" y="239" font-size="11.5" fill="#616B73">去民族化·族裔自治</text>
+        <text x="724" y="259" font-size="11.5" fill="#616B73">中国：差异中的整合</text>
+        <text x="712" y="287" font-size="12.5" fill="#22262B">全球南方启示</text>
+        <text x="724" y="310" font-size="11.5" fill="#616B73">制度·认同·发展三维度</text>
+        <text x="724" y="341" font-size="11.5" fill="#7E2E26" font-weight="bold">中国方案的普遍意义</text>
+
+        <rect x="890" y="85" width="145" height="335" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="962" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">第五节　实践</text>
+        <text x="907" y="145" font-size="12.5" fill="#22262B">选题建议</text>
+        <text x="919" y="168" font-size="11.5" fill="#616B73">算法构建·法理悖论</text>
+        <text x="907" y="196" font-size="12.5" fill="#22262B">方法训练</text>
+        <text x="919" y="219" font-size="11.5" fill="#616B73">扎根理论三级编码</text>
+        <text x="919" y="239" font-size="11.5" fill="#616B73">比较历史分析</text>
+        <text x="907" y="267" font-size="12.5" fill="#22262B">文献精读</text>
+        <text x="919" y="290" font-size="11.5" fill="#616B73">表2-2 六篇文献</text>
+        <text x="919" y="341" font-size="11.5" fill="#1B3A5C" font-weight="bold">理论→实证的桥梁</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- P2 -->
+<section id="p2"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>制度时间轴：点击年份看关键命题</h2><p>从1949到新时代，制度如何一步步生成、调整、升级。</p></div></div>
+  <div class="card">
+    <div class="tl">
+      <button class="on" data-t="a"><b>1949</b>共同纲领</button>
+      <button data-t="b"><b>1951</b>三项原则</button>
+      <button data-t="c"><b>1954</b>宪法入宪</button>
+      <button data-t="d"><b>1955</b>新疆自治区</button>
+      <button data-t="e"><b>1965</b>西藏自治区</button>
+      <button data-t="f"><b>1984</b>自治法</button>
+      <button data-t="g"><b>1999</b>西部开发</button>
+      <button data-t="h"><b>2011</b>创建活动</button>
+      <button data-t="i"><b>2014</b>共同体意识</button>
+      <button data-t="j"><b>2021</b>历史决议</button>
+    </div>
+    <div class="tl-panel on" id="a"><span class="yr">1949 · 《共同纲领》</span><p>作为临时宪法性文件，首次明确提出"在少数民族聚居的地区实行民族区域自治"。这是从政治承诺走向制度设计的第一步。</p></div>
+    <div class="tl-panel" id="b"><span class="yr">1951 · 三大政策原则</span><p>确立民族平等、民族团结、民族共同繁荣；同年在西藏、新疆、内蒙古、广西、宁夏等地推行民族区域自治试点。创办中央民族学院，培养民族干部。</p></div>
+    <div class="tl-panel" id="c"><span class="yr">1954 · 第一部宪法</span><p>民族区域自治正式写入国家根本法，确立自治区、自治州、自治县三级架构。少数民族人口不足10%，但聚居区覆盖国土60%以上——这是制度设计的基本国情约束。</p></div>
+    <div class="tl-panel" id="d"><span class="yr">1955 · 新疆维吾尔自治区成立</span><p>逐步建立维吾尔、哈萨克、回族等多民族参与的干部任用体系，推动以民族语言授课为主的中小学体系。同期新疆生产建设兵团大规模开垦荒地、兴修水利。</p></div>
+    <div class="tl-panel" id="e"><span class="yr">1965 · 西藏自治区成立</span><p>自1951年和平解放以来，经过民主改革与自治区成立，逐步建立以藏族干部为主导的地方政权体系，并加强对宗教事务的依法管理。青藏、川藏公路早在1954年通车，实现西藏与内地交通贯通。</p></div>
+    <div class="tl-panel" id="f"><span class="yr">1984 · 《民族区域自治法》</span><p>把自治权具体化为立法权、行政管理权、民族文化权、干部任用权、资源调控与经济发展权，形成宪法—基本法—配套法规—地方性法规的完整体系。</p></div>
+    <div class="tl-panel" id="g"><span class="yr">1999 · 西部大开发</span><p>改革开放后从"以开发促稳定"走向"以融合促共享"：兴边富民行动、西部大开发、基础设施一体化、教育卫生均等化，逐步减少资源分配上的族群标签化。</p></div>
+    <div class="tl-panel" id="h"><span class="yr">2011 · 民族团结进步创建全面启动</span><p>形成全国层面的制度化民族工作新格局：创建活动制度化、宣传教育常态化、基层治理本地化、网络舆情治理协同化。民族工作从"政策推动"转向"体系建设"。</p></div>
+    <div class="tl-panel" id="i"><span class="yr">2014 · 铸牢中华民族共同体意识</span><p>中央民族工作会议首次系统提出，标志民族工作从"差别化保障"转向"共同体建构"，从"权利保障"跃升到"认同凝聚"。</p></div>
+    <div class="tl-panel" id="j"><span class="yr">2021 · 写入百年奋斗历史决议</span><p>共同体意识成为新时代民族工作的战略引擎，并进入"意识—制度—文化"三位一体的系统建构阶段，贯穿于教育、宣传、制度设计等多个政策层面。</p></div>
+  </div>
+</div></section>
+
+<!-- P3 -->
+<section id="p3"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>概念翻转卡：六组必辨概念</h2><p>点击卡片翻面看辨析要点。</p></div></div>
+  <div class="grid2">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>自治区 / 自治州 / 自治县</b>三级自治怎么分？</div>
+      <div class="flip-b"><b>自治区（省级）：</b>少数民族人口集中、地域辽阔，如内蒙古、新疆、西藏、广西、宁夏，自治权最充分。<br><b>自治州（地级）：</b>中等规模聚居区，如西双版纳傣族自治州，下辖一市两县。<br><b>自治县（县级）：</b>基层实践载体，如巍山彝族回族自治县。<br><b>逻辑：</b>以地域为基础、以民族为主体，避免"民族划界"的政治风险。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>单一制 / 联邦制</b>中国为什么不走苏联的路？</div>
+      <div class="flip-b"><b>苏联：</b>联邦制，宪法赋予加盟共和国"退出联盟"的权利，把族群认同与领土权力直接绑定——为合法分裂留下入口。<br><b>中国：</b>单一制下的民族区域自治，国家主权不可分裂，明确排除"民族国家化"路径。<br><b>核心差异：</b>苏联强调"民族权利高于国家统一"，中国强调"国家统一前提下的民族自治"。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>统一性 / 自治性</b>自治是不是"自己说了算"？</div>
+      <div class="flip-b"><b>统一性：</b>不允许民族分离或主权二元化，所有自治权置于宪法法律之下；中央保有重大事务最终决策权与制度审查权。<br><b>自治性：</b>在国家统一前提下，赋予聚居区自主管理本民族事务的法定权利。<br><b>法治保障：</b>通过程序正义、权力配置、责任明晰增强制度稳定性，避免政策性管理的随意性。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>国家认同 / 文化认同</b>两者如何"耦合"？</div>
+      <div class="flip-b"><b>国家认同：</b>制度维度，建立在宪法制度、政权体系与公共治理之上，表现为国民身份、法律意识、公民责任。<br><b>文化认同：</b>情感维度，源于族群记忆、语言传统、宗教信仰与日常生活，具有地域黏附力。<br><b>耦合：</b>不是取消文化差异，而是把文化多样性转化为国家认同的正向资源，形成"多元一体"的共识核心。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>共同体意识 / 多元文化主义</b>差异与共同谁优先？</div>
+      <div class="flip-b"><b>共同体意识：</b>从"保障差异"转向"凝聚共识"，关注"融合中的多样性"，追求价值共识与命运认同。<br><b>多元文化主义：</b>侧重差异尊重与权利平衡，易导致族群"并置共存"而非"融合认同"。<br><b>关键：</b>"意识"强调主观认知与心理归属，不只是法律上的身份归属。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>去民族化 / 族裔自治</b>两条路都有坑？</div>
+      <div class="flip-b"><b>去民族化：</b>起源法国启蒙的"共和国平等主义"，不承认少数民族概念；实践中常走向强制同化，反而激化反向抵抗。<br><b>族裔自治：</b>苏联、加拿大、比利时等采取，一旦把族群与领土、政治权力绑定，易导致分离主义。<br><b>中国中道：</b>"差异中的整合"——在统一中包容多元，在多元中建构共同体，走整合主义、互动融合、文化协商之路。</div>
+    </div></div>
+  </div>
+  <div class="note"><b>翻转卡使用法：</b>教师逐张投影正面，请学生说出区别，再点击翻面。</div>
+</div></section>
+
+<!-- P4 -->
+<section id="p4"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>核心文本导读地图</h2><p>哪份文本支撑哪项制度？建立"文本—命题"对应关系。</p></div></div>
+  <div class="card"><table>
+    <tr><th>文本</th><th>年代</th><th>核心命题</th><th>课堂用法</th></tr>
+    <tr><td>《共同纲领》</td><td>1949</td><td>首次明确"在少数民族聚居的地区实行民族区域自治"</td><td>讲制度起点：从政治承诺到制度设计</td></tr>
+    <tr><td>《中华人民共和国宪法》</td><td>1954</td><td>民族区域自治正式入宪，确立三级自治架构；各民族一律平等</td><td>讲法理正当性与宪政属性</td></tr>
+    <tr><td>《民族区域自治法》</td><td>1984</td><td>细化自治权：立法、行政、文化、干部、资源五项；财政与政策支持</td><td>讲自治权的"制度内嵌"结构</td></tr>
+    <tr><td>《语言文字法》《宗教事务条例》</td><td>—</td><td>从不同角度细化民族区域自治运行机制</td><td>讲宪法—法律—地方条例规范结构</td></tr>
+    <tr><td>中央民族工作会议讲话</td><td>2014</td><td>首次提出"铸牢中华民族共同体意识"</td><td>讲从差别治理到认同建构的转型</td></tr>
+    <tr><td>《论新时代中华民族共同体意识的构建路径》</td><td>周平 2020</td><td>共同体意识构建路径</td><td>表2-2 精读文献</td></tr>
+    <tr><td>《民族区域自治的法理逻辑与制度运行困境》</td><td>郝时远 2018</td><td>法理逻辑与运行张力</td><td>表2-2 精读文献</td></tr>
+  </table></div>
+  <div class="note t"><b>教学提示：</b>博士生常见问题是"知道观点不知道出处"。建议要求学生做一张"命题—文本"对照表，写论文时可直接引用。</div>
+</div></section>
+
+<!-- P5 -->
+<section id="p5"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>案例实验室：用"三问"判断制度落地</h2><p>先把每个案例的三问点选一遍，再点"查看书稿判定"对照。这是本章最重要的能力训练。</p></div></div>
+
+  <div class="card">
+    <h3>判断工具：书稿给出的三个维度</h3>
+    <div class="grid3">
+      <div><span class="tag t">维度一</span><p class="small"><b>制度空间</b>——有没有明确的法理授权和政策框架？地方有没有可以操作的空间？</p></div>
+      <div><span class="tag t">维度二</span><p class="small"><b>执行能力</b>——干部、财政、组织能不能把制度变成现实？有没有"文件化""形式主义"？</p></div>
+      <div><span class="tag t">维度三</span><p class="small"><b>文化语境</b>——制度推行是否尊重当地宗教、语言、风俗？群众接受吗？</p></div>
+    </div>
+    <div class="note t"><b>书稿结论：</b>制度能否"落地生根"，关键在于构建"制度空间—执行能力—文化语境"三者之间的动态平衡机制。三者缺一，制度就容易"空转"。</div>
+  </div>
+
+  <div class="card">
+    <h3>案例一 · 西藏民主改革与自治区成立</h3>
+    <div class="case">
+      <h4>一句话故事：1951年西藏和平解放，随后废除了封建农奴制；1965年西藏自治区成立，逐步建立起以藏族干部为主导的地方政权，同时依法管理宗教事务。</h4>
+      <p class="small">原来管不了的地方，现在有了自己的自治机关；百万农奴获得人身自由，群众对国家的认同感大幅上升。</p>
+      <div class="criteria" data-case="c1">
+        <div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div>
+      </div>
+      <button onclick="showVerdict('c1')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c1"><b>书稿立场：制度奠基的成功案例。</b>从革命时期的政治承认，转向社会主义制度体系下的制度化治理；建立以藏族干部为主导的地方政权，同时加强宗教事务依法管理。三个维度都到位，为后来"中华民族共同体意识"的提出奠定了历史基础。</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例二 · 新疆生产建设兵团农垦</h3><div class="case">
+      <h4>一句话故事：1950年代起，兵团大规模开荒、修水利、改良土壤。到1960年代中期，耕地比建国初增长近三倍，粮食从不足10万吨涨到60多万吨，棉花从不足万吨到近10万吨。</h4>
+      <p class="small">不仅兵团自己够吃，还向国家提供了大量商品粮和优质长绒棉。</p>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="p">③ 文化语境？</div></div>
+      <button onclick="showVerdict('c2')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c2"><b>书稿立场：发展型民族工作的样板。</b>国家通过中央财政转移支付、物资倾斜、人才派遣，改善民族地区基础设施。"以工促农、以城带乡"打开了民族地区城镇化与现代化进程，改变了"边疆落后—中心先进"的空间格局。</div>
+    </div></div>
+    <div class="card"><h3>案例三 · 宁夏引黄灌溉工程</h3><div class="case">
+      <h4>一句话故事：1958年青铜峡水利枢纽动工，同时扩建秦汉以来的古老灌渠。灌区面积从建国初不足140万亩扩大到1970年代400多万亩，粮食从20多万吨增至60多万吨。</h4>
+      <p class="small">宁夏平原从"自己种自己吃"，变成了国家重要的商品粮基地，亩产翻了两倍多。</p>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="p">③ 文化语境？</div></div>
+      <button onclick="showVerdict('c3')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c3"><b>书稿立场：重点工程改变发展格局。</b>与青藏公路、川藏公路同属1950年代国家面向民族地区的重大投入。这些工程把"发展成果"变成了群众看得见、摸得着的东西——书稿说，认同不是靠宣传灌输，是靠发展成果积累起来的。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例四 · 青藏、川藏公路通车（1954）</h3><div class="case">
+      <h4>一句话故事：1954年，青藏公路和川藏公路开通，西藏和内地第一次有了稳定的交通通道。</h4>
+      <p class="small">在那之前，高山深谷让中央政令和资源很难进入；路通了，人和物才开始双向流动。</p>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="p">③ 文化语境？</div></div>
+      <button onclick="showVerdict('c4')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c4"><b>书稿立场：基础设施是制度落地的物质前提。</b>没有交通，自治机关即使成立，也难以提供公共服务、难以把国家发展红利送到群众身边。这与第一章"甘孜协商"形成对照：先是关系转变，再是制度建立，最后是基础设施跟上。</div>
+    </div></div>
+    <div class="card"><h3>案例五 · 西双版纳傣族自治州</h3><div class="case">
+      <h4>一句话故事：1953年成立的西双版纳傣族自治州，主体民族是傣族，同时有汉族、哈尼族、拉祜族、布朗族、基诺族等十多个民族聚居。自治州下辖一市两县，在民族事务管理、傣文教育、生态保护上有相对独立的治理权。</h4>
+      <p class="small">这是"自治州"这一层级的典型——比自治区小，但在本地区民族事务上能自己拿主意。</p>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="p">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <button onclick="showVerdict('c5')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c5"><b>书稿立场：多层级结构适应"聚居与杂居交错"。</b>自治州层级的设计，正是为了处理"不像自治区那样集中、又不是普通县"的中间状态。书稿还以这里的中华民族共有精神家园体验馆为例，说明文化保护已从"博物馆式保存"走向"活态传承"。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例六 · 新疆"访惠聚"与脱贫攻坚</h3><div class="case">
+      <h4>一句话故事：驻村工作队与自治地方基层组织联动，把扶贫资金和项目与民族特色产业结合起来——和田的地毯、喀什的林果业。到2020年底，全疆308.9万贫困人口全部脱贫，3666个贫困村退出。</h4>
+      <p class="small">不是简单发钱，而是让特色产业成为可持续的收入来源。</p>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <button onclick="showVerdict('c6')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c6"><b>书稿立场："精准脱贫—乡村振兴—融合提升"三步走。</b>把民族特色产业纳入脱贫产业链，是"发展带动认同"的具体机制。书稿强调，这类实践体现的是从"文化保障型"向"发展驱动型"的政策转型。</div>
+    </div></div>
+    <div class="card"><h3>案例七 · 黔东南"村BA"</h3><div class="case">
+      <h4>一句话故事：黔东南苗族侗族自治州一个乡村篮球赛火遍全网，顺势带火了苗绣、银饰、酸汤等非遗产品。2023年全州接待游客超过1.2亿人次。</h4>
+      <p class="small">一场村里比赛，把民族文化、市场经济和乡村振兴串成了一条链。</p>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <button onclick="showVerdict('c7')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c7"><b>书稿立场：民族文化保护与市场经济良性融合。</b>这是自治州层面"制度创新典范功能"的体现——民族地区不是被动等扶持，而是靠自己的文化资源形成内生增长能力。可与"一区多园""民族+数字""文化+生态"等模式对照研究。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>案例八 · 日喀则民族团结教育（西藏大学关联）</h3><div class="case">
+      <h4>一句话故事：日喀则构建分层递进的民族团结教育课程体系：小学开石头画兴趣班融入"五个认同"，初中上"龙藏杯"示范课800多节，高中依托7300万元援建项目组织3125名学生做科技实训。378名教师参加教材专题培训，全面推行"混合编班、混合住宿、混合就餐"，还和佳木斯六中视频共升国旗，惠及1.2万余名学生。</h4>
+      <p class="small">从"上课讲团结"变成了"一起住宿、一起吃饭、一起升国旗"。</p>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <button onclick="showVerdict('c8')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c8"><b>书稿立场：教育体系的认同涵育机制。</b>这是"全员、全过程、全方位"育人的具体化：情感启蒙（小学）→"四个与共"（初中）→政治素养（高中），再加上"三混"和"云端+实地"交流网络。<b>博士选题提示：</b>可研究"混合编班"对跨民族交往的实际效果——这正是可观察、可测量的研究问题。</div>
+    </div></div>
+    <div class="card"><h3>案例九 · 伊宁六星街"奶茶会"</h3><div class="case">
+      <h4>一句话故事：伊宁六星街社区里，汉族、维吾尔族、哈萨克族、俄罗斯族、塔塔尔族"你中有我、我中有你"。社区办起"伊犁人的奶茶会"——铜壶煮奶茶，大家围坐一圈聊天；还开展读书分享会，现在80%的居民能用国家通用语言交流，多民族成员组成的手风琴乐队成了文旅地标。</h4>
+      <p class="small">不是开会传达文件，而是在奶茶桌边把认同"聊"出来。</p>
+      <div class="criteria" data-case="c9"><div class="crit" data-v="p">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <button onclick="showVerdict('c9')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c9"><b>书稿立场：基层社会治理的制度渗透机制。</b>"双语服务+社区参与"把文化认同嵌入国家治理结构；奶茶会、读书沙龙把宏大的共同体意识变成了日常交往。<b>对照：</b>书稿提醒要防范"行政性国家认同灌输"的形式主义——符号接受了、情感抗拒了。六星街的做法之所以有效，正在于它是"润物细无声"。</div>
+    </div></div>
+  </div>
+  <div class="note r"><b>教学提醒：</b>案例判定不要追求"标准答案一致"。重点看学生能否说出<b>判断依据</b>——对应书稿哪个维度、哪个经验事实。这就是博士生与本科生的区别。</div>
+</div></section>
+
+<!-- P6 -->
+<section id="p6"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06</div><div><h2>制度逻辑：三级构型与五项自治权</h2><p>把"民族区域自治制度"拆成可以看、可以讲的结构。</p></div></div>
+  <div class="card">
+    <h3>制度运行结构图</h3>
+    <svg class="vis" viewBox="0 0 1050 400" role="img" aria-label="民族区域自治制度结构图">
+      <defs><marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#2E7D74"/></marker></defs>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <rect x="25" y="40" width="240" height="320" rx="12" fill="#E9F0F7" stroke="#2C5A86" stroke-width="2"/>
+        <text x="145" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#1B3A5C" font-family="Songti SC,serif">法理基础（上层）</text>
+        <text x="145" y="104" text-anchor="middle" font-size="12" fill="#22262B">1949 共同纲领</text>
+        <text x="145" y="130" text-anchor="middle" font-size="12" fill="#22262B">1954 宪法</text>
+        <text x="145" y="156" text-anchor="middle" font-size="12" fill="#22262B">1984 民族区域自治法</text>
+        <text x="145" y="182" text-anchor="middle" font-size="12" fill="#22262B">语言文字法·宗教事务条例</text>
+        <line x1="45" y1="200" x2="245" y2="200" stroke="#B9D0E4"/>
+        <text x="145" y="226" text-anchor="middle" font-size="11.5" fill="#616B73">宪法—基本法—配套法规</text>
+        <text x="145" y="248" text-anchor="middle" font-size="11.5" fill="#616B73">—地方性自治条例</text>
+        <text x="145" y="282" text-anchor="middle" font-size="12" font-weight="bold" fill="#1B3A5C">四项功能</text>
+        <text x="145" y="306" text-anchor="middle" font-size="11.5" fill="#616B73">政治整合·文化维护</text>
+        <text x="145" y="326" text-anchor="middle" font-size="11.5" fill="#616B73">区域发展引导·制度创新典范</text>
+
+        <rect x="295" y="40" width="240" height="320" rx="12" fill="#E3F1EE" stroke="#2E7D74" stroke-width="2"/>
+        <text x="415" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#215E57" font-family="Songti SC,serif">三级自治构型（中层）</text>
+        <rect x="320" y="92" width="190" height="52" rx="8" fill="#fff" stroke="#2E7D74"/>
+        <text x="415" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#215E57">自治区（省级）</text>
+        <text x="415" y="134" text-anchor="middle" font-size="11" fill="#616B73">内蒙古·新疆·西藏·广西·宁夏</text>
+        <rect x="320" y="156" width="190" height="52" rx="8" fill="#fff" stroke="#2E7D74"/>
+        <text x="415" y="179" text-anchor="middle" font-size="13" font-weight="bold" fill="#215E57">自治州（地级）</text>
+        <text x="415" y="198" text-anchor="middle" font-size="11" fill="#616B73">西双版纳·黔东南…</text>
+        <rect x="320" y="220" width="190" height="52" rx="8" fill="#fff" stroke="#2E7D74"/>
+        <text x="415" y="243" text-anchor="middle" font-size="13" font-weight="bold" fill="#215E57">自治县/旗（县级）</text>
+        <text x="415" y="262" text-anchor="middle" font-size="11" fill="#616B73">巍山·花垣·龙胜…</text>
+        <text x="415" y="300" text-anchor="middle" font-size="11.5" fill="#215E57" font-weight="bold">以地域为基础，以民族为主体</text>
+        <text x="415" y="324" text-anchor="middle" font-size="11" fill="#616B73">避免"民族划界"的政治风险</text>
+
+        <rect x="565" y="40" width="240" height="320" rx="12" fill="#FAF1DC" stroke="#B8893B" stroke-width="2"/>
+        <text x="685" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#8A6427" font-family="Songti SC,serif">五项自治权（核心）</text>
+        <text x="685" y="106" text-anchor="middle" font-size="12" fill="#22262B">① 立法权：自治条例·单行条例</text>
+        <text x="685" y="138" text-anchor="middle" font-size="12" fill="#22262B">② 行政管理权：经济·财政·文教</text>
+        <text x="685" y="170" text-anchor="middle" font-size="12" fill="#22262B">③ 民族文化权：语言文字·教育</text>
+        <text x="685" y="202" text-anchor="middle" font-size="12" fill="#22262B">④ 干部任用权：本民族担任领导</text>
+        <text x="685" y="234" text-anchor="middle" font-size="12" fill="#22262B">⑤ 资源调控与经济发展权</text>
+        <line x1="590" y1="254" x2="780" y2="254" stroke="#DDC79A"/>
+        <text x="685" y="280" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6427">权责对应 · 制度内嵌</text>
+        <text x="685" y="306" text-anchor="middle" font-size="11.5" fill="#616B73">制度空间 ≠ 无限权力</text>
+        <text x="685" y="328" text-anchor="middle" font-size="11.5" fill="#616B73">必须在宪法法律框架内行使</text>
+
+        <rect x="835" y="40" width="190" height="320" rx="12" fill="#FAEBE7" stroke="#9E3D32" stroke-width="2"/>
+        <text x="930" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#7E2E26" font-family="Songti SC,serif">运行原则</text>
+        <text x="930" y="106" text-anchor="middle" font-size="12.5" fill="#22262B">统一性原则</text>
+        <text x="930" y="126" text-anchor="middle" font-size="11" fill="#616B73">不允许分离·主权二元化</text>
+        <text x="930" y="158" text-anchor="middle" font-size="12.5" fill="#22262B">自治性原则</text>
+        <text x="930" y="178" text-anchor="middle" font-size="11" fill="#616B73">自主管理本民族事务</text>
+        <text x="930" y="210" text-anchor="middle" font-size="12.5" fill="#22262B">法治保障原则</text>
+        <text x="930" y="230" text-anchor="middle" font-size="11" fill="#616B73">程序正义·责任明晰</text>
+        <line x1="855" y1="250" x2="1005" y2="250" stroke="#D9B8B0"/>
+        <text x="930" y="280" text-anchor="middle" font-size="12" font-weight="bold" fill="#7E2E26">辩证统一</text>
+        <text x="930" y="306" text-anchor="middle" font-size="11.5" fill="#616B73">统一中有自治</text>
+        <text x="930" y="328" text-anchor="middle" font-size="11.5" fill="#616B73">自治中有统一</text>
+
+        <path d="M268 200 L290 200" stroke="#2E7D74" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M538 200 L560 200" stroke="#2E7D74" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M808 200 L830 200" stroke="#2E7D74" stroke-width="2.5" marker-end="url(#arw)"/>
+      </g>
+    </svg>
+    <div class="note"><b>课堂提问：</b>为什么书稿强调"制度空间 ≠ 无限权力"？请学生用"权责倒挂"和"执行依附化"两个概念解释制度失灵。</div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>执行中的四种张力</h3>
+      <p><span class="tag r">张力一</span><b>规范—现实落差：</b>自治条例缺实施细则，中央政策多是原则性表达，地方执行出现模糊地带。</p>
+      <p><span class="tag r">张力二</span><b>权责匹配不均：</b>名义上有自治权，但在财政拨款、人事任免、项目审批上依赖上级——"权责倒挂"。</p>
+      <p><span class="tag r">张力三</span><b>文化认同差异：</b>制度推行不考虑本地文化语境，引发"制度抗拒"。</p>
+      <p><span class="tag r">张力四</span><b>安全与稳定的平衡：</b>过严破坏民族感情，过松诱发治理真空。</p>
+    </div>
+    <div class="card"><h3>四条优化路径</h3>
+      <p><span class="tag t">法治化</span>加强立法统一性与程序规范；建立"立项—立法中—立法后"全链条评估；双语法律服务与巡回调解。</p>
+      <p><span class="tag t">治理能力</span>干部培训与轮岗；基本公共服务均等化；特色产业与区域融合（"一区多园""民族+数字""文化+生态"）。</p>
+      <p><span class="tag t">认同整合</span>将共同体意识制度化融入治理；文化政策从"保护性差异"转向"共享性认同"；面向青年的"教育—就业—参与—认同"全过程。</p>
+      <p><span class="tag t">数字赋能</span>数字民族事务管理平台；GIS社会结构监测；"数智法治"先行试点。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- P7 -->
+<section id="p7"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>认同统合：四条路径与三类风险</h2><p>国家认同与文化认同如何"双轮驱动"，又在哪里可能撕裂。</p></div></div>
+  <div class="card">
+    <h3>话语体系三阶段（点击看要点）</h3>
+    <div class="stepper">
+      <button class="on" data-s="s1">萌芽 1949—1978</button>
+      <button data-s="s2">转型 1978—2012</button>
+      <button data-s="s3">系统建构 2012至今</button>
+    </div>
+    <div class="step-panel on" id="s1"><b>共同国家认同的初步建构。</b>强调"各民族一律平等""团结、互助、共同繁荣"，通过政治制度安排与社会组织动员，建立以"人民民主国家"为纽带的国家认同。虽未明确提出"共同体意识"，但已蕴含"命运共同体"思维。</div>
+    <div class="step-panel" id="s2"><b>从差异治理到融合引导。</b>从"补偿性民族政策"过渡到"融合型治理机制"，开始探索"文化认同""国家归属"的核心作用，提出"中华民族是一个命运共同体""民族团结是各族人民的生命线"。</div>
+    <div class="step-panel" id="s3"><b>话语体系的制度化凝练。</b>在"铸牢"中加入"意识—制度—文化"三位一体要求，形成完整理论话语体系；2021年写入党的百年奋斗历史决议，贯穿教育、宣传、制度设计多个层面。</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>统合的四条实践路径</h3>
+      <p><span class="tag">教育</span><b>认同涵育：</b>民族团结教育、历史教材整合叙事、国家通用语言文字教育；高等教育增设"民族理论与中华文化融合"课程。</p>
+      <p><span class="tag">文化</span><b>融合引导：</b>"中华文化体验工程""非遗共创平台""跨族节庆文化空间"，促进文化资源共享共建共用。</p>
+      <p><span class="tag">基层</span><b>制度渗透：</b>"社区民族事务协商制度""民族团结进步创建""同心工程"，把认同嵌入日常生活。</p>
+      <p><span class="tag">媒体</span><b>认同再生产：</b>短视频、社交平台、融媒体构建数字叙事体系，用"我们是一家人"的语言策略构建公共感情场域。</p>
+    </div>
+    <div class="card">
+      <h3>三类风险与控制</h3>
+      <p><span class="tag r">风险一</span><b>文化隔离主义与认同固化：</b>过度本地化、去国家化，强化族群边界、封闭文化空间。对策：文化多样性与国家统一性并重。</p>
+      <p><span class="tag r">风险二</span><b>行政性认同灌输的形式主义：</b>只靠政治动员强行推送，导致"符号接受—情感抗拒"的反向效果。对策：润物细无声的情感激发、文化熏陶、制度保障。</p>
+      <p><span class="tag r">风险三</span><b>跨文化协调不足：</b>政府、民间、宗教、文化机构缺乏协同。对策：设"文化协调专员""民族事务联络岗"，形成"协同治理+文化协商"。</p>
+      <div class="note t"><b>五个认同：</b>对伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义的认同——这是话语体系的传播结构，兼具情感认同与制度认同双重功能。</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- P8 -->
+<section id="p8"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>全球比较擂台：四方立场同台</h2><p>把同一问题——"多民族国家如何既不分裂又不压服"——交给四种方案。</p></div></div>
+  <div class="card"><table>
+    <tr><th>方案</th><th>核心逻辑</th><th>典型代表</th><th>优势</th><th>困境</th></tr>
+    <tr><td><b>苏联联邦制</b></td><td>民族即国家单位，族群认同与领土权力绑定；加盟共和国有退出权</td><td>苏联各加盟共和国</td><td>短期内各民族可见性与政治话语权提升</td><td>族裔身份政治化，宪法退出权成为分裂入口，1991年解体</td></tr>
+    <tr><td><b>去民族化</b></td><td>国家身份超越族群属性，所有公民以"国民"身份存在</td><td>法国、土耳其的共和国平等主义</td><td>形式平等，避免族群特权</td><td>实践中常走向强制同化，压制语言宗教记忆反而激化反向抵抗</td></tr>
+    <tr><td><b>族裔自治</b></td><td>民族权利制度化保护，族群与领土、政治权力绑定</td><td>加拿大魁北克、印度克什米尔</td><td>文化权利有制度保障</td><td>民族认同可能凌驾国家认同；魁北克1995年公投联邦派仅以50.6%险胜</td></tr>
+    <tr><td><b>中国方案</b></td><td>统一前提下的自治；差异中的整合；发展驱动认同</td><td>民族区域自治+中华民族共同体意识</td><td>既保障差异又防范分裂；统一、自治、文化、发展四位一体</td><td>权责匹配、文化语境、基层执行能力仍需持续优化</td></tr>
+  </table>
+  <div class="note t"><b>研讨设计：</b>分四组，每组代表一种方案，用同一问题发言。要求：先说"我认为多民族国家应该……"，再说"因此我如何评价这个案例"，最后回应其他组的质疑。<b>产出物：</b>一张四方对话矩阵。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>三条理论反思（书稿原文）</h3>
+      <p><span class="tag g">反思一</span><b>去政治化的族群认同路径更可持续：</b>把民族认同限定在文化、社会、生活层面，避免工具化、政治化。</p>
+      <p><span class="tag g">反思二</span><b>构建认同共同体重于制度权利设计：</b>制度给的"权利"若脱离认同支撑，最终可能成为分裂的工具。</p>
+      <p><span class="tag g">反思三</span><b>统一的国家架构是制度稳定保障：</b>单一制下的自治制度比联邦制更能确保主权完整与民族关系动态平衡。</p>
+    </div>
+    <div class="card"><h3>全球南方启示：三个维度</h3>
+      <p><span class="tag t">制度</span><b>统一政体下的差异治理：</b>治理权力归属统一主权结构，避免为分裂提供合法性。尼日利亚250多个族群、国家认同薄弱的教训是反面参照。</p>
+      <p><span class="tag t">认同</span><b>文化多元中的共同体构建：</b>重塑历史叙事、构建嵌入式社会结构、倡导"差异中的一致"。</p>
+      <p><span class="tag t">发展</span><b>发展型认同整合：</b>青海化隆"拉面产业"数字化——11万人在270多个城市开店，引进2.8亿元建数据平台，从"一碗面"到"一条链"。南非基尼系数0.63—0.67的困境说明，发展失衡是族群冲突的普遍诱因。</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- P9 -->
+<section id="p9"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">09</div><div><h2>观点投票：先亮立场，再看解析</h2><p>用于课堂导入或中途唤醒。</p></div></div>
+  <div class="card">
+    <div class="vote-q"><p>① 自治权越大，国家越容易分裂。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>书稿立场：不同意。</b>关键不在自治权大小，而在制度是否置于统一国家框架内、是否有认同支撑。中国的民族区域自治明确无退出权，同时通过共同体意识建构凝聚认同。</div></div>
+    <div class="vote-q"><p>② 民族区域自治制度是苏联模式的翻版。</p><div class="vote-btns"><button onclick="vote(this,'v2',false)">同意</button><button onclick="vote(this,'v2',true)">不同意</button></div><div class="vote-res" id="v2"><b>书稿立场：不同意。</b>中国坚持单一制，宪法不设退出权；强调"统一中的多样性、差别中的整合性"，是对苏联经验的创造性转化而非复制。</div></div>
+    <div class="vote-q"><p>③ 强调共同体意识，就是要抹平各民族的文化差异。</p><div class="vote-btns"><button onclick="vote(this,'v3',false)">同意</button><button onclick="vote(this,'v3',true)">不同意</button></div><div class="vote-res" id="v3"><b>书稿立场：不同意。</b>共同体意识的核心不在否定差异，而在建立超越差异的国家认同纽带；文化政策从"保护性差异"转向"共享性认同"，追求的是"各美其美、美美与共"。</div></div>
+    <div class="vote-q"><p>④ 只要制度设计得好，认同问题自然会解决。</p><div class="vote-btns"><button onclick="vote(this,'v4',false)">同意</button><button onclick="vote(this,'v4',true)">不同意</button></div><div class="vote-res" id="v4"><b>书稿立场：不同意。</b>书稿明确反思："构建认同共同体重于制度权利设计"——制度给的"权利"若脱离认同支撑，最终可能成为分裂的工具。苏联的教训正在于此。</div></div>
+  </div>
+</div></section>
+
+<!-- P10 -->
+<section id="p10"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>随堂测验：12题自动计分</h2><p>点击选项即时反馈。</p></div></div>
+  <div class="card" id="quizbox"></div>
+  <div class="score" id="qscore">已答 0 / 12　得分 0</div>
+</div></section>
+
+<!-- P11 -->
+<section id="p11"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">11</div><div><h2>学术实践：把章节内容转成你的选题</h2><p>书稿第五节给出两个推荐选题和两套方法论训练，这里改造成可直接填写的孵化卡。</p></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>选题孵化卡 A · 数字时代民族认同的算法构建</h3>
+      <p><span class="tag">视角</span>数字平台民族叙事的构建、算法推荐如何塑造族群认知、数字社交环境下民族认同边界的动态重塑。</p>
+      <p><span class="tag">问题意识</span>算法时代民族认同生成的新机制与潜在风险。</p>
+      <p><span class="tag">价值</span>为新时期民族治理提供前瞻性理论支持与实践参考。</p>
+      <div class="note"><b>西藏大学适配：</b>可聚焦涉藏题材短视频的算法推荐机制，考察"文化符号—情感动员—认同建构"的链条；或将书稿中的"疆湖DOU有好故事"经验迁移到涉藏内容创作研究。</div>
+    </div>
+    <div class="card">
+      <h3>选题孵化卡 B · 民族区域自治制度的法理学悖论</h3>
+      <p><span class="tag">视角</span>自治权界定的模糊性、法律与政治实践的偏差、中央权威与地方自主之间的制度博弈。</p>
+      <p><span class="tag">问题意识</span>制度内在逻辑矛盾的法律表现与制度化解决路径。</p>
+      <p><span class="tag">价值</span>推动相关理论与实践成熟。</p>
+      <div class="note t"><b>西藏大学适配：</b>可聚焦西藏自治地方立法中"变通权"的边界，或双语法官制度在统一法治与民族语言权利之间的协调机制。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>方法论训练一 · 扎根理论三级编码</h3>
+    <div class="flow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0">
+      <span style="background:var(--indigo-soft);border:1px solid #C9D9E8;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--indigo)">① 开放编码：逐句标注</span><span style="color:var(--gold);font-size:18px">→</span>
+      <span style="background:var(--indigo-soft);border:1px solid #C9D9E8;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--indigo)">② 主轴编码：比较归类</span><span style="color:var(--gold);font-size:18px">→</span>
+      <span style="background:var(--teal-soft);border:1px solid #A9D0C9;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--teal-d)">③ 选择性编码：核心命题</span>
+    </div>
+    <table><tr><th>环节</th><th>示例</th></tr>
+    <tr><td>问题来自经验</td><td>"民族地区干部如何理解中央民族政策的核心目标？""基层自治组织如何调节国家指令与地方习惯的矛盾？"</td></tr>
+    <tr><td>三种采集策略</td><td>深度访谈（半结构式）+ 参与观察（嵌入政策执行现场）+ 文本收集（政策文件、媒体报道、社区公报）</td></tr>
+    <tr><td>三级编码</td><td>开放编码提炼"政策变通""身份协商"→ 主轴编码组织为"制度理解—执行策略—组织回应"→ 选择性编码形成"民族政策效果 = 执行理解 × 制度张力 × 地方再构"</td></tr>
+    <tr><td>理论饱和</td><td>新数据不再提供新增理论范畴即收束；成果为概念模型 + 执行机制解释 + 对既有范式的批判性补充</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>方法论训练二 · 比较历史分析（CHA）</h3>
+    <table><tr><th>步骤</th><th>操作要点</th></tr>
+    <tr><td>问题导向与案例设计</td><td>以"有限因果解释"为目标。例："为什么苏联模式导致族群解体，而中国却保持统一？"案例需满足可比性、变异性、资料可得性</td></tr>
+    <tr><td>关键转折点分析</td><td>识别"关键分水岭"：1949年中国选择民族区域自治，是对苏联经验的借鉴性创新；厘清制度起点、转折期博弈、路径巩固机制</td></tr>
+    <tr><td>因果推理与解释</td><td>"系统比较+叙述重构"。对比苏联与中国推导"联邦结构—族群政治化—国家瓦解"链式机制；对比印度与中国提出"语言政策多样性—认同整合路径差异—治理稳定性差异"因果链</td></tr>
+    </table>
+    <p class="small"><b>训练目标：</b>掌握如何从田野出发以归纳逻辑建构理论（扎根理论），以及如何把历史叙述转化为机制解释模型（CHA）。</p>
+  </div>
+
+  <div class="card">
+    <h3>经典文献精读清单（书稿表2-2）</h3>
+    <table><tr><th>序号</th><th>文献标题</th><th>作者</th><th>刊物</th><th>年份/期</th></tr>
+    <tr><td>1</td><td>论新时代中华民族共同体意识的构建路径</td><td>周平</td><td>《中央民族大学学报》</td><td>2020年第2期</td></tr>
+    <tr><td>2</td><td>数字媒体时代民族认同的传播机制研究</td><td>李静君</td><td>《新闻与传播研究》</td><td>2021年第4期</td></tr>
+    <tr><td>3</td><td>民族区域自治制度的历史经验与理论反思</td><td>马戎</td><td>《民族研究》</td><td>2019年第1期</td></tr>
+    <tr><td>4</td><td>民族区域自治的法理逻辑与制度运行困境</td><td>郝时远</td><td>《法学研究》</td><td>2018年第6期</td></tr>
+    <tr><td>5</td><td>扎根理论方法的应用与本土化研究进展</td><td>陈建樾、张春梅</td><td>《社会学研究》</td><td>2020年第5期</td></tr>
+    <tr><td>6</td><td>比较历史分析法在中国社会科学研究中的应用探讨</td><td>田耕</td><td>《中国社会科学评价》</td><td>2021年第3期</td></tr>
+    </table>
+    <div class="note"><b>精读要求：</b>每篇文献写一张"三句话卡片"——① 它要解决什么问题？② 它的核心命题是什么？③ 它可以支撑我选题的哪一部分？六张卡片即为文献综述初稿。</div>
+  </div>
+</div></section>
+
+<!-- P12 -->
+<section id="p12"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">12</div><div><h2>授课要点与常见误解纠偏</h2><p>各环节的讲授要点 + 学生最易出错的六个点。</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>授课要点</h3>
+      <details open><summary>开场：本章与第一章的关系</summary><div class="body">第一章回答"马克思主义民族理论是什么"，本章回答"这套理论在中国怎么变成制度、又怎么变成认同"。主线是：<b>从制度设计到认同建构</b>。核心工具是一把三问尺子——制度空间、执行能力、文化语境。</div></details>
+      <details><summary>讲三级自治时</summary><div class="body">自治区/州/县不是简单的行政分级，而是对"大杂居、小聚居"国情的制度回应。要点：<b>以地域为基础，以民族为主体</b>，既实现民族事务治理制度化，又避免"民族划界"的政治风险。</div></details>
+      <details><summary>讲"统一与自治"时</summary><div class="body">学生最易把自治理解成"自己说了算"。要点：所有自治权都置于宪法法律之下；中央保有重大事务最终决策权与制度审查权。中国的民族区域自治<b>没有退出权</b>——这是与苏联联邦制的根本区别。</div></details>
+      <details><summary>讲共同体意识时</summary><div class="body">关键跃升：从"保障差异"到"凝聚共识"，从"权利保障"到"认同凝聚"。书稿的表述要记住——<b>平等是认同的基础，认同是平等的归宿</b>。同时提醒：五个认同不是抽象口号，而是有教育、文化、基层、媒体四条落地路径。</div></details>
+      <details><summary>讲全球比较时</summary><div class="body">把四种方案放在同一问题下比较：苏联联邦制、去民族化、族裔自治、中国方案。要点不是"谁更好"，而是<b>每种方案解决了什么、又制造了什么</b>。书稿的三条反思尤其重要：认同共同体重于权利设计。</div></details>
+      <details><summary>结课：给博士生的三句话</summary><div class="body">① 制度不是文件，是"制度空间—执行能力—文化语境"的动态平衡。② 认同不是宣传出来的，是发展成果和日常交往积累出来的。③ 你们研究西藏，要从西藏经验出发去和理论对话，而不是把西藏经验塞进别人的框架。</div></details>
+    </div>
+    <div class="card"><h3>六个常见误解纠偏</h3>
+      <table><tr><th>误解</th><th>纠偏</th></tr>
+      <tr><td>民族区域自治=苏联模式翻版</td><td>单一制而非联邦制；宪法无退出权；"统一中的多样性"</td></tr>
+      <tr><td>自治权=不受中央约束</td><td>所有自治权在宪法法律框架内行使；中央保有最终决策权</td></tr>
+      <tr><td>三级自治只是行政分级</td><td>是对"聚居与杂居交错"国情的制度回应，避免民族划界风险</td></tr>
+      <tr><td>共同体意识=抹平文化差异</td><td>不是否定差异，而是建立超越差异的国家认同纽带</td></tr>
+      <tr><td>制度设计好，认同自然解决</td><td>认同共同体重于权利设计；苏联教训是权利脱离认同支撑</td></tr>
+      <tr><td>发展=单纯发钱搞福利</td><td>是"发展型认同整合"：特色产业、基础设施、公共服务、内生增长能力</td></tr>
+      </table>
+      <div class="note r"><b>板书建议：</b>黑板只写三行——① "三级自治·五项自治权" ② "制度空间—执行能力—文化语境" ③ "从保障差异到凝聚共识"。其余用投影。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>学生任务单</h3>
+    <div class="ws"><h4>任务一 · 案例判定单（30分）</h4><p class="small">从"案例实验室"任选3个案例，用"制度空间—执行能力—文化语境"三问逐一判定，每问须写出：① 你的判断 ② 书稿中的一句依据 ③ 一个经验事实。</p></div>
+    <div class="ws"><h4>任务二 · 认同统合机制图（30分）</h4><p class="small">画出"国家认同—文化认同"双轮驱动图，标出教育、文化、基层、媒体四条路径，并为每条路径各配一个书稿中的案例。</p></div>
+    <div class="ws"><h4>任务三 · 选题孵化卡（40分）</h4><p class="small">从书稿两个推荐选题中选一个，结合西藏大学民族学博士培养方向（藏族文化、涉藏地区社会发展、西藏人口较少民族、民族关系与跨界民族、马克思主义民族理论与政策在西藏的实践），写出：① 研究对象 ② 核心问题（须含理论张力）③ 对话对象 ④ 可行方法（扎根理论/CHA/量化）⑤ 预期贡献。</p></div>
+    <div class="note t"><b>评分要点：</b>不看结论是否与书稿一致，看是否"有依据、有事实、有逻辑"。三项齐备即为优秀。</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>《社会科学研究手册》第二章教学工具 · 西藏大学民族学博士研究生</b><br>
+  内容依据：书稿第二章正文、表2-1（单一制VS联邦制）、表2-2（经典文献精读清单）。
+</div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.tl button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.tl button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.querySelectorAll('.tl-panel').forEach(function(p){p.classList.remove('on')});
+    var el=document.getElementById(b.getAttribute('data-t'));if(el)el.classList.add('on');
+  })});
+  document.querySelectorAll('.stepper button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.stepper button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.querySelectorAll('.step-panel').forEach(function(p){p.classList.remove('on')});
+    var el=document.getElementById(b.getAttribute('data-s'));if(el)el.classList.add('on');
+  })});
+  document.querySelectorAll('.crit').forEach(function(c){c.addEventListener('click',function(){
+    var st=['','y','n','p'],i=st.indexOf(c.dataset.cur||'');i=(i+1)%4;c.dataset.cur=st[i];
+    c.classList.remove('y','n','p');if(st[i])c.classList.add(st[i]);
+  })});
+  window.showVerdict=function(id){var el=document.getElementById(id);if(el)el.classList.add('show')};
+  window.vote=function(btn,id){var box=btn.closest('.vote-q');
+    box.querySelectorAll('.vote-btns button').forEach(function(x){x.style.background='#fff';x.style.color=''});
+    btn.style.background='var(--teal)';btn.style.color='#fff';
+    var res=document.getElementById(id);if(res)res.classList.add('show');
+  };
+  var Q=[
+   {q:'1. 民族区域自治制度首次以根本法形式确立是在？',o:['1949年《共同纲领》','1954年宪法','1984年《民族区域自治法》','1951年三大政策原则'],a:1,e:'1949年《共同纲领》首次明确提出；1954年第一部宪法正式将其确立为国家基本政治制度。'},
+   {q:'2. 民族区域自治制度的三级架构是？',o:['省/市/县','自治区/自治州/自治县','自治区/自治市/自治镇','中央/省/地方'],a:1,e:'自治区（省级）、自治州（地级）、自治县/旗（县级），适应"聚居与杂居交错"的国情。'},
+   {q:'3. 1984年《民族区域自治法》规定的自治权不包括？',o:['立法权','干部任用权','资源调控权','宣布独立的权利'],a:3,e:'自治权包括立法、行政管理、民族文化、干部任用、资源调控与经济发展五项；不含退出权或独立权。'},
+   {q:'4. 新中国成立时少数民族人口占比与聚居区面积的关系是？',o:['人口过半，面积不足10%','人口不足10%，面积60%以上','人口与面积均过半','人口30%，面积30%'],a:1,e:'少数民族人口不足10%，聚居区域覆盖国土60%以上——这是制度设计的基本国情约束。'},
+   {q:'5. "铸牢中华民族共同体意识"首次系统提出于？',o:['2011年民族团结进步创建','2014年中央民族工作会议','1984年自治法颁布','2021年历史决议'],a:1,e:'2014年中央民族工作会议首次提出；2021年写入党的百年奋斗历史决议。'},
+   {q:'6. 不属于"五个认同"的是？',o:['对伟大祖国的认同','对中华民族的认同','对中华文化的认同','对民族区域自治制度的认同'],a:3,e:'五个认同：伟大祖国、中华民族、中华文化、中国共产党、中国特色社会主义。'},
+   {q:'7. 共同体意识话语体系"系统建构阶段"的起点是？',o:['1949年','1978年','2012年党的十八大以来','1999年'],a:2,e:'三阶段：萌芽1949—1978、转型1978—2012、系统建构2012至今。'},
+   {q:'8. 书稿判断制度能否"落地生根"的三个维度是？',o:['制度空间—执行能力—文化语境','经济—政治—文化','中央—地方—基层','权利—义务—责任'],a:0,e:'三者动态平衡是关键；缺一即可能"制度空转"或"文件化"。'},
+   {q:'9. 扎根理论三级编码的顺序是？',o:['选择性→主轴→开放','开放→主轴→选择性','主轴→开放→选择性','开放→选择性→主轴'],a:1,e:'开放编码逐句标注→主轴编码比较归类→选择性编码构建核心命题。'},
+   {q:'10. CHA案例选择的三项标准是？',o:['可比性—变异性—资料可得性','代表性—典型性—极端性','大样本—随机性—显著性','量化—定性—混合'],a:0,e:'Comparability、Variation、Data Availability，是比较历史分析的案例选择标准。'},
+   {q:'11. 苏联联邦制与中国单一制的根本差异是？',o:['是否设加盟共和国','是否赋予退出权','是否实行民族识别','是否保护语言权利'],a:1,e:'苏联宪法赋予加盟共和国退出权，为合法分裂留下入口；中国宪法不设退出权。'},
+   {q:'12. 中国回应"去民族化"与"族裔自治"的方案是？',o:['强制同化','族群联邦','差异中的整合','文化隔离'],a:2,e:'中国走"中道"：整合主义、互动融合、文化协商，在统一中包容多元，在多元中建构共同体。'}
+  ];
+  var box=document.getElementById('quizbox'),answered=0,score=0;
+  Q.forEach(function(item,idx){
+    var d=document.createElement('div');d.className='quiz';
+    var html='<p>'+item.q+'</p><div class="opts">';
+    item.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'" data-qi="'+idx+'">'+String.fromCharCode(65+i)+'. '+o+'</button>'});
+    html+='</div><div class="ans" id="qa'+idx+'">'+item.e+'</div>';
+    d.innerHTML=html;box.appendChild(d);
+  });
+  document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    var qi=parseInt(b.getAttribute('data-qi')),i=parseInt(b.getAttribute('data-i')),item=Q[qi];
+    var grp=document.querySelectorAll('.opt[data-qi="'+qi+'"]');if(grp[0].dataset.done)return;
+    grp.forEach(function(x){x.dataset.done='1';x.disabled=true;if(parseInt(x.getAttribute('data-i'))===item.a)x.classList.add('right')});
+    if(i===item.a)score++;else b.classList.add('wrong');
+    document.getElementById('qa'+qi).classList.add('show');answered++;
+    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=10?'优秀：核心概念已掌握。':score>=8?'良好：错题对应章节需回顾。':'需复习：建议重读本章。'):'');
+  })});
+  window.beforePrint=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  window.addEventListener('scroll',function(){var y=window.scrollY+130,cur=secs[0];
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
+    links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id)});
+  });
+})();
+</script>
+</body>
+</html>

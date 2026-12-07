@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>社会科学研究手册 · 民族学博士研究方法通关地图｜西藏大学</title>
+<meta name="description" content="《社会科学研究手册：民族学经典理论、中国化实践与Stata实证技术》配套教学网站，面向西藏大学民族学博士研究生。从‘正确’到‘有趣’，把方向立住，把问题想深，把证据做实。">
+<style>
+:root{
+  --paper:#F6F3EC;--card:#FFFFFF;--ink:#20252B;--muted:#69737C;
+  --navy:#1B3A5C;--navy2:#2C5A86;--navy-soft:#E8EFF6;
+  --gold:#C0952F;--gold-soft:#FBF2D9;
+  --c1:#9E3D32;--c2:#2E7D74;--c3:#5B4B8A;--c4:#1F6E8C;
+  --c5:#A2652A;--c6:#2F7A5B;--c7:#8C4A6B;--c8:#1F7A72;
+  --line:#E4DED2;--shadow:0 10px 34px rgba(27,58,92,.09);--shadow-h:0 18px 46px rgba(27,58,92,.17);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:15px;overflow-x:hidden}
+a{color:var(--navy2);text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ===== 经幡装饰条 ===== */
+.flags{display:flex;height:26px;width:100%;overflow:hidden}
+.flags i{flex:1;opacity:.9;transform-origin:top center;animation:flagwave 3.4s ease-in-out infinite}
+.flags i:nth-child(5n+1){background:#2E6FB7;animation-delay:.1s}
+.flags i:nth-child(5n+2){background:#F4F1E8;animation-delay:.5s}
+.flags i:nth-child(5n+3){background:#C0392B;animation-delay:.9s}
+.flags i:nth-child(5n+4){background:#2E8B57;animation-delay:1.3s}
+.flags i:nth-child(5n+5){background:#E1B12C;animation-delay:1.7s}
+@keyframes flagwave{0%,100%{transform:skewX(-4deg)}50%{transform:skewX(5deg)}}
+
+/* ===== 导航 ===== */
+.topnav{position:sticky;top:0;z-index:100;background:rgba(246,243,236,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:6px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--navy);margin-right:auto;white-space:nowrap;font-size:15px}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--navy),var(--c2));display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:16px}
+.topnav a.nav{font-size:13px;color:var(--muted);padding:7px 11px;border-radius:8px;white-space:nowrap;transition:.18s}
+.topnav a.nav:hover{background:var(--navy-soft);color:var(--navy)}
+.progress-pill{font-size:12px;color:var(--navy);background:var(--navy-soft);border-radius:20px;padding:5px 11px;white-space:nowrap;margin-left:6px}
+.progress-pill b{color:var(--c2);font-size:13px}
+
+/* ===== HERO ===== */
+.hero{position:relative;background:linear-gradient(135deg,#142C48 0%,#1B3A5C 46%,#245A72 100%);color:#fff;padding:74px 0 118px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 22%,rgba(192,149,47,.20),transparent 42%),radial-gradient(circle at 12% 80%,rgba(46,125,116,.22),transparent 40%)}
+.snow{position:absolute;bottom:-2px;left:0;width:100%;height:130px;opacity:.5}
+.hero .wrap{position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;border:1px solid rgba(255,255,255,.42);padding:6px 14px;border-radius:30px;margin-bottom:22px;background:rgba(255,255,255,.07)}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:#E4B94A;box-shadow:0 0 0 4px rgba(228,185,74,.22)}
+.hero h1{font-family:var(--serif);font-size:clamp(32px,5vw,52px);line-height:1.24;margin:0 0 12px;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#F0CE79}
+.hero .sub{font-size:clamp(16px,2.2vw,20px);opacity:.95;margin:0 0 8px;font-family:var(--serif)}
+.hero .desc{max-width:760px;opacity:.88;font-size:14.5px;margin:14px 0 26px}
+.hero .author{display:inline-flex;align-items:center;gap:10px;font-size:13px;opacity:.9;margin-bottom:24px}
+.hero .author .av{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-family:var(--serif)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:13px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans);transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:linear-gradient(135deg,#E4B94A,#C0952F);color:#2A2310;box-shadow:0 8px 22px rgba(192,149,47,.35)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(192,149,47,.5)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;max-width:820px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px;backdrop-filter:blur(4px)}
+.stat b{display:block;font-family:var(--serif);font-size:30px;color:#F0CE79;line-height:1.1}
+.stat span{font-size:12.5px;opacity:.85}
+
+/* ===== 通用区块 ===== */
+section{padding:66px 0 8px}
+.sec-head{margin-bottom:30px;max-width:760px}
+.sec-head .tagline{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:800;text-transform:uppercase}
+.sec-head h2{font-family:var(--serif);font-size:clamp(25px,3.6vw,33px);margin:8px 0 8px;color:var(--navy)}
+.sec-head p{margin:0;color:var(--muted);font-size:14.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== 课程定位三卡 ===== */
+.tribe{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tribe .t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:.25s}
+.tribe .t:hover{transform:translateY(-5px);box-shadow:var(--shadow-h)}
+.tribe .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.tribe h3{margin:0 0 7px;font-size:17px;color:var(--navy);font-family:var(--serif)}
+.tribe p{margin:0;font-size:13.5px;color:var(--muted)}
+.tribe .t:nth-child(1) .ico{background:#FBEAE7}
+.tribe .t:nth-child(2) .ico{background:#E6F2EF}
+.tribe .t:nth-child(3) .ico{background:var(--gold-soft)}
+
+/* ===== 学习路径 ===== */
+.path-wrap{background:linear-gradient(135deg,#EDF2F7,#F6F3EC);border:1px solid var(--line);border-radius:20px;padding:32px}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.path .stage{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 18px;position:relative;box-shadow:var(--shadow)}
+.path .stage:not(:last-child):after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);z-index:3;width:26px;height:26px;background:var(--gold);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:bold}
+.path .sn{font-family:var(--serif);font-size:13px;color:#fff;background:var(--navy);border-radius:20px;padding:2px 10px;display:inline-block;margin-bottom:10px}
+.path h4{margin:0 0 6px;font-size:16px;color:var(--navy);font-family:var(--serif)}
+.path .goal{font-size:12.5px;color:var(--c2);font-weight:700;margin-bottom:8px}
+.path .ch{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ===== 章节卡片 ===== */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filter-bar button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:9px;padding:8px 15px;font-size:13px;cursor:pointer;font-family:var(--sans);transition:.18s}
+.filter-bar button:hover{border-color:var(--navy2)}
+.filter-bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:1050px){.chapters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.chapters,.tribe,.path,.stats{grid-template-columns:1fr}.path .stage:after{display:none}}
+.ch-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);transition:.28s;display:flex;flex-direction:column}
+.ch-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-h)}
+.ch-card .band{height:7px}
+.ch-card .body{padding:20px 19px 18px;display:flex;flex-direction:column;flex:1}
+.ch-card .no{font-family:var(--serif);font-size:12px;font-weight:700;opacity:.85}
+.ch-card h3{font-family:var(--serif);font-size:18px;line-height:1.45;margin:7px 0 8px;color:var(--navy)}
+.ch-card .one{font-size:13px;color:var(--muted);flex:1;margin:0 0 13px}
+.ch-card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.ch-card .tags span{font-size:10.5px;background:#F1F3F6;color:#5C6670;border-radius:5px;padding:3px 7px}
+.ch-card .meta{display:flex;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:14px;border-top:1px dashed var(--line);padding-top:11px}
+.ch-card .meta b{color:var(--navy)}
+.ch-card .enter{display:flex;align-items:center;justify-content:space-between;border-radius:10px;padding:10px 14px;color:#fff;font-size:13px;font-weight:700;transition:.2s}
+.ch-card .enter:hover{filter:brightness(1.08)}
+.ch-card .visited{position:absolute;top:15px;right:14px;font-size:10.5px;background:#E6F2EF;color:var(--c2);border-radius:12px;padding:2px 8px;display:none}
+.ch-card.done .visited{display:block}
+
+/* ===== 工具箱 ===== */
+.toolbox{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;display:flex;gap:14px;transition:.22s}
+.tool:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tool .ti{width:42px;height:42px;flex:0 0 42px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:var(--navy-soft)}
+.tool h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+.tool p{margin:0;font-size:12.5px;color:var(--muted)}
+
+/* ===== 方法论亮点 ===== */
+.spark{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+@media(max-width:900px){.spark{grid-template-columns:1fr}}
+.quote{background:linear-gradient(135deg,#1B3A5C,#245A72);color:#fff;border-radius:18px;padding:30px;position:relative;overflow:hidden}
+.quote:after{content:"""";position:absolute;right:16px;top:-18px;font-family:var(--serif);font-size:clamp(80px,12vw,150px);opacity:.1}
+.quote .q{font-family:var(--serif);font-size:19px;line-height:1.8;position:relative;z-index:1;margin:0 0 16px}
+.quote .qs{font-size:12.5px;opacity:.8}
+.sixq{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.sixq h3{margin:0 0 14px;font-family:var(--serif);color:var(--navy);font-size:18px}
+.sixq details{border-bottom:1px dashed var(--line)}
+.sixq details:last-child{border:0}
+.sixq summary{cursor:pointer;padding:9px 2px;font-size:13.5px;font-weight:600;color:var(--navy);list-style:none}
+.sixq summary::-webkit-details-marker{display:none}
+.sixq summary:before{content:"◈";color:var(--gold);margin-right:9px}
+.sixq details p{margin:0 0 10px;font-size:12.5px;color:var(--muted);padding-left:20px}
+
+/* ===== 趣味互动区 ===== */
+.fun{background:linear-gradient(135deg,#FBF2D9,#F6F3EC);border:1px solid #EBD9A6;border-radius:20px;padding:30px}
+.fun-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:820px){.fun-grid{grid-template-columns:1fr}}
+.fun-box{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}
+.fun-box h3{margin:0 0 4px;font-family:var(--serif);color:var(--navy);font-size:17px}
+.fun-box .hint{font-size:12.5px;color:var(--muted);margin:0 0 15px}
+.dice-btn{background:linear-gradient(135deg,var(--c1),#B25A42);color:#fff;border:0;border-radius:11px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans);transition:.2s}
+.dice-btn:hover{transform:translateY(-2px) rotate(-3deg)}
+.dice-out{margin-top:14px;background:#FBEAE7;border-left:4px solid var(--c1);border-radius:0 9px 9px 0;padding:12px 14px;font-size:13px;display:none}
+.dice-out.show{display:block}
+.dice-out b{color:var(--c1)}
+.say-box{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}
+.say{font-family:var(--serif);font-size:16px;line-height:1.8;color:var(--navy);min-height:64px}
+.say-nav{display:flex;gap:8px;margin-top:12px}
+.say-nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 13px;font-size:12px;cursor:pointer;color:var(--muted)}
+.say-nav button:hover{background:var(--navy-soft);color:var(--navy)}
+
+/* ===== 使用指南 ===== */
+.guide{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.guide{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.guide{grid-template-columns:1fr}}
+.gstep{text-align:center;padding:22px 16px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.gstep .gn{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#F0CE79;font-family:var(--serif);font-size:18px;display:grid;place-items:center;margin:0 auto 12px}
+.gstep h4{margin:0 0 6px;font-size:14.5px;color:var(--navy)}
+.gstep p{margin:0;font-size:12.5px;color:var(--muted)}
+
+/* ===== 回到顶部 ===== */
+#toTop{position:fixed;right:22px;bottom:24px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;border:0;font-size:19px;cursor:pointer;box-shadow:var(--shadow-h);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+#toTop.show{opacity:1;pointer-events:auto}
+
+footer{background:#142C48;color:#CFDCE8;margin-top:70px;padding:34px 0 26px;font-size:12.5px}
+footer .fr{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:flex-start}
+footer b{color:#F0CE79}
+footer a{color:#9FC6E8}
+.fnote{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);opacity:.72;font-size:11.5px}
+</style>
+</head>
+<body>
+
+<div class="flags"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="topnav"><div class="wrap">
+  <div class="brand"><span class="logo">研</span><span>社会科学研究手册</span></div>
+  <a class="nav" href="#path">学习路径</a>
+  <a class="nav" href="#chapters">章节地图</a>
+  <a class="nav" href="#tools">互动工具</a>
+  <a class="nav" href="#method">方法论</a>
+  <a class="nav" href="#fun">课堂趣味</a>
+  <span class="progress-pill">学习进度 <b id="progTxt">0 / 8</b></span>
+</div></div>
+
+<header class="hero">
+  <svg class="snow" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 130 L0 95 L120 40 L230 100 L340 30 L470 110 L600 55 L720 105 L860 38 L980 98 L1100 55 L1200 105 L1200 130 Z" fill="#0E2138"/>
+    <path d="M120 40 L160 66 L200 45 M340 30 L385 62 L430 38 M860 38 L905 68 L950 45" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/>
+  </svg>
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span>西藏大学 · 民族学博士研究生课程网站</span>
+    <h1>社会科学研究手册<br><em>从"正确"到"有趣"</em></h1>
+    <p class="sub">民族学经典理论 · 中国化实践 · Stata 实证技术</p>
+    <div class="author"><span class="av">庞</span><span>庞洪伟　西藏大学教授、博士研究生导师</span></div>
+    <p class="desc">这不是一门"记住结论"的课，而是一张"学会提问"的通关地图。八个互动教学模块，带你把方向立住、把问题想深、把证据做实——从政策文件读出研究空间，从田野材料发现真实问题。</p>
+    <div class="cta-row">
+      <button class="btn primary" onclick="document.getElementById('chapters').scrollIntoView()">开始学习 →</button>
+      <button class="btn ghost" onclick="document.getElementById('diceBtn').click();document.getElementById('fun').scrollIntoView()">🎲 帮我抽一章</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>大互动教学模块</span></div>
+      <div class="stat"><b>96</b><span>道随堂自测题</span></div>
+      <div class="stat"><b>70+</b><span>真实分析案例</span></div>
+      <div class="stat"><b>6</b><span>类课堂互动工具</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="who">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tagline">Who · 这门课为谁而设</div>
+      <h2>三个关键词，读懂这门课</h2>
+      <p>面向民族学博士生，解决"论文很正确，却不够有趣"的真实困境。</p>
+    </div>
+    <div class="tribe">
+      <div class="t reveal"><div class="ico">🧭</div><h3>立得住：政治方向</h3><p>把握正确政治方向，理解党和国家民族工作方针政策。方向不是研究的附加条件，而是学科研究的基本前提。</p></div>
+      <div class="t reveal"><div class="ico">🔍</div><h3>问得深：问题意识</h3><p>不止于"知道什么重要"，而是追问"发现什么值得解释"。从现象描述走向机制分析，形成真正的认知增量。</p></div>
+      <div class="t reveal"><div class="ico">📊</div><h3>做得实：证据方法</h3><p>经典理论、中国化实践、方法论体系与 Stata 实证技术接力，让每个结论都能追溯到材料、经得起检验。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tagline">Roadmap · 能力进阶路线</div>
+      <h2>四段进阶，一条能力链</h2>
+      <p>从理论根基到问题意识，八章内容串成一条完整的研究能力链。</p>
+    </div>
+    <div class="path-wrap reveal">
+      <div class="path">
+        <div class="stage"><span class="sn">阶段一</span><h4>立根基</h4><div class="goal">把方向立住</div><div class="ch">第一章 理论框架<br>第二章 中国化实践</div></div>
+        <div class="stage"><span class="sn">阶段二</span><h4>习方法</h4><div class="goal">把工具拿稳</div><div class="ch">第三章 方法论体系<br>第四章 Stata 技术</div></div>
+        <div class="stage"><span class="sn">阶段三</span><h4>拓视野</h4><div class="goal">把问题看深</div><div class="ch">第五章 跨学科视角<br>第六章 政策评估</div></div>
+        <div class="stage"><span class="sn">阶段四</span><h4>求真知</h4><div class="goal">把问题问对</div><div class="ch">第七章 案例研究<br>总结：从正确到有趣</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tagline">Chapters · 章节地图</div>
+      <h2>八张通关卡片，任选一站进入</h2>
+      <p>每张卡片都是一套可独立使用的课堂工具包；点击即可进入该章的完整互动教学工具。</p>
+    </div>
+    <div class="filter-bar reveal" id="filterBar">
+      <button class="on" data-f="all">全部章节</button>
+      <button data-f="base">理论基础</button>
+      <button data-f="method">方法技术</button>
+      <button data-f="apply">实践应用</button>
+      <button data-f="final">总结提升</button>
+    </div>
+    <div class="chapters" id="chapterGrid">
+
+      <a class="ch-card reveal" href="ch1.html" data-cat="base" style="--accent:var(--c1)">
+        <div class="band" style="background:linear-gradient(90deg,#7E2E26,#B25A42)"></div>
+        <span class="visited">✓ 已学</span>
+        <div class="body">
+          <span class="no" style="color:var(--c1)">第一章 · 理论基础</span>
+          <h3>马克思主义民族理论的历史发展与核心框架</h3>
+          <p class="one">从经典命题到中国化实践，用"历史进步性"四问读懂理论张力。</p>
+          <div class="tags"><span>理论时间轴</span><span>概念翻转卡</span><span>理论对话擂台</span></div>
+          <div class="meta"><span>案例 <b>9</b></span><span>自测 <b>12</b></span><span>课时 <b>2</b></span></div>
+          <span class="enter" style="background:linear-gradient(90deg,#7E2E26,#B25A42)">进入本章 <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="ch-card reveal" href="ch2.html" data-cat="base" style="--accent:var(--c2)">
+        <div class="band" style="background:linear-gradient(90deg,#1B3A5C,#2E7D74)"></div>
+        <span class="visited">✓ 已学</span>
+        <div class="body">
+          <span class="no" style="color:var(--c2)">第二章 · 中国实践</span>
+          <h3>民族理论与政策的中国化实践</h3>
+          <p class="one">制度如何落地？用"三问"校验制度逻辑、认同统合与全球比较。</p>
+          <div class="tags"><span>制度时间轴</span><span>案例实验室</span><span>全球擂台</span></div>
+          <div class="meta"><span>案例 <b>9</b></span><span>自测 <b>12</b></span><span>课时 <b>2</b></span></div>
+          <span class="enter" style="background:linear-gradient(90deg,#1B3A5C,#2E7D74)">进入本章 <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="ch-card reveal" href="ch3.html" data-cat="method" style="--accent:var(--c3)">
+        <div class="band" style="background:linear-gradient(90deg,#1B3A5C,#5B4B8A)"></div>
+        <span class="visited">✓ 已学</span>
+        <div class="body">
+          <span class="no" style="color:var(--c3)">第三章 · 方法体系</span>
+          <h3>马克思主义民族研究的方法论体系</h3>
+          <p class="one">四种方法的操作链条，从"发展不平衡"到可检验的变量与模型。</p>
+          <div class="tags"><span>方法实验室</span><span>操作化工作坊</span><span>混合研究</span></div>
+          <div class="meta"><span>场景 <b>8</b></span><span>自测 <b>12</b></span><span>训练 <b>4</b></span></div>
+          <span class="enter" style="background:linear-gradient(90deg,#1B3A5C,#5B4B8A)">进入本章 <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="ch-card reveal" href="ch4.html" data-cat="method" style="--accent:var(--c4)">
+        <div class="band" style="background:linear-gradient(90deg,#1B3A5C,#1F6E8C)"></div>
+        <span class="visited">✓ 已学</span>
+        <div class="body">
+          <span class="no" style="color:var(--c4)">第四章 · 实证技术</span>
+          <h3>Stata 在民族研究中的实证分析技术</h3>
+          <p class="one">七组命令、方法决策树与因果识别阶梯，把研究问题翻译成代码。</p>
+          <div class="tags"><span>代码实验室</span><span>决策树</span><span>因果阶梯</span></div>
+          <div class="meta"><span>场景 <b>8</b></span><span>自测 <b>12</b></span><span>训练 <b>4</b></span></div>
+          <span class="enter" style="background:linear-gradient(90deg,#1B3A5C,#1F6E8C)">进入本章 <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="ch-card reveal" href="ch5.html" data-cat="apply" style="--accent:var(--c5)">
+        <div class="band" style="background:linear-gradient(90deg,#1B3A5C,#A2652A)"></div>
+        <span class="visited">✓ 已学</span>
+        <div class="body">
+          <span class="no" style="color:var(--c5)">第五章 · 跨学科</span>
+          <h3>跨学科视角下的民族问题研究</h3>
+          <p class="one">九种工具各看见什么？给一个问题叠加三层视角。</p>
+          <div class="tags"><span>视角工具箱</span><span>三层叠加</span><span>数字民族志</span></div>
+          <div class="meta"><span>案例 <b>8</b></span><span>自测 <b>12</b></span><span>训练 <b>4</b></span></div>
+          <span class="enter" style="background:linear-gradient(90deg,#1B3A5C,#A2652A)">进入本章 <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="ch-card reveal" href="ch6.html" data-cat="apply" style="--accent:var(--c6)">
+        <div class="band" style="background:linear-gradient(90deg,#1B3A5C,#2F7A5B)"></div>
+        <span class="visited">✓ 已学</span>
+        <div class="body">
+          <span class="no" style="color:var(--c6)">第六章 · 政策评估</span>
+          <h3>案例研究与政策评估实践</h3>
+          <p class="one">七件评估工具，从目标到政策含义走完评估全流程。</p>
+          <div class="tags"><span>评估工具箱</span><span>全流程</span><span>RDD / PSM</span></div>
+          <div class="meta"><span>案例 <b>8</b></span><span>自测 <b>12</b></span><span>训练 <b>4</b></span></div>
+          <span class="enter" style="background:linear-gradient(90deg,#1B3A5C,#2F7A5B)">进入本章 <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="ch-card reveal" href="ch7.html" data-cat="apply" style="--accent:var(--c7)">
+        <div class="band" style="background:linear-gradient(90deg,#1B3A5C,#8C4A6B)"></div>
+        <span class="visited">✓ 已学</span>
+        <div class="body">
+          <span class="no" style="color:var(--c7)">第七章 · 案例写作</span>
+          <h3>案例研究如何做与如何写</h3>
+          <p class="one">真问题诊所 + 三个跟头，完成从故事到理论的三级跳。</p>
+          <div class="tags"><span>真问题诊所</span><span>双边框架</span><span>写作地图</span></div>
+          <div class="meta"><span>场景 <b>8</b></span><span>自测 <b>12</b></span><span>工具 <b>5</b></span></div>
+          <span class="enter" style="background:linear-gradient(90deg,#1B3A5C,#8C4A6B)">进入本章 <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="ch-card reveal" href="ch8.html" data-cat="final" style="--accent:var(--c8)">
+        <div class="band" style="background:linear-gradient(90deg,#1B3A5C,#1F7A72)"></div>
+        <span class="visited">✓ 已学</span>
+        <div class="body">
+          <span class="no" style="color:var(--c8)">总结 · 点睛之课</span>
+          <h3>从"正确"到"有趣"：博士生如何提出好问题</h3>
+          <p class="one">政策命题与学术问题之辨，溯因推理四步，动笔前先问六个问题。</p>
+          <div class="tags"><span>溯因推理</span><span>问题改写</span><span>AI 边界</span></div>
+          <div class="meta"><span>案例 <b>8</b></span><span>自测 <b>12</b></span><span>六问 <b>6</b></span></div>
+          <span class="enter" style="background:linear-gradient(90deg,#1B3A5C,#1F7A72)">进入本章 <span>→</span></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tagline">Toolkit · 互动工具箱</div>
+      <h2>六类工具，让知识"动"起来</h2>
+      <p>所有工具均可离线使用、可打印成讲义，课堂上边讲边练。</p>
+    </div>
+    <div class="toolbox">
+      <div class="tool reveal"><div class="ti">🃏</div><div><h4>概念翻转卡</h4><p>先自己作答，再翻面看辨析，易混概念一次厘清。</p></div></div>
+      <div class="tool reveal"><div class="ti">🧪</div><div><h4>案例实验室</h4><p>逐条勾选判断标准，让"我觉得"变成有依据的判断。</p></div></div>
+      <div class="tool reveal"><div class="ti">🗳️</div><div><h4>观点投票</h4><p>先亮立场再看解析，暴露直觉与证据之间的差距。</p></div></div>
+      <div class="tool reveal"><div class="ti">📝</div><div><h4>随堂测验</h4><p>每章 12 题自动计分，即时定位需要回顾的知识点。</p></div></div>
+      <div class="tool reveal"><div class="ti">🕰️</div><div><h4>时间轴 & 决策树</h4><p>点击年份看关键命题，沿着决策树把问题翻译成方法。</p></div></div>
+      <div class="tool reveal"><div class="ti">🛠️</div><div><h4>工作坊与训练</h4><p>选题孵化卡、方法论训练、文献清单，可直接用于课程作业。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tagline">Method · 点睛方法论</div>
+      <h2>从"正确"到"有趣"的六个问题</h2>
+      <p>取自总结课核心方法，动笔之前先问自己——点击展开每一问。</p>
+    </div>
+    <div class="spark">
+      <div class="quote reveal">
+        <p class="q">"从'正确'到'有趣'，不是从坚持原则走向标新立异，而是从一般判断走向具体解释，从现象描述走向机制分析，从重复已有认识走向形成新的认知增量。"</p>
+        <div class="qs">—— 庞洪伟《从"正确"到"有趣"：博士生如何提出好问题》</div>
+      </div>
+      <div class="sixq reveal">
+        <h3>动笔前六问 · 自检器</h3>
+        <details><summary>一问：我正在重复什么已有认识？</summary><p>如果这一判断已成为共识，我的研究准备向前推进哪一步？</p></details>
+        <details><summary>二问：我看到了什么值得解释的现象？</summary><p>它是亲自观察到的，还是仅仅来自文件、报道和二手材料？</p></details>
+        <details><summary>三问：我究竟要解释什么？</summary><p>研究对象、核心问题和关键概念能否用几句话说清楚？</p></details>
+        <details><summary>四问：我提出的机制是什么？</summary><p>从条件到行动、从行动到结果，中间环节是否清楚？有没有其他解释？</p></details>
+        <details><summary>五问：什么证据可能推翻我的判断？</summary><p>如果无论出现什么材料都只能证明自己正确，研究就很难推进。</p></details>
+        <details><summary>六问：读者会比我读之前多知道什么？</summary><p>这个新增认识是否有理论依据、经验材料和清晰边界？</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fun">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tagline">Fun · 课堂趣味角</div>
+      <h2>课间两分钟，换个脑子</h2>
+      <p>选题没灵感？来抽一张孵化卡；或者读一句治学格言。</p>
+    </div>
+    <div class="fun-grid">
+      <div class="fun-box reveal">
+        <h3>🎲 选题灵感骰子</h3>
+        <p class="hint">点击随机抽取一个来自书稿的选题孵化方向。</p>
+        <button class="dice-btn" id="diceBtn">掷一次，抽选题</button>
+        <div class="dice-out" id="diceOut"></div>
+      </div>
+      <div class="say-box reveal">
+        <h3 style="margin:0 0 12px;font-family:var(--serif);color:var(--navy);font-size:17px">💬 治学格言</h3>
+        <div class="say" id="say"></div>
+        <div class="say-nav"><button onclick="sayShift(-1)">← 上一句</button><button onclick="sayShift(1)">下一句 →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tagline">How to use · 使用指南</div>
+      <h2>这样用，收获最大</h2>
+      <p>一套适用于课前预习、课堂互动与课后复习的完整流程。</p>
+    </div>
+    <div class="guide">
+      <div class="gstep reveal"><div class="gn">1</div><h4>先看知识地图</h4><p>进入章节后，从"知识地图"开始，建立整体框架。</p></div>
+      <div class="gstep reveal"><div class="gn">2</div><h4>参与互动组件</h4><p>翻转卡先答再看，案例实验室逐条勾选，投票先亮立场。</p></div>
+      <div class="gstep reveal"><div class="gn">3</div><h4>完成随堂自测</h4><p>12 题自动计分，错题回到对应环节回顾。</p></div>
+      <div class="gstep reveal"><div class="gn">4</div><h4>转成自己的选题</h4><p>用"学术实践"里的孵化卡与任务单，把章节内容变成研究问题。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fr">
+      <div><b>《社会科学研究手册：民族学经典理论、中国化实践与Stata实证技术》</b><br>配套互动教学网站 · 面向西藏大学民族学博士研究生</div>
+      <div>主编：<b>庞洪伟</b>　西藏大学教授、博士研究生导师<br><a href="ch8.html">从"正确"到"有趣" →</a></div>
+    </div>
+    <div class="fnote">使用提示：所有教学工具均可离线打开、可直接打印成讲义；学习进度仅记录在本机浏览器中。内容为书稿配套教学材料，供课堂教学与学术训练使用。</div>
+  </div>
+</footer>
+
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+
+<script>
+/* ===== 章节筛选 ===== */
+(function(){
+  var fb=document.getElementById('filterBar');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#chapterGrid .ch-card'));
+  fb.addEventListener('click',function(e){
+    if(e.target.tagName!=='BUTTON')return;
+    Array.prototype.forEach.call(fb.querySelectorAll('button'),function(b){b.classList.remove('on')});
+    e.target.classList.add('on');
+    var f=e.target.getAttribute('data-f');
+    cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-cat')===f)?'flex':'none'});
+  });
+})();
+
+/* ===== 学习进度追踪 ===== */
+(function(){
+  var key='sssh_visited_chapters';
+  var visited;
+  try{visited=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){visited=[]}
+  function render(){
+    document.getElementById('progTxt').textContent=visited.length+' / 8';
+    document.querySelectorAll('#chapterGrid .ch-card').forEach(function(c){
+      var href=c.getAttribute('href');
+      if(visited.indexOf(href)>=0)c.classList.add('done');
+    });
+  }
+  document.querySelectorAll('#chapterGrid .ch-card').forEach(function(c){
+    c.addEventListener('click',function(){
+      var href=c.getAttribute('href');
+      if(visited.indexOf(href)<0){visited.push(href);try{localStorage.setItem(key,JSON.stringify(visited))}catch(e){}}
+      render();
+    });
+  });
+  render();
+})();
+
+/* ===== 滚动显现 & 数字动效 ===== */
+(function(){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+  var tt=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>500)});
+})();
+
+/* ===== 选题骰子 ===== */
+var ideas=[
+  '数字时代民族认同的算法构建：平台推荐如何塑造认同表达？',
+  '民族区域自治制度的法理张力：制度文本与基层实践的落差',
+  '乡村振兴战略实施的过程建构：政策如何进入日常生活？',
+  'GVC 与边境产业升级：谁在产业链中承担风险、分享收益？',
+  '网络民族叙事的传播机制：一条短视频如何形成集体记忆？',
+  '民族团结创建的因果效应：PSM 能识别什么、不能识别什么？',
+  '双语教育效果的竞争性假设：哪种解释经得起材料检验？',
+  '易地搬迁后的社会融合：断点回归设计的适用边界在哪里？',
+  '共同事务能否把空间互嵌转化为社会互嵌？一个社区比较案例',
+  '仪式与象征何时不是"形式主义"？从台前走向后台的提问'
+];
+var lastDice=-1;
+document.getElementById('diceBtn').addEventListener('click',function(){
+  var i;do{i=Math.floor(Math.random()*ideas.length)}while(i===lastDice&&ideas.length>1);
+  lastDice=i;
+  var box=document.getElementById('diceOut');
+  var label=document.createElement('b');
+  label.textContent='选题孵化方向 '+(i+1)+'：';
+  box.textContent='';
+  box.appendChild(label);
+  box.appendChild(document.createTextNode(ideas[i]));
+  box.classList.add('show');
+});
+
+/* ===== 治学格言 ===== */
+var says=[
+  '材料不是为理论站台的"群众演员"，而是能够反过来质疑、修正研究者判断的真实依据。',
+  '"重要"说明值得关注，"有问题"才意味着研究真正开始。',
+  '工具可以帮你整理地图，却不能替你走过每一段田野之路。',
+  '方向要坚定，论证要开放；立场要鲜明，证据要扎实。',
+  '演绎帮助我们推导，归纳帮助我们概括，溯因帮助我们发现新的解释。',
+  '愿意接受证据的检验，才有可能形成可信的学术结论。',
+  '把政策从文件中带回生活现场：既看"台前"，也看"后台"。',
+  '有趣不是猎奇，而是让读者发现：原来这个现象还可以这样理解。'
+];
+var si=0;
+(function(){
+  document.getElementById('say').textContent='“'+says[si]+'”';
+})();
+function sayShift(n){si=(si+n+says.length)%says.length;document.getElementById('say').textContent='“'+says[si]+'”'}
+</script>
+</body>
+</html>

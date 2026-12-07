@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第七章教学工具｜案例研究如何做与如何写</title>
+<style>
+:root{
+  --paper:#FBF9F4;--card:#FFF;--ink:#22262B;--muted:#616B73;
+  --plum:#8C4A6B;--plum-d:#6E3853;--plum-soft:#F5E9F0;
+  --indigo:#1B3A5C;--indigo-2:#2C5A86;--indigo-soft:#E9F0F7;
+  --gold:#B8893B;--gold-soft:#FAF1DC;
+  --crimson:#9E3D32;--crimson-soft:#FAEBE7;
+  --teal:#2E7D74;--teal-soft:#E3F1EE;
+  --line:#E6DFD4;--shadow:0 6px 22px rgba(27,58,92,.07);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.78;font-size:15px}
+a{color:var(--indigo-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.hero{background:linear-gradient(125deg,#1B3A5C 0%,#8C4A6B 130%);color:#fff;padding:48px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-100px;width:330px;height:330px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.35;margin:0 0 8px}
+.hero h1 small{display:block;font-size:16px;font-weight:400;opacity:.9;margin-top:8px}
+.hero p{margin:12px 0 18px;max-width:800px;opacity:.94;font-size:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.hero-stats div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 14px;font-size:13px}
+.hero-stats b{font-family:var(--serif);font-size:19px;color:#F6DDB0;margin-right:6px}
+nav{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:9px 22px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:7px 10px;border-radius:7px;transition:.18s}
+nav a:hover{background:var(--plum-soft);color:var(--plum-d)}
+nav a.active{background:var(--plum);color:#fff}
+.print-btn{margin-left:auto;white-space:nowrap;background:var(--gold);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+section{padding:48px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;border-left:5px solid var(--plum);padding-left:15px}
+.sec-num{font-family:var(--serif);font-size:31px;line-height:1;color:var(--plum);min-width:48px}
+.sec-head h2{font-family:var(--serif);font-size:24px;margin:0 0 3px;color:var(--indigo)}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:21px;margin-bottom:17px}
+.card h3{margin:0 0 12px;font-size:17px;color:var(--indigo);font-family:var(--serif)}
+.card h4{margin:16px 0 7px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+@media(max-width:850px){.grid2,.grid3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--indigo-soft);color:var(--indigo);margin:0 5px 5px 0}
+.tag.p{background:var(--plum-soft);color:var(--plum-d)}
+.tag.g{background:var(--gold-soft);color:#8A6427}
+.tag.r{background:var(--crimson-soft);color:var(--crimson)}
+.tag.t{background:var(--teal-soft);color:var(--teal)}
+.note{background:var(--gold-soft);border-left:4px solid var(--gold);padding:11px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:13px 0}
+.note.r{background:var(--crimson-soft);border-color:var(--crimson)}
+.note.t{background:var(--teal-soft);border-color:var(--teal)}
+.note.p{background:var(--plum-soft);border-color:var(--plum)}
+.small{font-size:12.8px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:11px 0}
+th{background:var(--indigo);color:#fff;text-align:left;padding:9px 11px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#FAF7F2}
+.stage{display:inline-block;background:var(--plum);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-right:5px}
+.vis{width:100%;height:auto;display:block;margin:10px 0}
+details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff;overflow:hidden}
+details summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--indigo);list-style:none;display:flex;align-items:center;gap:9px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸";color:var(--gold);font-size:16px;transition:.2s}
+details[open] summary:before{transform:rotate(90deg)}
+details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
+.flip{perspective:900px;height:186px;cursor:pointer;margin:10px 0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:11px;padding:14px;overflow:auto;font-size:13px}
+.flip-f{background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.flip-f b{font-family:var(--serif);font-size:16px;margin-bottom:6px;color:#F6DDB0}
+.flip-b{background:var(--plum-soft);border:1px solid #DDBFD0;transform:rotateY(180deg);color:#5A2E44}
+.flip-b b{color:var(--crimson)}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stepper button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px;color:var(--muted)}
+.stepper button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.step-panel{display:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:#FAF7F2}
+.step-panel.on{display:block}
+.vote-q{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:14px;margin:11px 0}
+.vote-q p{margin:0 0 9px;font-weight:600}
+.vote-btns{display:flex;gap:9px;flex-wrap:wrap}
+.vote-btns button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 15px;cursor:pointer;font-size:13px}
+.vote-res{display:none;margin-top:10px;background:var(--plum-soft);border-left:3px solid var(--plum);padding:10px 12px;border-radius:0 6px 6px 0;font-size:13px}
+.vote-res.show{display:block}
+.quiz{background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
+.quiz p{margin:0 0 8px;font-weight:600;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--indigo-2)}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.ans{display:none;margin-top:8px;font-size:12.5px;background:var(--teal-soft);border-left:3px solid var(--teal);padding:8px 11px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.score{background:var(--indigo);color:#fff;border-radius:10px;padding:13px 17px;margin-top:14px;font-size:14px}
+.score b{font-size:21px;color:#F6DDB0}
+.case{border:1px solid var(--line);border-left:4px solid var(--plum);border-radius:9px;padding:14px;background:#fff;margin:11px 0}
+.case h4{margin:0 0 7px;color:var(--plum-d);font-family:var(--serif);font-size:14.5px}
+.criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+@media(max-width:760px){.criteria{grid-template-columns:1fr}}
+.crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+.crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
+.verdict{display:none;margin-top:9px;background:var(--plum-soft);border-radius:8px;padding:10px 12px;font-size:13px}
+.verdict.show{display:block}
+.ws{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;margin:10px 0}
+.ws h4{margin:0 0 8px;color:var(--indigo);font-family:var(--serif)}
+footer{background:var(--indigo);color:#DCE7F0;margin-top:45px;padding:27px 0;font-size:12.5px}
+footer b{color:#F6DDB0}
+@media print{
+ body{background:#fff;font-size:11.5px}
+ nav,.print-btn,.vote-btns,.opts,.crit{display:none!important}
+ .hero{background:#1B3A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0}
+ section{padding:15px 0;break-inside:avoid}
+ .card,.case,.ws{box-shadow:none;break-inside:avoid}
+ details .body{display:block!important}
+ .flip{height:auto!important;perspective:none!important}
+ .flip-in{transform:none!important;position:static!important}
+ .flip-f,.flip-b{position:static!important;backface-visibility:visible!important;transform:none!important;margin-bottom:6px}
+ .ans,.vote-res,.verdict,.step-panel{display:block!important}
+ .grid2,.grid3{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">《社会科学研究手册》第七章 · 配套教学工具 · 西藏大学民族学博士研究生</span>
+  <h1>案例研究如何做与如何写：从故事到理论<small>理论抽样 · 真问题 · 新假说 · 双边框架 · 三个跟头 · 知识增量</small></h1>
+  <p>本章把书稿六节内容转化为可直接在课堂上使用的教学组件：授课流程、知识地图、研究工具箱、概念翻转卡、案例实验室、面条与剩余控制权双案例演示、授课要点、随堂测验与文献清单。所有交互无需联网，可打印成讲义。</p>
+  <div class="hero-stats">
+    <div><b>6</b>节内容全覆盖</div>
+    <div><b>8</b>个案例实验室</div>
+    <div><b>12</b>道随堂测验</div>
+    <div><b>2</b>个深度示例</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html" style="background:var(--gold);color:#fff;font-weight:700">⌂ 课程首页</a>
+  <a href="#p0">授课总览</a>
+  <a href="#p1">知识地图</a>
+  <a href="#p2">研究工具箱</a>
+  <a href="#p3">概念翻转卡</a>
+  <a href="#p4">真问题诊所</a>
+  <a href="#p5">案例实验室</a>
+  <a href="#p6">三个跟头</a>
+  <a href="#p7">双边框架</a>
+  <a href="#p8">写作地图</a>
+  <a href="#p9">观点投票</a>
+  <a href="#p10">随堂测验</a>
+  <a href="#p11">授课要点</a>
+  <button class="print-btn" onclick="beforePrint();window.print()">打印讲义</button>
+</div></nav>
+
+<!-- P0 -->
+<section id="p0"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>核心任务：让学生交出一份"理论增量明确"的案例研究设计——问题、假说、框架、案例选择四件套。</p></div></div>
+  <div class="card">
+    <h3>教学闭环与产出物</h3>
+    <table>
+      <tr><th>课时</th><th>环节</th><th>工具</th><th>教师动作</th><th>学生产出</th></tr>
+      <tr><td rowspan="5">第1课时<br>如何做</td><td><span class="stage">导入</span>5′</td><td>面条咸了怎么办</td><td>抛出弱问题与强问题，现场对比</td><td>问题改写稿</td></tr>
+      <tr><td><span class="stage">讲授</span>25′</td><td>研究工具箱 + 知识地图</td><td>讲理论抽样与案例研究/计量实证之别</td><td>方法对照表</td></tr>
+      <tr><td><span class="stage">辨析</span>20′</td><td>概念翻转卡 + 真问题诊所</td><td>六组概念 + 四来源自检</td><td>辨析表 + 问题体检表</td></tr>
+      <tr><td><span class="stage">实操</span>30′</td><td>案例实验室（8个）</td><td>带学生用"三问"判断研究设计</td><td>研究判定单</td></tr>
+      <tr><td><span class="stage">收束</span>10′</td><td>双边框架图</td><td>点明"新旧理论同台比较"</td><td>框架草图</td></tr>
+      <tr><td rowspan="5">第2课时<br>如何写</td><td><span class="stage">讲授</span>20′</td><td>三个跟头演示</td><td>用面条与剩余控制权双案例拆解</td><td>跟头笔记</td></tr>
+      <tr><td><span class="stage">深描</span>25′</td><td>写作地图</td><td>讲假说在论文五部分的五种呈现</td><td>论文骨架表</td></tr>
+      <tr><td><span class="stage">训练</span>20′</td><td>从问题到假说的改写</td><td>把自己的选题逐步收窄</td><td>假说陈述卡</td></tr>
+      <tr><td><span class="stage">检测</span>15′</td><td>随堂测验</td><td>12题自动计分，错题即时讲评</td><td>测验得分</td></tr>
+      <tr><td><span class="stage">延伸</span>10′</td><td>学术实践：选题孵化</td><td>形成可执行的研究设计</td><td>研究设计卡</td></tr>
+    </table>
+    <div class="note"><b>课堂纪律：</b>本章最容易上成"方法论概念课"。务必坚持一条：<b>每讲一个概念，就让学生改自己的选题</b>。下课时要能拿出"问题—假说—框架—案例"四件套，否则这门课就白上了。</div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h3>教学目标</h3><p class="small"><b>知识：</b>掌握理论抽样、真问题四来源、双边框架、三个跟头。<br><b>能力：</b>能把生活现象改造成理论问题，把故事写成有知识增量的论文。<br><b>价值：</b>方法是工具，知识增量才是目的。</p></div>
+    <div class="card"><h3>课前准备</h3><p class="small">通读书稿第七章；精读刘西川《追求理论推进的比较式提问》与剩余控制权案例论文；预览本工具的研究工具箱与案例实验室。</p></div>
+    <div class="card"><h3>课后产出</h3><p class="small">一份研究判定单（3个场景）+ 一张双边框架草图 + 一份研究设计卡。三者合一即为本章学习档案，可作为开题报告的方法论部分初稿。</p></div>
+  </div>
+</div></section>
+
+<!-- P1 -->
+<section id="p1"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>知识地图：一图看懂第七章</h2><p>六节主线：含义与价值 → 研究设计 → 论文写作 → 双示例 → 结语 → 文献。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1080 470" role="img" aria-label="第七章知识结构图">
+      <rect x="20" y="20" width="1040" height="430" rx="16" fill="#FAF7F2" stroke="#E6DFD4"/>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <text x="540" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#8C4A6B" font-family="Songti SC,serif">第七章　案例研究如何做与如何写</text>
+        <rect x="45" y="85" width="245" height="335" rx="11" fill="#F5E9F0" stroke="#8C4A6B"/>
+        <text x="167" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#6E3853">第一节　含义·价值·难点</text>
+        <text x="62" y="145" font-size="12.5" fill="#22262B">核心：理论抽样</text>
+        <text x="78" y="168" font-size="11.5" fill="#616B73">反常案例·典型范例·极端案例</text>
+        <text x="78" y="189" font-size="11.5" fill="#616B73">先有理论基准，再进田野</text>
+        <text x="62" y="217" font-size="12.5" fill="#22262B">价值：阐明实践 + 推进理论</text>
+        <text x="78" y="240" font-size="11.5" fill="#616B73">知识增量是灵魂</text>
+        <text x="62" y="268" font-size="12.5" fill="#22262B">三大难点</text>
+        <text x="78" y="291" font-size="11.5" fill="#616B73">理论意识·问题场景·多元思维</text>
+        <text x="62" y="319" font-size="12.5" fill="#22262B">与计量实证互补</text>
+        <text x="78" y="342" font-size="11.5" fill="#616B73">先质后量：发现假说再检验</text>
+        <text x="78" y="380" font-size="11.5" fill="#6E3853" font-weight="bold">不是计量实证的前奏</text>
+
+        <rect x="305" y="85" width="245" height="335" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="427" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">第二节　研究设计</text>
+        <text x="322" y="145" font-size="12.5" fill="#22262B">一、界定真问题</text>
+        <text x="338" y="168" font-size="11.5" fill="#616B73">证伪·适用范围·理论竞争·空白</text>
+        <text x="338" y="189" font-size="11.5" fill="#616B73">文献综述的真正目的：找不足</text>
+        <text x="322" y="217" font-size="12.5" fill="#22262B">二、提出新假说</text>
+        <text x="338" y="240" font-size="11.5" fill="#616B73">问题导向 + 比旧认识更高明</text>
+        <text x="338" y="261" font-size="11.5" fill="#616B73">假说是案例的灵魂与主线</text>
+        <text x="322" y="289" font-size="12.5" fill="#22262B">三、构建分析框架</text>
+        <text x="338" y="312" font-size="11.5" fill="#616B73">双边：新旧同台比较</text>
+        <text x="338" y="333" font-size="11.5" fill="#616B73">在控制的基础上比较</text>
+        <text x="338" y="380" font-size="11.5" fill="#1B3A5C" font-weight="bold">白马非马：共性与差异</text>
+
+        <rect x="565" y="85" width="245" height="335" rx="11" fill="#FAF1DC" stroke="#B8893B"/>
+        <text x="687" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6427">第三节　论文写作</text>
+        <text x="582" y="145" font-size="12.5" fill="#22262B">三个聚焦点</text>
+        <text x="598" y="168" font-size="11.5" fill="#616B73">新理论认识·理论联系实际·假说</text>
+        <text x="582" y="196" font-size="12.5" fill="#22262B">假说在五部分中的呈现</text>
+        <text x="598" y="219" font-size="11.5" fill="#616B73">阐明·铺垫·展开·直指·验证</text>
+        <text x="582" y="247" font-size="12.5" fill="#22262B">三个跟头</text>
+        <text x="598" y="270" font-size="11.5" fill="#616B73">理论发现→阐释→提炼</text>
+        <text x="582" y="298" font-size="12.5" fill="#22262B">比较的艺术</text>
+        <text x="598" y="321" font-size="11.5" fill="#616B73">最相似系统·最差异系统</text>
+        <text x="598" y="380" font-size="11.5" fill="#8A6427" font-weight="bold">写作是减法的艺术</text>
+
+        <rect x="825" y="85" width="210" height="335" rx="11" fill="#E3F1EE" stroke="#2E7D74"/>
+        <text x="930" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#215E57">第四—六节</text>
+        <text x="842" y="145" font-size="12.5" fill="#22262B">示例一：面条咸了</text>
+        <text x="858" y="168" font-size="11.5" fill="#616B73">稀释理论 vs 中和理论</text>
+        <text x="842" y="196" font-size="12.5" fill="#22262B">示例二：剩余控制权</text>
+        <text x="858" y="219" font-size="11.5" fill="#616B73">静态配置 vs 动态配置</text>
+        <text x="858" y="240" font-size="11.5" fill="#616B73">领投风险保证金</text>
+        <line x1="842" y1="258" x2="1015" y2="258" stroke="#A9D0C9"/>
+        <text x="842" y="284" font-size="12.5" fill="#22262B">结语：四个关键要素</text>
+        <text x="858" y="307" font-size="11.5" fill="#616B73">差距·抽样·框架·双向联系</text>
+        <text x="842" y="335" font-size="12.5" fill="#22262B">经典文献精读</text>
+        <text x="858" y="358" font-size="11.5" fill="#616B73">刘西川等5篇</text>
+        <text x="858" y="385" font-size="11.5" fill="#215E57" font-weight="bold">追求推进理论</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- P2 -->
+<section id="p2"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>研究工具箱：五件核心工具</h2><p>点击看每件工具解决什么问题、怎么操作、常见坑在哪。</p></div></div>
+  <div class="card">
+    <div class="stepper">
+      <button class="on" data-s="a1">理论抽样</button>
+      <button data-s="a2">真问题四来源</button>
+      <button data-s="a3">新假说</button>
+      <button data-s="a4">双边分析框架</button>
+      <button data-s="a5">三个跟头</button>
+    </div>
+    <div class="step-panel on" id="a1"><h4>选案例不是因为它"方便"</h4><p><b>统计逻辑：</b>从总体随机抽样，用样本推断总体——追求代表性。<br><b>理论逻辑：</b>选案例是因为它蕴含挑战、修正、检验或发展理论的潜力——追求"理论上有趣"。<br><b>三类案例：</b>反常案例（与理论预期相悖）·典型范例（清晰展示机制）·极端案例（预示新现象萌芽）。<br><b>前提：</b>必须先有理论基准（原问题框架），才认得出什么是"反常"。<b>常见坑：</b>"数据可得""方便调研"不是理论抽样理由。</p></div>
+    <div class="step-panel" id="a2"><h4>问题来自"理论不满意"</h4><p><b>什么不是问题：</b>研究对象不是问题（"我研究农村金融"）·一般性问题不是具体问题（"资源如何配置"）·宽泛实践议题不是问题（"南海问题"）。<br><b>四种来源：</b>① 证伪情境（预测与事实不符）② 适用范围争议（只能解释部分）③ 理论竞争情境（多种解释并立）④ 理论空白情境（新现象超出射程）。<br><b>文献综述目的：</b>不是罗列，而是论证既有研究"在某个关键点上不足，因此需要新研究"。</p></div>
+    <div class="step-panel" id="a3"><h4>假说是论文的灵魂</h4><p><b>两个特征：</b>问题导向（直接回应前文问题）·比既有认识更高明（解释力更强/包容性更大/更简洁/实践意涵更丰富）。<br><b>来源：</b>文献中理论认识之间的差距 + 新的经验观察，经反复"理论—经验"对话逐步清晰化。<br><b>统领功能：</b>决定材料取舍、框架焦点、描述线索。<b>写作前自检：</b>能否用一段话清晰表述我的假说？它与既有理论有何不同？</p></div>
+    <div class="step-panel" id="a4"><h4>让新旧理论同台</h4><p><b>单边的失败：</b>只展示"我是什么"，不告诉读者"我比既有认识好在哪里"。<br><b>双边的要求：</b>找一个新旧理论共同的关键维度，在同一平台上展示旧逻辑与新逻辑的差异。<br><b>四组关系：</b>新理论↔新实践、旧理论↔旧实践、新理论↔旧实践、旧理论↔新实践。<br><b>控制基础上比较：</b>新旧案例在关键差异之外保持相似——面条案例中，问题、场景、目标都相同，只差方法（加水vs加醋）。</p></div>
+    <div class="step-panel" id="a5"><h4>从经验跃升到理论</h4><p><b>第一个跟头·理论发现：</b>从既有理论出发，在经验中"发现不寻常"——观察到加醋这个反常。<br><b>第二个跟头·理论阐释：</b>揭示反常背后的新逻辑——加醋是化学中和，不是物理稀释。<br><b>第三个跟头·理论提炼：</b>比较新旧逻辑、命名新理论——"稀释理论"与"中和理论"，论证后者更高明。<br><b>对应写作：</b>理论发现在问题的提出，理论阐释在案例分析，理论提炼在结论与概念贡献。</p></div>
+  </div>
+</div></section>
+
+<!-- P3 -->
+<section id="p3"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>概念翻转卡：六组必辨概念</h2><p>点击卡片翻面看辨析要点。</p></div></div>
+  <div class="grid2">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>理论抽样 vs 统计抽样</b>为什么选这个案例？</div>
+      <div class="flip-b"><b>统计抽样：</b>从明确总体按概率原则抽取足够样本，用样本推断总体，追求代表性。<br><b>理论抽样：</b>选案例不是因为它代表总体，而是因为它蕴含挑战、修正、检验或发展理论的潜力。<br><b>关键：</b>"数据可得""方便调研"不是理由；"理论上有趣"才是。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>研究对象 vs 研究问题</b>"我研究农村金融"是问题吗？</div>
+      <div class="flip-b"><b>研究对象：</b>只是划定领域边界（农村金融、乡村振兴），未指出要解决何种认知困惑。<br><b>一般性问题：</b>"资源如何有效配置"过于宏大，无法作为具体研究的切入点。<br><b>真问题：</b>既有理论对某现象的解释或预测令人不满意——必须有理论张力、可操作、有限定。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>经验发现 vs 理论假说</b>描述事实等于提出理论吗？</div>
+      <div class="flip-b"><b>经验发现：</b>对经验事实的概括——"加醋后面条不咸了"。<br><b>理论假说：</b>对现象背后因果机制或过程逻辑的理论性阐释——"中和理论能在不增加体积的情况下解决咸味问题，因而比稀释理论更高明"。<br><b>检验：</b>假说须针对研究问题，且明确宣称相对既有理论的优越性。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>单边框架 vs 双边框架</b>只讲自己新在哪里够吗？</div>
+      <div class="flip-b"><b>单边：</b>只展示新概念与新逻辑——告诉读者"我是什么"，读者无法判断"新在哪里、好在哪里"。<br><b>双边：</b>在同一维度下同时展示旧理论与新理论，使差异和优劣清晰可见。<br><b>关键：</b>找到对新旧双方都成立、且差异具理论重要性的共同比较维度。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>案例研究 vs 计量实证</b>谁更"科学"？</div>
+      <div class="flip-b"><b>计量实证：</b>规范形象好、选题易把握、操作标准化；但易主题随意、技术炫技、假说倒推。<br><b>案例研究：</b>在提出问题和假说上更整体、更"锋利"；能直接展示新理论如何解决旧理论无法解释的反常。<br><b>互补：</b>先质后量——案例发现新问题新假说，大样本检验外部效度。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>最相似系统 vs 最差异系统</b>多案例怎么比？</div>
+      <div class="flip-b"><b>最相似系统设计：</b>案例在大多数方面相似、只在关键变量上不同——凸显该变量的作用。<br><b>最差异系统设计：</b>案例在大多数方面不同、却在关键结果上相同——寻找殊途同归的机制。<br><b>前提：</b>无论哪种设计，都要说清案例选择原则与比较逻辑，且依赖高质量分析框架提供共同维度。</div>
+    </div></div>
+  </div>
+  <div class="note"><b>翻转卡使用法：</b>教师逐张投影正面，请学生说出区别，再点击翻面。</div>
+</div></section>
+
+<!-- P4 -->
+<section id="p4"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>真问题诊所：从"重要议题"到"可研究问题"</h2><p>先做四来源体检，再看书稿的弱强问题改写示范。</p></div></div>
+
+  <div class="card">
+    <h3>问题体检器：勾选后自动诊断</h3>
+    <div id="qcheck">
+      <label class="chk"><input type="checkbox" class="qc"> 我的问题不是研究对象声明，也不是宏大议题</label>
+      <label class="chk"><input type="checkbox" class="qc"> 我明确指出既有理论的预测或解释"令人不满意"</label>
+      <label class="chk"><input type="checkbox" class="qc"> 我能说出它属于四来源中的哪一种（证伪/范围/竞争/空白）</label>
+      <label class="chk"><input type="checkbox" class="qc"> 问题锁定了一个具体的对话对象（某个理论或命题）</label>
+      <label class="chk"><input type="checkbox" class="qc"> 问题指向"如何/为什么"的机制，可在案例中找到证据</label>
+    </div>
+    <div class="score" id="qscore">已勾选 0 / 5</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>弱问题 → 强问题（书稿原例：面条咸了）</h3>
+      <div class="note r"><b>弱问题：</b>"面条咸了怎么办？"<br><span class="small">只表达困境，无理论导向。回答会散成加水、加菜、倒掉重煮各种建议。</span></div>
+      <div class="note t"><b>强问题：</b>"当采用加清水等方法解决面条咸的问题时，产生了体积增大、容易浪费的新问题。有没有一种更好的办法，既能解决咸味问题，又能避免体积增大带来的浪费？"<br><span class="small">点明旧方案局限、锁定对话对象（稀释理论）、给出更优目标。</span></div>
+      <p class="small"><b>两步改写法：</b>第一步说出既有方案"哪里不够好"；第二步提出超越它的目标。</p>
+    </div>
+    <div class="card"><h3>迁移到你的选题：西藏案例示范</h3>
+      <p><b>弱：</b>"西藏民族关系怎么样？"</p>
+      <p><b>强：</b>"在推进嵌入式居住的社区中，既有研究预期混居会提升交往频率；但若公共服务仍按原住地分割供给，混居是否反而强化边界意识？在何种制度条件下混居才促进交往交流交融？"</p>
+      <div class="note"><b>差别在哪：</b>点出理论预期、指出可能的反常、限定条件、给出可比较的结果——这就从"议题"变成了"问题"。</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- P5 -->
+<section id="p5"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>案例实验室：给研究场景作判断</h2><p>先把每个场景的三问点选一遍，再点"查看解析"对照。判断依据比答案更重要。</p></div></div>
+
+  <div class="card">
+    <h3>判断工具：选设计的三个问题</h3>
+    <div class="grid3">
+      <div><span class="tag p">问题一</span><p class="small"><b>问题从哪来？</b>理论不满意的哪种来源？证伪/范围/竞争/空白。</p></div>
+      <div><span class="tag p">问题二</span><p class="small"><b>案例为何选它？</b>反常、典型、还是极端？能挑战哪个理论？</p></div>
+      <div><span class="tag p">问题三</span><p class="small"><b>新在哪里？</b>读者能否一句话说出新概念、新命题或新逻辑？</p></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景一 · "面条咸了怎么办"</h3><div class="case">
+      <h4>一句话故事：煮了一锅面，尝一口太咸。大多数人加水加菜，有人却往锅里加醋——结果既不太咸，面条也没变得又多又烂。</h4>
+      <p class="small">书稿用这个最简案例，把理论抽样、真问题、假说、框架、理论提炼全走了一遍。</p>
+      <div class="criteria" data-case="c1"><div class="crit" data-v="y">① 反常案例？</div><div class="crit" data-v="y">② 证伪情境？</div><div class="crit" data-v="y">③ 双边框架？</div></div>
+      <button onclick="showVerdict('c1')" style="border:1px solid var(--plum);background:#fff;color:var(--plum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c1"><b>书稿解析：完整的方法微缩模型。</b>加水背后是"稀释理论"（增加体积降低浓度，副作用是浪费、口感变软），加醋背后是"中和理论"（化学反应转化盐分，体积基本不变）。两种方案面对同一问题、同一场景、同一目标——关键差异只在方法与机制，这就是<b>控制基础上的比较</b>。强问题锁定稀释理论的局限，假说宣称中和理论更高明，最终完成三个跟头。<b>教学点：</b>每个有价值的实践背后都对应着一个理论。</div>
+    </div></div>
+
+    <div class="card"><h3>场景二 · 合作金融的剩余控制权</h3><div class="case">
+      <h4>一句话故事：合作金融组织里，按"一人一票"应民主决策，实际却"谁出资多谁掌权"。研究者发现有的组织在股金之外，还让大股东放贷时额外缴一笔"领投风险保证金"。</h4>
+      <p class="small">这个看似多余的安排，成了推进理论的入口。</p>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① 反常？</div><div class="crit" data-v="y">② 机制阐释？</div><div class="crit" data-v="y">③ 命名新理论？</div></div>
+      <button onclick="showVerdict('c2')" style="border:1px solid var(--plum);background:#fff;color:var(--plum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c2"><b>书稿解析：静态配置 vs 动态配置。</b>旧理论（静态配置）主张控制权按初始股权配置；新实践引入领投风险保证金，形成"动态配置理论"——行使特定控制权须同步增加风险承担。两种机制：<b>信号传递</b>（用自有资金为风控背书，缓解信息不对称）与<b>专有性投资增强</b>（利益捆绑，约束机会主义）。分析框架用"白马非马"：马=控制权安排的共性维度，白马=动态与保证金这两个关键差异。<b>案例选择：</b>完整呈现制度全过程，且处于谱系适中位置——典型性须专门论证。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景三 · "我研究农村金融"</h3><div class="case">
+      <h4>一句话故事：开题报告上写着"我研究农村金融""我关注乡村振兴"。导师批注：这不是问题。</h4>
+      <p class="small">书稿明确：研究对象不是问题，一般性问题不是具体问题，宽泛实践议题也不是问题。</p>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="n">① 领域声明？</div><div class="crit" data-v="y">② 需理论张力？</div><div class="crit" data-v="y">③ 需限定条件？</div></div>
+      <button onclick="showVerdict('c3')" style="border:1px solid var(--plum);background:#fff;color:var(--plum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c3"><b>书稿解析：真问题的根源是"理论认识与现实世界之间的差距"。</b>四种来源：证伪情境（预测与事实不符）·适用范围争议（只能解释部分）·理论竞争情境（多种解释并立）·理论空白情境（新现象超出射程）。<b>改写动作：</b>加上"既有理论认为X，但我在Y情境观察到Z，为什么？"——把领域声明变成理论追问。</div>
+    </div></div>
+
+    <div class="card"><h3>场景四 · 文献综述写成"流水账"</h3><div class="case">
+      <h4>一句话故事：文献综述写了十页，全是"张三研究了什么、李四发现了什么"，导师问：所以呢？你的研究凭什么做？</h4>
+      <p class="small">书稿说：好的文献综述是论证性的，不是中立报告。</p>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="n">① 仅是罗列？</div><div class="crit" data-v="y">② 找出不足？</div><div class="crit" data-v="y">③ 导出问题？</div></div>
+      <button onclick="showVerdict('c4')" style="border:1px solid var(--plum);background:#fff;color:var(--plum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c4"><b>书稿解析：文献综述要回答四问。</b>① 既有研究提供了哪些解释？② 解释间有何共识与分歧？③ 这些解释在经验或逻辑上有何局限？④ 造成局限的原因是什么？<b>成功标志：</b>读者读完自然产生期待——"确实需要新研究来弥补这个不足"，新假说出场水到渠成。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景五 · 只有一个新案例的单案例研究</h3><div class="case">
+      <h4>一句话故事：手里只有一个村的田野资料，写出来的论文老师说"像工作报告"——故事讲完了，理论贡献在哪看不出来。</h4>
+      <p class="small">书稿说：单案例也需要比较，比较对象是隐性或显性的"参照案例"。</p>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① 找参照案例？</div><div class="crit" data-v="y">② 对照关键节点？</div><div class="crit" data-v="y">③ 凸显差异意义？</div></div>
+      <button onclick="showVerdict('c5')" style="border:1px solid var(--plum);background:#fff;color:var(--plum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c5"><b>书稿解析：单案例的参照案例代表既有理论逻辑的典型实践。</b>研究者要时刻保持比较视野，在关键节点把新案例与参照案例对照——新增了什么安排？它解决了旧实践解决不了的什么问题？<b>写作要求：</b>不能只描述新案例本身，要论证差异的理论意义。这就是"问题场景必须双边"的原因。</div>
+    </div></div>
+
+    <div class="card"><h3>场景六 · 先跑回归再倒推假说</h3><div class="case">
+      <h4>一句话故事：计量论文里，假说部分像是把文献里的变量关系抄了一遍；更隐蔽的做法是跑完回归后，哪些系数显著就补哪些假说。</h4>
+      <p class="small">书稿把这列为本末倒置的典型，是案例研究Compare优势的反面参照。</p>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="n">① 机械归纳？</div><div class="crit" data-v="n">② 结果倒推？</div><div class="crit" data-v="y">③ 应由问题驱动？</div></div>
+      <button onclick="showVerdict('c6')" style="border:1px solid var(--plum);background:#fff;color:var(--plum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c6"><b>书稿解析：假说的提出本应是最需要创造力的环节。</b>计量研究的三重局限：主题随意性（检验常识或局部现象）·把"规范"误解为技术炫技·忽视假说创新性。案例研究的优势恰在这里：能更整体、更"锋利"地提出问题和假说。<b>理想路径：</b>先质后量——案例发现新问题，大样本检验外部效度。<b>底线：</b>方法是工具，知识增量才是目的。</div>
+    </div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>场景七 · 框架画得很满却没有焦点</h3><div class="case">
+      <h4>一句话故事：分析框架图塞满了所有可能相关的因素，看起来很全面，答辩时却被问"你的核心命题到底是什么"。</h4>
+      <p class="small">书稿提醒：好框架是精炼的，只包含解答研究问题所必需的核心要素。</p>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="n">① 求全？</div><div class="crit" data-v="y">② 服务问题？</div><div class="crit" data-v="y">③ 可比较？</div></div>
+      <button onclick="showVerdict('c7')" style="border:1px solid var(--plum);background:#fff;color:var(--plum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c7"><b>书稿解析：分析框架四要素。</b>① 问题与目标导向——每个概念都须与研究问题相关；② 理论基础与原问题框架——明确理论传统与对话基准线；③ 新概念与新逻辑——清晰界定创新内容；④ 可比较性——维度须同时适用于新旧理论。<b>"求全"是常见错误：</b>框架臃肿就失去焦点。白马非马式设计：用共性维度（马）承载差异要素（白马）。</div>
+    </div></div>
+
+    <div class="card"><h3>场景八 · 田野里"先收集再归纳"</h3><div class="case">
+      <h4>一句话故事：初学者常空着脑袋进田野，先收集一大堆资料，再试图从资料中"归纳"出结论——最后写成一份描述性报告。</h4>
+      <p class="small">书稿强调：案例研究的起点是理论抽样，本质是演绎思维。</p>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="n">① 纯归纳？</div><div class="crit" data-v="y">② 带理论关切？</div><div class="crit" data-v="y">③ 反复对话？</div></div>
+      <button onclick="showVerdict('c8')" style="border:1px solid var(--plum);background:#fff;color:var(--plum-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
+      <div class="verdict" id="c8"><b>书稿解析：理论意识的两个层次。</b>基础层次是"由实践联想到理论"——看到领投保证金，能否联想到信号传递、专有性投资、不完全合约理论？更高层次是"由理论要素出发去观察"——带着核心概念或关键机制去审视经验世界，让观察有明确焦点。<b>关键：</b>缺乏理论引导的经验观察往往是盲目的；假说提炼须在"理论—经验"反复对话中完成。</div>
+    </div></div>
+  </div>
+  <div class="note r"><b>教学提醒：</b>研究设计判定不追求"唯一正确答案"。重点看学生能否说出<b>对话的理论对象是什么、新在哪里</b>——说得出，就真正理解了案例研究。</div>
+</div></section>
+
+<!-- P6 -->
+<section id="p6"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06</div><div><h2>三个跟头：从故事到理论的三级跳</h2><p>用面条与剩余控制权两个案例，看同一套跃升如何在生活与学术层面发生。</p></div></div>
+  <div class="card">
+    <div class="stepper">
+      <button class="on" data-s="g1">跟头一 · 理论发现</button>
+      <button data-s="g2">跟头二 · 理论阐释</button>
+      <button data-s="g3">跟头三 · 理论提炼</button>
+    </div>
+    <div class="step-panel on" id="g1"><h4>在经验中"发现不寻常"</h4><p><b>面条案例：</b>既有理论（稀释）说咸了就加水，研究者却观察到有人加醋——这个"反常"就是发现起点。<br><b>控制权案例：</b>静态配置理论预期控制权反映股权结构，田野中却发现了股权之外的"领投风险保证金"。<br><b>写作位置：</b>问题的提出部分——通过对比新旧实践，凸显新实践的"不寻常"。<b>关键：</b>论证这种不寻常不是随机琐碎变异，而是指向既有理论局限的信号。</p></div>
+    <div class="step-panel" id="g2"><h4>揭示反常背后的新逻辑</h4><p><b>面条案例：</b>加醋为什么能解决咸味？因为它通过化学反应中和盐分，而非物理稀释——作用机制根本不同。<br><b>控制权案例：</b>保证金通过两条机制起作用——信号传递（为风控背书、缓解信息不对称）与专有性投资增强（利益捆绑、约束机会主义）。<br><b>写作位置：</b>案例分析的核心——层层揭示新逻辑链条，用清晰理论语言表述。<b>要求：</b>从具体经验细节中提炼出具有一般性的命题。</p></div>
+    <div class="step-panel" id="g3"><h4>命名新理论，论证更高明</h4><p><b>面条案例：</b>命名"稀释理论"与"中和理论"，论证后者解决咸味的同时避免了体积增大浪费。<br><b>控制权案例：</b>命名"动态配置理论"对照"静态配置理论"，论证其在信息不对称与合约不完全问题上的相对优势。<br><b>写作位置：</b>结论与理论贡献部分。<b>要点：</b>好名字应简洁、准确、易记，能唤起对核心逻辑的联想——为学术共同体提供可交流、可积累的概念工具。</p></div>
+    <div class="note p"><b>课堂练习：</b>请学生用三个跟头，把自己的田野"反常"走一遍：发现了什么不寻常？背后是什么新逻辑？能起什么名字？产出物：一张跟头笔记。</div>
+  </div>
+</div></section>
+
+<!-- P7 -->
+<section id="p7"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>双边框架：让"白马非马"看得见</h2><p>书稿用这个比喻讲清了理论对话怎么画。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1000 380" role="img" aria-label="白马非马分析框架示意图">
+      <defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8C4A6B"/></marker></defs>
+      <rect x="40" y="30" width="920" height="300" rx="16" fill="#F5E9F0" stroke="#8C4A6B" stroke-width="2"/>
+      <text x="500" y="66" text-anchor="middle" font-size="18" font-weight="bold" fill="#6E3853" font-family="Songti SC,serif">"马"：共同的一般性维度（剩余控制权安排）</text>
+      <text x="500" y="93" text-anchor="middle" font-size="12.5" fill="#616B73" font-family="PingFang SC,sans-serif">控制权如何实施 · 剩余索取权如何分配 · 风险如何承担</text>
+      <rect x="95" y="125" width="340" height="145" rx="12" fill="#fff" stroke="#9E3D32" stroke-width="2"/>
+      <text x="265" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#7E2E26" font-family="Songti SC,serif">旧理论：静态配置（马）</text>
+      <text x="265" y="188" text-anchor="middle" font-size="12.5" fill="#22262B" font-family="PingFang SC,sans-serif">控制权按初始股权配置</text>
+      <text x="265" y="214" text-anchor="middle" font-size="12.5" fill="#22262B" font-family="PingFang SC,sans-serif">"谁投资谁决策"</text>
+      <text x="265" y="246" text-anchor="middle" font-size="12" fill="#9E3D32" font-family="PingFang SC,sans-serif">盲区：信息不对称、机会主义</text>
+      <rect x="565" y="125" width="340" height="145" rx="12" fill="#fff" stroke="#2E7D74" stroke-width="2"/>
+      <text x="735" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D74" font-family="Songti SC,serif">新理论：动态配置（白马）</text>
+      <text x="735" y="188" text-anchor="middle" font-size="12.5" fill="#22262B" font-family="PingFang SC,sans-serif">控制权随经营决策动态调整</text>
+      <text x="735" y="214" text-anchor="middle" font-size="12.5" fill="#22262B" font-family="PingFang SC,sans-serif">领投风险保证金：信号传递+专有性投资</text>
+      <text x="735" y="246" text-anchor="middle" font-size="12" fill="#2E7D74" font-family="PingFang SC,sans-serif">优势：控制权与风险承担动态匹配</text>
+      <path d="M440 197 L558 197" stroke="#8C4A6B" stroke-width="2.5" marker-end="url(#arw)"/>
+      <text x="499" y="183" text-anchor="middle" font-size="11" fill="#8C4A6B" font-family="PingFang SC,sans-serif">挑战</text>
+      <text x="500" y="330" text-anchor="middle" font-size="14" font-weight="bold" fill="#6E3853" font-family="Songti SC,serif">在同一平台上比较，读者才能看清"新"在哪里、"好"在哪里</text>
+    </svg>
+    <div class="note"><b>课堂提问：</b>为什么只画"白马"（新理论）不够？请学生用"我是什么"与"我比谁好在哪里"的区别回答。再问：面条案例中的"马"和"白马"分别是什么？</div>
+  </div>
+</div></section>
+
+<!-- P8 -->
+<section id="p8"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>写作地图：假说在论文五部分中的呈现</h2><p>同一条假说，在论文不同位置有不同写法。</p></div></div>
+  <div class="card"><table>
+    <tr><th>论文部分</th><th>假说的呈现方式</th><th>写作任务</th><th>自检问题</th></tr>
+    <tr><td>引言</td><td><b>阐明</b></td><td>说明案例的理论目的性，预告核心假说</td><td>读完第一页，读者能否知道我要在理论上做什么文章？</td></tr>
+    <tr><td>文献综述</td><td><b>铺垫</b></td><td>论证既有解释的不足，为新假说出场扫清道路</td><td>读者是否自然产生"确实需要新假说"的期待？</td></tr>
+    <tr><td>分析框架</td><td><b>展开</b></td><td>把假说拆成核心概念与逻辑环节，并与旧理论同台比较</td><td>新旧理论是否在同一维度上对照？</td></tr>
+    <tr><td>案例描述</td><td><b>直指</b></td><td>按假说逻辑组织材料，呈现直接相关的经验事实</td><td>每个细节是否都在为后续分析做铺垫？</td></tr>
+    <tr><td>案例分析</td><td><b>验证</b></td><td>系统对照假说与证据，论证新逻辑更高明</td><td>读者能否指出那个"新的东西"？</td></tr>
+  </table>
+  <div class="note"><b>三个聚焦点：</b>① 新的理论认识——标题摘要引言到结论都围绕它；② 理论联系实际——案例选择、框架结构、材料组织、分析论证一一对应；③ 假说——回应什么问题？挑战哪个理论？核心逻辑？高明何处？<b>写作是减法的艺术</b>：不是呈现你知道多少，而是呈现论证创新所必需的最少信息。</div>
+  </div>
+</div></section>
+
+<!-- P9 -->
+<section id="p9"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">09</div><div><h2>观点投票：先亮立场，再看解析</h2><p>用于课堂导入或中途唤醒。</p></div></div>
+  <div class="card">
+    <div class="vote-q"><p>① 案例研究是计量实证的"前奏"，最终还是要靠大样本说话。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>书稿立场：不同意。</b>案例研究本身就是构建与推进理论的重要路径，其独特价值在于回答"如何"与"为什么"、揭示深层机制。"先质后量"是推荐的互补策略，但不意味着案例研究只是前奏——它有自己的知识增量标准。</div></div>
+    <div class="vote-q"><p>② 选案例主要看数据是否可得、调研是否方便。</p><div class="vote-btns"><button onclick="vote(this,'v2',false)">同意</button><button onclick="vote(this,'v2',true)">不同意</button></div><div class="vote-res" id="v2"><b>书稿立场：不同意。</b>案例研究遵循理论抽样：选择反常案例、典型范例或极端案例，是因为它们蕴含挑战、检验或发展理论的潜力。"数据可得""方便调研"恰恰是书稿批评的庸俗理由。</div></div>
+    <div class="vote-q"><p>③ 只要案例故事讲得生动，论文就有价值。</p><div class="vote-btns"><button onclick="vote(this,'v3',false)">同意</button><button onclick="vote(this,'v3',true)">不同意</button></div><div class="vote-res" id="v3"><b>书稿立场：不同意。</b>如果读者读完只觉得读到故事、无法把握理论贡献，研究就未达学术水准。案例研究以"知识增量"为灵魂——必须贡献新概念、新命题或新逻辑。</div></div>
+    <div class="vote-q"><p>④ 分析框架只要把自己的新理论画清楚就行。</p><div class="vote-btns"><button onclick="vote(this,'v4',false)">同意</button><button onclick="vote(this,'v4',true)">不同意</button></div><div class="vote-res" id="v4"><b>书稿立场：不同意。</b>只展示新理论的框架是"单边"的——只告诉读者"我是什么"，没说"我比既有认识好在哪里"。有效框架必须"双边"，让新旧理论在同一维度上同台比较。</div></div>
+  </div>
+</div></section>
+
+<!-- P10 -->
+<section id="p10"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>随堂测验：12题自动计分</h2><p>点击选项即时反馈。</p></div></div>
+  <div class="card" id="quizbox"></div>
+  <div class="score" id="qscore-quiz">已答 0 / 12　得分 0</div>
+</div></section>
+
+<!-- P11 -->
+<section id="p11"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">11</div><div><h2>授课要点、文献清单与常见误解纠偏</h2><p>各环节的讲授要点 + 文献 + 学生最易出错的六个点。</p></div></div>
+  <div class="grid2">
+    <div class="card"><h3>授课要点</h3>
+      <details open><summary>开场：用一个煮面问题破冰</summary><div class="body">先问"面条咸了怎么办"，收上来都是加水加菜；再抛出书稿的强问题版本——"既解决咸味又避免浪费"。让学生自己感受问题提法如何决定研究的理论含量。<b>本章主线：</b>每讲一个概念，就改自己的选题。</div></details>
+      <details><summary>讲理论抽样时</summary><div class="body">核心对比：统计抽样求代表性，理论抽样求"理论上有趣"。<b>先有理论基准，才认得出反常</b>——这是演绎思维，不是空着脑袋进田野。</div></details>
+      <details><summary>讲真问题时</summary><div class="body">学生最易把研究对象当问题。反复用书稿三问："这是领域、一般性问题，还是实践议题？"真正的问题源于既有理论解释的"不满意"，四来源要能对号入座。</div></details>
+      <details><summary>讲假说时</summary><div class="body">假说是案例的灵魂。两个硬标准：问题导向、比既有认识更高明。<b>写作前自检：</b>能否用一段话表述？与既有理论有何不同？说不清就别动笔。</div></details>
+      <details><summary>讲双边框架时</summary><div class="body">单边框架是初学者的通病。用"白马非马"讲：马=新旧理论共同面对的基本维度，白马=新理论的独特要素。没有"马"，读者就看不到"白马"特殊在哪。</div></details>
+      <details><summary>结课：给博士生的三句话</summary><div class="body">① 方法是工具，知识增量才是目的。② 你的论文要让读者一句话说出"新东西"是什么。③ 做西藏研究，要从西藏经验出发去和经典理论对话，而不是把经验塞进别人的框架。</div></details>
+    </div>
+    <div class="card"><h3>六个常见误解纠偏</h3>
+      <table><tr><th>误解</th><th>纠偏</th></tr>
+      <tr><td>案例研究是计量实证的前奏</td><td>本身就是推进理论的独立路径；先质后量是互补策略</td></tr>
+      <tr><td>选案例看数据可得</td><td>理论抽样：反常/典型/极端，看能否挑战理论</td></tr>
+      <tr><td>研究对象就是研究问题</td><td>领域声明不是问题；问题须源于理论不满意</td></tr>
+      <tr><td>故事讲得好就有价值</td><td>须贡献新概念、新命题或新逻辑（知识增量）</td></tr>
+      <tr><td>框架画清自己的理论即可</td><td>必须双边——新旧同台，说清"好在哪里"</td></tr>
+      <tr><td>田野先收集再归纳</td><td>带理论关切进场，在理论—经验反复对话中提炼</td></tr>
+      </table>
+      <div class="note r"><b>板书建议：</b>黑板只写三行——① "问题来自理论不满意" ② "假说=灵魂" ③ "发现→阐释→提炼"。其余用投影。</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>经典文献精读清单（书稿第六节）</h3>
+    <table><tr><th>序号</th><th>文献</th><th>刊物/年份</th></tr>
+    <tr><td>1</td><td>刘西川：《追求理论推进的比较式提问：概念、路径和示例》</td><td>《岳麓公共治理》2025年第2期</td></tr>
+    <tr><td>2</td><td>刘西川、杨梦瑶：《风险保障金与合作金融组织剩余控制权动态配置——基于SY资金助社的案例研究》</td><td>《管理世界》2024年第7期</td></tr>
+    <tr><td>3</td><td>刘西川、江如梦：《小农户抵押担保融合贷款模式创新：机理与条件——基于3个反担保贷款案例》</td><td>《中国农村经济》2023年第7期</td></tr>
+    <tr><td>4</td><td>刘西川、钟觅琦：《合作金融组织剩余控制权安排的另一种可能——分权型及半阁村实例》</td><td>《财贸经济》2018年第10期</td></tr>
+    <tr><td>5</td><td>刘西川、程恩江：《中国农业产业链融资模式：典型案例与理论含义》</td><td>《财贸经济》2013年第8期</td></tr>
+    </table>
+    <div class="note"><b>精读要求：</b>每篇写一张"三句话卡片"——① 它对话的是哪个理论？② 新概念/新命题是什么？③ 它如何完成"三个跟头"？五张卡片即为案例研究方法索引。</div>
+  </div>
+  <div class="card">
+    <h3>学生任务单</h3>
+    <div class="ws"><h4>任务一 · 研究判定单（30分）</h4><p class="small">从"案例实验室"任选3个场景，写出问题来源、案例选择理由、理论增量。只写方法名不给分。</p></div>
+    <div class="ws"><h4>任务二 · 双边框架草图（30分）</h4><p class="small">为自己的选题画一张"白马非马"框架：标出共同维度（马）、旧理论逻辑、新理论要素（白马）与优势。</p></div>
+    <div class="ws"><h4>任务三 · 研究设计卡（40分）</h4><p class="small">写出：① 真问题（含四来源判断）② 对话的理论对象 ③ 核心假说 ④ 案例选择及典型性论证 ⑤ 双边框架 ⑥ 预期理论贡献与边界。结合西藏大学民族学博士培养方向。</p></div>
+    <div class="note t"><b>评分要点：</b>不看故事是否生动，看问题是否有理论张力、假说是否明确、新贡献是否一句话说得清。</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>《社会科学研究手册》第七章教学工具 · 西藏大学民族学博士研究生</b><br>
+  内容依据：书稿第七章正文、表7-1（真问题四来源）、图7-1至图7-2、第六节经典文献精读清单。
+</div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.stepper button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.stepper button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    document.querySelectorAll('.step-panel').forEach(function(p){p.classList.remove('on')});
+    var el=document.getElementById(b.getAttribute('data-s'));if(el)el.classList.add('on');
+  })});
+  document.querySelectorAll('.crit').forEach(function(c){c.addEventListener('click',function(){
+    var st=['','y','n','p'],i=st.indexOf(c.dataset.cur||'');i=(i+1)%4;c.dataset.cur=st[i];
+    c.classList.remove('y','n','p');if(st[i])c.classList.add(st[i]);
+  })});
+  window.showVerdict=function(id){var el=document.getElementById(id);if(el)el.classList.add('show')};
+  window.vote=function(btn,id){var box=btn.closest('.vote-q');
+    box.querySelectorAll('.vote-btns button').forEach(function(x){x.style.background='#fff';x.style.color=''});
+    btn.style.background='var(--plum)';btn.style.color='#fff';
+    var res=document.getElementById(id);if(res)res.classList.add('show');
+  };
+  var qc=document.querySelectorAll('.qc');
+  qc.forEach(function(c){c.addEventListener('change',function(){
+    var n=0;qc.forEach(function(x){if(x.checked)n++});
+    document.getElementById('qscore').innerHTML='已勾选 <b>'+n+' / 5</b>　'+(n>=5?'合格：问题已具备理论研究的形态。':n>=4?'基本合格：还有一项需补强。':n>=2?'需大修：回到"什么不是问题"重新聚焦。':'暂不合格：请先区分研究对象与真问题。');
+  })});
+  var Q=[
+   {q:'1. 案例研究最核心的方法论特征是？',o:['统计抽样','理论抽样','随机抽样','大样本推断'],a:1,e:'理论抽样——选案例因为它蕴含挑战、检验或发展理论的潜力，而非代表总体。'},
+   {q:'2. 下列哪一项最可能是"真问题"？',o:['我研究农村金融','资源如何有效配置','南海问题','既有理论预期混居促进交往，但田野发现边界意识反而强化'],a:3,e:'真问题反映既有理论认识与现实世界的差距；其余分别是领域声明、一般性问题与宽泛议题。'},
+   {q:'3. 真问题的四种来源不包括？',o:['证伪情境','适用范围争议','理论竞争情境','数据可得情境'],a:3,e:'四来源：证伪、适用范围争议、理论竞争、理论空白。数据可得不是理论来源。'},
+   {q:'4. 假说的两个基本特征是？',o:['篇幅长、文献多','问题导向、比既有认识更高明','显著、稳健','可量化、可回归'],a:1,e:'假说须直接回应研究问题，且须在解释力/包容性/简洁性/实践意涵上比既有认识更高明。'},
+   {q:'5. 好的文献综述的根本目的是？',o:['罗列前人研究','精准发现既有理论的不足及原因','展示阅读量','介绍研究方法'],a:1,e:'文献综述是论证性的——通过梳理构建"既有研究在某关键点不足，因此需要新研究"的论证。'},
+   {q:'6. 单边分析框架的问题是？',o:['画得太复杂','只说"我是什么"，不说"我比谁好在哪里"','变量太多','没有图表'],a:1,e:'单边框架只呈现新概念与新逻辑，无法容纳与既有理论的比较，读者看不出创新价值。'},
+   {q:'7. "白马非马"框架中的"马"指？',o:['新理论的独特要素','新旧理论共同面对的一般性维度','案例的名称','研究方法'],a:1,e:'马=一般性结构（控制权如何实施、索取权如何分配、风险如何承担）；白马=动态配置与领投保证金这两个关键差异。'},
+   {q:'8. 领投风险保证金的两条机制是？',o:['价格机制与竞争机制','信号传递与专有性投资增强','供给机制与需求机制','激励机制与约束机制'],a:1,e:'信号传递（为风控背书、缓解信息不对称）与专有性投资增强（利益捆绑、约束机会主义）。'},
+   {q:'9. 案例研究"三个跟头"的正确顺序是？',o:['提炼→阐释→发现','发现→阐释→提炼','阐释→发现→提炼','发现→提炼→阐释'],a:1,e:'理论发现（发现不寻常）→理论阐释（揭示新逻辑）→理论提炼（命名并论证更高明）。'},
+   {q:'10. 假说在"案例描述"部分的呈现方式是？',o:['阐明','铺垫','直指','验证'],a:2,e:'引言=阐明，文献综述=铺垫，分析框架=展开，案例描述=直指，案例分析=验证。'},
+   {q:'11. 单案例研究中的"参照案例"指？',o:['另一个随机案例','代表既有理论逻辑的典型实践','失败的案例','统计对照组'],a:1,e:'参照案例代表既有理论逻辑的典型实践，新案例须与之对照才能凸显差异的理论意义。'},
+   {q:'12. "先质后量"的研究策略是指？',o:['先跑回归再补假说','案例发现新问题新假说，再用大样本检验外部效度','只用定量','只用定性'],a:1,e:'先通过案例研究发现新问题、提炼概念、形成假说，再设计大样本计量研究检验其外部效度。'}
+  ];
+  var box=document.getElementById('quizbox'),answered=0,score=0;
+  Q.forEach(function(item,idx){
+    var d=document.createElement('div');d.className='quiz';
+    var html='<p>'+item.q+'</p><div class="opts">';
+    item.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'" data-qi="'+idx+'">'+String.fromCharCode(65+i)+'. '+o+'</button>'});
+    html+='</div><div class="ans" id="qa'+idx+'">'+item.e+'</div>';
+    d.innerHTML=html;box.appendChild(d);
+  });
+  document.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    var qi=parseInt(b.getAttribute('data-qi')),i=parseInt(b.getAttribute('data-i')),item=Q[qi];
+    var grp=document.querySelectorAll('.opt[data-qi="'+qi+'"]');if(grp[0].dataset.done)return;
+    grp.forEach(function(x){x.dataset.done='1';x.disabled=true;if(parseInt(x.getAttribute('data-i'))===item.a)x.classList.add('right')});
+    if(i===item.a)score++;else b.classList.add('wrong');
+    document.getElementById('qa'+qi).classList.add('show');answered++;
+    document.getElementById('qscore-quiz').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=10?'优秀：案例研究方法论已掌握。':score>=8?'良好：错题对应环节需回顾。':'需复习：建议重读本章。'):'');
+  })});
+  window.beforePrint=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  window.addEventListener('scroll',function(){var y=window.scrollY+130,cur=secs[0];
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
+    links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id)});
+  });
+})();
+</script>
+</body>
+</html>

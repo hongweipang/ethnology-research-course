@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第一章教学工具｜马克思主义民族理论的历史发展与核心框架</title>
+<style>
+:root{
+  --paper:#FCF9F4;--card:#FFF;--ink:#22262B;--muted:#616B73;
+  --crimson:#9E3D32;--crimson-d:#7E2E26;--crimson-soft:#FAEBE7;
+  --indigo:#1B3A5C;--indigo-2:#2C5A86;--indigo-soft:#E9F0F7;
+  --gold:#B8893B;--gold-soft:#FAF1DC;
+  --teal:#2E7D74;--teal-soft:#E3F1EE;
+  --line:#E6DFD4;--shadow:0 6px 22px rgba(27,58,92,.07);
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.78;font-size:15px}
+a{color:var(--indigo-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* HERO */
+.hero{background:linear-gradient(125deg,#7E2E26 0%,#9E3D32 42%,#B25A42 100%);color:#fff;padding:48px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-100px;width:330px;height:330px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.14em;border:1px solid rgba(255,255,255,.5);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:31px;line-height:1.35;margin:0 0 8px}
+.hero h1 small{display:block;font-size:16px;font-weight:400;opacity:.9;margin-top:8px}
+.hero p{margin:12px 0 18px;max-width:800px;opacity:.94;font-size:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.hero-stats div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:8px 14px;font-size:13px}
+.hero-stats b{font-family:var(--serif);font-size:19px;color:#F6DDB0;margin-right:6px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(252,249,244,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:3px;overflow-x:auto;padding:9px 22px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12.5px;padding:7px 10px;border-radius:7px;transition:.18s}
+nav a:hover{background:var(--crimson-soft);color:var(--crimson)}
+nav a.active{background:var(--crimson);color:#fff}
+.print-btn{margin-left:auto;white-space:nowrap;background:var(--gold);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:var(--sans)}
+
+/* SECTION */
+section{padding:48px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;border-left:5px solid var(--crimson);padding-left:15px}
+.sec-num{font-family:var(--serif);font-size:31px;line-height:1;color:var(--crimson);min-width:48px}
+.sec-head h2{font-family:var(--serif);font-size:24px;margin:0 0 3px;color:var(--indigo)}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:21px;margin-bottom:17px}
+.card h3{margin:0 0 12px;font-size:17px;color:var(--indigo);font-family:var(--serif)}
+.card h4{margin:16px 0 7px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+@media(max-width:850px){.grid2,.grid3{grid-template-columns:1fr}}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--indigo-soft);color:var(--indigo);margin:0 5px 5px 0}
+.tag.r{background:var(--crimson-soft);color:var(--crimson-d)}
+.tag.g{background:var(--gold-soft);color:#8A6427}
+.tag.t{background:var(--teal-soft);color:var(--teal)}
+.note{background:var(--gold-soft);border-left:4px solid var(--gold);padding:11px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:13px 0}
+.note.r{background:var(--crimson-soft);border-color:var(--crimson)}
+.note.t{background:var(--teal-soft);border-color:var(--teal)}
+.small{font-size:12.8px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:11px 0}
+th{background:var(--indigo);color:#fff;text-align:left;padding:9px 11px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top}
+tr:nth-child(even) td{background:#FBF8F3}
+.stage{display:inline-block;background:var(--crimson);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;margin-right:5px}
+.vis{width:100%;height:auto;display:block;margin:10px 0}
+
+/* INTERACTIVE */
+details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#fff;overflow:hidden}
+details summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--indigo);list-style:none;display:flex;align-items:center;gap:9px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸";color:var(--gold);font-size:16px;transition:.2s}
+details[open] summary:before{transform:rotate(90deg)}
+details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
+
+/* FLIP CARDS */
+.flip{perspective:900px;height:172px;cursor:pointer;margin:10px 0}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:11px;padding:14px;overflow:auto;font-size:13px}
+.flip-f{background:var(--indigo);color:#fff;display:flex;flex-direction:column;justify-content:center}
+.flip-f b{font-family:var(--serif);font-size:16px;margin-bottom:6px;color:#F6DDB0}
+.flip-b{background:var(--gold-soft);border:1px solid #E6C98F;transform:rotateY(180deg);color:#5B4520}
+.flip-b b{color:var(--crimson-d)}
+
+/* TIMELINE */
+.tl{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 14px;margin:8px 0}
+.tl button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;min-width:88px;cursor:pointer;text-align:center;color:var(--muted)}
+.tl button b{display:block;font-family:var(--serif);font-size:15px;color:var(--indigo)}
+.tl button.on{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.tl button.on b{color:#F6DDB0}
+.tl-panel{display:none;background:#FBF8F3;border:1px solid var(--line);border-radius:10px;padding:16px}
+.tl-panel.on{display:block}
+.tl-panel .yr{font-family:var(--serif);font-size:18px;color:var(--crimson);font-weight:bold}
+
+/* STEPPER */
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stepper button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13px;color:var(--muted)}
+.stepper button:hover{border-color:var(--crimson)}
+.stepper button.on{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.step-panel{display:none;border:1px solid var(--line);border-radius:10px;padding:16px;background:#FBF8F3}
+.step-panel.on{display:block}
+
+/* VOTE */
+.vote-q{background:#FBF8F3;border:1px solid var(--line);border-radius:10px;padding:14px;margin:11px 0}
+.vote-q p{margin:0 0 9px;font-weight:600}
+.vote-btns{display:flex;gap:9px;flex-wrap:wrap}
+.vote-btns button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 15px;cursor:pointer;font-size:13px}
+.vote-btns button:hover{border-color:var(--crimson)}
+.vote-res{display:none;margin-top:10px;background:var(--crimson-soft);border-left:3px solid var(--crimson);padding:10px 12px;border-radius:0 6px 6px 0;font-size:13px}
+.vote-res.show{display:block}
+
+/* QUIZ */
+.quiz{background:#FBF8F3;border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0}
+.quiz p{margin:0 0 8px;font-weight:600;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--indigo-2)}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.ans{display:none;margin-top:8px;font-size:12.5px;background:var(--teal-soft);border-left:3px solid var(--teal);padding:8px 11px;border-radius:0 6px 6px 0}
+.ans.show{display:block}
+.score{background:var(--indigo);color:#fff;border-radius:10px;padding:13px 17px;margin-top:14px;font-size:14px}
+.score b{font-size:21px;color:#F6DDB0}
+
+/* CASE */
+.case{border:1px solid var(--line);border-left:4px solid var(--crimson);border-radius:9px;padding:14px;background:#fff;margin:11px 0}
+.case h4{margin:0 0 7px;color:var(--crimson-d);font-family:var(--serif)}
+.criteria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
+@media(max-width:760px){.criteria{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit:hover{border-color:var(--gold)}
+.crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson-d)}
+.crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
+.verdict{display:none;margin-top:9px;background:var(--indigo-soft);border-radius:8px;padding:10px 12px;font-size:13px}
+.verdict.show{display:block}
+
+/* MATCH */
+.matchrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed var(--line)}
+.matchrow .l{flex:1;min-width:180px;font-size:13.5px}
+.matchrow select{border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:13px;background:#fff;font-family:var(--sans);min-width:190px}
+.matchrow .fb{font-size:12px;min-width:26px}
+
+/* WORKSHOP */
+.ws{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff;margin:10px 0}
+.ws h4{margin:0 0 8px;color:var(--indigo);font-family:var(--serif)}
+
+footer{background:var(--indigo);color:#DCE7F0;margin-top:45px;padding:27px 0;font-size:12.5px}
+footer b{color:#F6DDB0}
+
+@media print{
+ body{background:#fff;font-size:11.5px}
+ nav,.print-btn,.tl,.vote-btns,.opts,.crit{display:none!important}
+ .hero{background:#9E3D32!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0}
+ section{padding:15px 0;break-inside:avoid}
+ .card,.case,.ws{box-shadow:none;break-inside:avoid}
+ details .body{display:block!important}
+ .flip{height:auto!important;perspective:none!important}
+ .flip-in{transform:none!important;position:static!important}
+ .flip-f,.flip-b{position:static!important;backface-visibility:visible!important;transform:none!important;margin-bottom:6px}
+ .tl-panel,.ans,.vote-res,.verdict,.step-panel{display:block!important}
+ .grid2,.grid3{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">《社会科学研究手册》第一章 · 配套教学工具 · 西藏大学民族学博士研究生</span>
+  <h1>马克思主义民族理论的历史发展与核心框架<small>从经典命题到中国化实践：一堂"有理论张力"的博士课</small></h1>
+  <p>本工具把第一章四节内容转化为可直接在课堂上使用的教学组件：授课流程、知识地图、理论时间轴、概念翻转卡、案例实验室、"历史进步性"判定器、理论对话擂台、黄背心解剖、随堂测验、选题孵化与文献清单。所有交互无需联网，可打印成讲义。</p>
+  <div class="hero-stats">
+    <div><b>4</b>节内容全覆盖</div>
+    <div><b>9</b>个案例实验室</div>
+    <div><b>12</b>道随堂测验</div>
+    <div><b>2</b>课时授课脚本</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="index.html" style="background:var(--gold);color:#fff;font-weight:700">⌂ 课程首页</a>
+  <a href="#p0">授课总览</a>
+  <a href="#p1">知识地图</a>
+  <a href="#p2">理论时间轴</a>
+  <a href="#p3">概念翻转卡</a>
+  <a href="#p4">文本导读</a>
+  <a href="#p5">案例实验室</a>
+  <a href="#p6">中国化跃迁</a>
+  <a href="#p7">理论对话擂台</a>
+  <a href="#p8">当代困境</a>
+  <a href="#p9">三条回应路径</a>
+  <a href="#p10">观点投票</a>
+  <a href="#p11">随堂测验</a>
+  <a href="#p12">学术实践</a>
+  <a href="#p13">授课脚本</a>
+  <button class="print-btn" onclick="beforePrint();window.print()">打印讲义</button>
+</div></nav>
+
+<!-- ===== P0 ===== -->
+<section id="p0"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>2×90分钟。核心任务：让学生用"历史进步性"标准独立判断一场民族运动的性质。</p></div></div>
+
+  <div class="card">
+    <h3>教学闭环与产出物</h3>
+    <table>
+      <tr><th>课时</th><th>环节</th><th>工具</th><th>教师动作</th><th>学生产出</th></tr>
+      <tr><td rowspan="5">第1课时<br>理论演进</td><td><span class="stage">导入</span>5′</td><td>观点投票</td><td>抛出"民族自决权是否等于分离权"，现场投票</td><td>立场表态</td></tr>
+      <tr><td><span class="stage">讲授</span>25′</td><td>理论时间轴 + 知识地图</td><td>讲清三条文本脉络与四大命题</td><td>时间轴笔记</td></tr>
+      <tr><td><span class="stage">辨析</span>20′</td><td>概念翻转卡</td><td>五组概念两两对照，纠偏</td><td>辨析表</td></tr>
+      <tr><td><span class="stage">实操</span>30′</td><td>案例实验室（爱尔兰/苏格兰/芬兰）</td><td>带学生用"四问"判定历史进步性</td><td>案例判定单</td></tr>
+      <tr><td><span class="stage">收束</span>10′</td><td>中国化跃迁图</td><td>点出"自决→联合→自治→共同体"的逻辑</td><td>一页纸框架</td></tr>
+      <tr><td rowspan="5">第2课时<br>当代价值与困境</td><td><span class="stage">讲授</span>20′</td><td>当代价值三层 + 理论对话擂台</td><td>讲三种当代表达与四种理论对话</td><td>对话矩阵</td></tr>
+      <tr><td><span class="stage">深描</span>25′</td><td>黄背心三层解剖</td><td>拆解"阶级抗议→民族话语渗透→理论困境"</td><td>解剖图</td></tr>
+      <tr><td><span class="stage">训练</span>20′</td><td>三条回应路径 + 连线</td><td>布尔迪厄/巴利巴尔/数字民族建构</td><td>路径匹配表</td></tr>
+      <tr><td><span class="stage">检测</span>15′</td><td>随堂测验</td><td>12题自动计分，错题即时讲评</td><td>测验得分</td></tr>
+      <tr><td><span class="stage">延伸</span>10′</td><td>学术实践：选题孵化</td><td>把两个推荐选题改造成自己的开题方向</td><td>选题孵化卡</td></tr>
+    </table>
+    <div class="note"><b>课堂纪律：</b>本章概念密集，务必"少讲多判"。教师讲透<strong>历史进步性标准</strong>这一个工具，其余时间交给学生用它去判案例——判断错了比没判断更有教学价值。</div>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h3>教学目标</h3><p class="small"><b>知识：</b>掌握马恩、列宁斯大林、中国化三条理论脉络与核心命题。<br><b>能力：</b>能用历史进步性标准判断具体民族运动。<br><b>价值：</b>理解中国方案的制度逻辑与世界意义。</p></div>
+    <div class="card"><h3>课前准备</h3><p class="small">通读书稿第一章；精读《共产党宣言》《论民族自决权》《马克思主义与民族问题》；预览本工具的概念翻转卡与案例实验室。</p></div>
+    <div class="card"><h3>课后产出</h3><p class="small">一份"案例判定单"（3个案例）+ 一张"中国化跃迁图"+ 一份"选题孵化卡"。三者合一即为本章学习档案，可作为开题报告的理论部分初稿。</p></div>
+  </div>
+</div></section>
+
+<!-- ===== P1 ===== -->
+<section id="p1"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>知识地图：一图看懂第一章</h2><p>四条主线：经典创立 → 实践发展 → 中国化创新 → 当代价值与困境。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1080 470" role="img" aria-label="第一章知识结构图">
+      <rect x="20" y="20" width="1040" height="430" rx="16" fill="#FBF8F3" stroke="#E6DFD4"/>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <!-- title -->
+        <text x="540" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#9E3D32" font-family="Songti SC,serif">第一章　马克思主义民族理论的历史发展与核心框架</text>
+        <!-- 4 columns -->
+        <rect x="45" y="85" width="235" height="335" rx="11" fill="#FAEBE7" stroke="#9E3D32"/>
+        <text x="162" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#7E2E26">第一节　形成与演变</text>
+        <text x="62" y="145" font-size="12.5" fill="#22262B">① 马恩：民族是历史范畴</text>
+        <text x="62" y="173" font-size="12.5" fill="#22262B">② 阶级分析是根本框架</text>
+        <text x="62" y="201" font-size="12.5" fill="#22262B">③ 压迫民族自己也不自由</text>
+        <text x="62" y="229" font-size="12.5" fill="#22262B">④ 历史进步性判断标准</text>
+        <line x1="62" y1="245" x2="263" y2="245" stroke="#D9B8B0"/>
+        <text x="62" y="271" font-size="12.5" fill="#22262B">列宁：民族自决权</text>
+        <text x="62" y="297" font-size="12.5" fill="#22262B">芬兰独立 · 中亚划界</text>
+        <text x="62" y="325" font-size="12.5" fill="#22262B">斯大林：民族五要素</text>
+        <text x="62" y="351" font-size="12.5" fill="#22262B">苏联自治体系 · 乌克兰</text>
+        <line x1="62" y1="367" x2="263" y2="367" stroke="#D9B8B0"/>
+        <text x="62" y="393" font-size="12.5" fill="#7E2E26" font-weight="bold">中国化：自决→联合→自治→共同体</text>
+
+        <rect x="300" y="85" width="235" height="335" rx="11" fill="#E9F0F7" stroke="#2C5A86"/>
+        <text x="417" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3A5C">第二节　当代价值</text>
+        <text x="317" y="145" font-size="12.5" fill="#22262B">价值旨归四方面</text>
+        <text x="329" y="168" font-size="11.5" fill="#616B73">民族平等·自由发展·国家统一·政策指导</text>
+        <text x="317" y="197" font-size="12.5" fill="#22262B">时代基础三条件</text>
+        <text x="329" y="220" font-size="11.5" fill="#616B73">世界体系·民族国家·国际主义</text>
+        <text x="317" y="249" font-size="12.5" fill="#22262B">当代表达三形式</text>
+        <text x="329" y="272" font-size="11.5" fill="#616B73">共同体意识 · 区域自治 · 团结创建</text>
+        <text x="317" y="301" font-size="12.5" fill="#22262B">现实意义</text>
+        <text x="329" y="324" font-size="11.5" fill="#616B73">统一与多样协调共生</text>
+        <text x="329" y="345" font-size="11.5" fill="#616B73">发展带动认同</text>
+        <text x="329" y="366" font-size="11.5" fill="#616B73">制度+认同双轨融合</text>
+        <text x="329" y="393" font-size="11.5" fill="#1B3A5C" font-weight="bold">全球范式启示：中国式解答</text>
+
+        <rect x="555" y="85" width="235" height="335" rx="11" fill="#FAF1DC" stroke="#B8893B"/>
+        <text x="672" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6427">第三节　当代困境</text>
+        <text x="575" y="145" font-size="12.5" fill="#22262B">身份政治崛起</text>
+        <text x="587" y="168" font-size="11.5" fill="#616B73">阶级分析工具性退位</text>
+        <text x="587" y="188" font-size="11.5" fill="#616B73">身份商品化 · 交叉性碎片化</text>
+        <text x="575" y="217" font-size="12.5" fill="#22262B">黄背心运动</text>
+        <text x="587" y="240" font-size="11.5" fill="#616B73">阶级抗议 → 民族主义渗透</text>
+        <text x="587" y="260" font-size="11.5" fill="#616B73">国际主义话语失效</text>
+        <line x1="575" y1="278" x2="770" y2="278" stroke="#DDC79A"/>
+        <text x="575" y="304" font-size="12.5" fill="#22262B">三条理论回应路径</text>
+        <text x="587" y="330" font-size="11.5" fill="#616B73">布尔迪厄：文化资本×阶级</text>
+        <text x="587" y="352" font-size="11.5" fill="#616B73">巴利巴尔：新种族主义</text>
+        <text x="587" y="374" font-size="11.5" fill="#616B73">数字民族建构与算法治理</text>
+        <text x="587" y="400" font-size="11.5" fill="#8A6427" font-weight="bold">核心命题：结构性不平等依旧</text>
+
+        <rect x="810" y="85" width="225" height="335" rx="11" fill="#E3F1EE" stroke="#2E7D74"/>
+        <text x="922" y="113" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D74">第四节　学术实践</text>
+        <text x="830" y="145" font-size="12.5" fill="#22262B">选题一</text>
+        <text x="842" y="168" font-size="11.5" fill="#616B73">数字时代民族认同的算法构建</text>
+        <text x="830" y="197" font-size="12.5" fill="#22262B">选题二</text>
+        <text x="842" y="220" font-size="11.5" fill="#616B73">民族区域自治的法理悖论</text>
+        <line x1="830" y1="240" x2="1015" y2="240" stroke="#A9D0C9"/>
+        <text x="830" y="267" font-size="12.5" fill="#22262B">方法论训练</text>
+        <text x="842" y="292" font-size="11.5" fill="#616B73">比较历史分析（CHA）</text>
+        <text x="842" y="313" font-size="11.5" fill="#616B73">案例遴选→过程追踪→机制归纳</text>
+        <line x1="830" y1="331" x2="1015" y2="331" stroke="#A9D0C9"/>
+        <text x="830" y="358" font-size="12.5" fill="#22262B">经典文献精读</text>
+        <text x="842" y="383" font-size="11.5" fill="#616B73">5篇核心文献（表1-3）</text>
+        <text x="842" y="405" font-size="11.5" fill="#2E7D74" font-weight="bold">从理论认知走向学术探索</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<!-- ===== P2 ===== -->
+<section id="p2"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">02</div><div><h2>理论时间轴：点击年份看关键命题</h2><p>从1848到新时代，理论如何在历史现场中生成。</p></div></div>
+  <div class="card">
+    <div class="tl">
+      <button class="on" data-t="a"><b>1848</b>共产党宣言</button>
+      <button data-t="b"><b>1884</b>起源</button>
+      <button data-t="c"><b>1867</b>爱尔兰</button>
+      <button data-t="d"><b>1913</b>五要素</button>
+      <button data-t="e"><b>1917</b>芬兰</button>
+      <button data-t="f"><b>1920</b>自决权</button>
+      <button data-t="g"><b>1922</b>中共提纲</button>
+      <button data-t="h"><b>1936</b>甘孜</button>
+      <button data-t="i"><b>1949</b>共同纲领</button>
+      <button data-t="j"><b>1956</b>凉山</button>
+      <button data-t="k"><b>2014</b>共同体</button>
+    </div>
+    <div class="tl-panel on" id="a"><span class="yr">1848 · 《共产党宣言》</span><p>"工人没有祖国"并非否认民族，而是强调无产阶级利益超越民族疆界；"无产者首先要取得民族的地位，建立自己的国家"——民族是阶级斗争的历史舞台，不是超越阶级的永恒实体。<br><span class="small"><b>课堂追问：</b>如果民族是"舞台"，那么谁在台上演戏？</span></p></div>
+    <div class="tl-panel" id="b"><span class="yr">1884 · 《家庭、私有制和国家的起源》</span><p>恩格斯以易洛魁人为例：母系氏族、共有制、社会平等；私有制与父权制确立后，民族与国家才逐步形成。<b>民族不是天然存在，而是历史产物。</b><br><span class="small">呼应霍布斯鲍姆"发明传统"：许多"古老传统"实为现代国家建构的产物。</span></p></div>
+    <div class="tl-panel" id="c"><span class="yr">1867 · 爱尔兰问题</span><p>马克思致恩格斯信："爱尔兰对英国的压迫，是英国工人阶级受压迫的真正秘密。"<b>被压迫民族的解放，是压迫民族无产阶级解放的前提条件。</b>同时批判英国工人的"民族偏见"是"资产阶级最得力的统治工具"。</p></div>
+    <div class="tl-panel" id="d"><span class="yr">1913 · 斯大林《马克思主义与民族问题》</span><p>民族五要素：共同语言、共同地域、共同经济生活、共同心理素质、表现于共同文化中的稳定联系。为民族识别提供操作标准，但遭批评：过度本质化、标准僵化、压制主观认同（不适用于跨境、移民、离散民族）。</p></div>
+    <div class="tl-panel" id="e"><span class="yr">1917 · 承认芬兰独立</span><p>十月革命后，布尔什维克政府第一个正式承认芬兰独立——世界历史上首个社会主义政权依"民族自决"原则承认辖区内民族脱离。既是兑现反压迫承诺，也是向边缘民族传递平等信号。</p></div>
+    <div class="tl-panel" id="f"><span class="yr">1920 · 《民族与殖民地问题提纲》</span><p>"被压迫民族的民族运动，若不与社会主义无产阶级斗争相结合，将不可避免地沦为资产阶级的工具。"民族自决权必须服务于推翻帝国主义，不是鼓励分裂，而是"为达成自由联合创造条件"。</p></div>
+    <div class="tl-panel" id="g"><span class="yr">1922 · 《中国共产党在民族问题上的提纲》</span><p>"在统一的中华苏维埃共和国下，各民族有权自决"，同时反对汉族沙文主义。但党很快认识到中国"大杂居、小聚居"的格局，30年代中期起将"民族自决"调整为"民族平等、团结、联合"。</p></div>
+    <div class="tl-panel" id="h"><span class="yr">1936 · 红军长征甘孜</span><p>成立"西康民族自治政府筹备处"，发表《告康藏人民书》，提出"尊重藏人宗教、风俗、地方自治"——中共首次以党政文件倡导民族区域自治的地方实践，推动民族关系从"对立排斥"转向"协商合作"。<b>对西藏大学学生：这是与你们的研究地域直接相关的理论现场。</b></p></div>
+    <div class="tl-panel" id="i"><span class="yr">1949 · 《共同纲领》</span><p>"中华人民共和国统一的多民族国家，各民族一律平等……在少数民族聚居的地区实行民族区域自治。"1954年宪法确立自治区、自治州、自治县三级架构。与苏联最大不同：<b>宪法不设退出权</b>。</p></div>
+    <div class="tl-panel" id="j"><span class="yr">1956 · 凉山民主改革</span><p>废除奴隶制度、土地改革、推广国家通用语言并创设彝文新文字、建设基层卫生所、培养民族干部。实现从"边缘型族群社会"向"自治性区域社会"的跃迁——国家整合与文化保护双向推进的样板。</p></div>
+    <div class="tl-panel" id="k"><span class="yr">2014 · 铸牢中华民族共同体意识</span><p>从"权利保障"到"认同凝聚"的理论跃升。核心：五个认同、多元一体、文化共建、制度协同、生活化实践。国际贡献：超越"文化隔离"与"同化主义"二元困境的"共同性导向包容性治理范式"。</p></div>
+  </div>
+</div></section>
+
+<!-- ===== P3 ===== -->
+<section id="p3"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>概念翻转卡：五组必辨概念</h2><p>点击卡片翻面看辨析要点。建议教师先让学生猜，再翻面对照。</p></div></div>
+  <div class="grid2">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>民族自决权 vs 民族分离主义</b>判断标准是什么？</div>
+      <div class="flip-b"><b>核心区别</b>自决权：主权在民与反殖民，国际法在特定范围认可（非自治领土），追求平等解放，走公投/谈判等合法途径。分离主义：单方面脱离主权国家，通常不被国际法支持，常伴随对抗。<br><b>马克思主义立场：</b>以是否有利于整体社会解放、是否削弱反动统治为标准；盲目支持分裂可能沦为帝国主义干预或右翼民粹工具。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>斯大林五要素定义</b>贡献与局限？</div>
+      <div class="flip-b"><b>贡献：</b>"物质基础+精神归属"统一体，为民族识别与行政区划提供操作标准，明确区分民族与种族。<br><b>局限：</b>过度本质主义化；标准僵化（排斥游牧、跨境、失语民族）；压制主观认同。<br><b>当代修正：</b>引入社会建构主义与叙事民族主义，动态理解共同体建构机制。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>想象的共同体 vs 阶级建构的民族意识</b>分歧在哪？</div>
+      <div class="flip-b"><b>安德森：</b>民族通过印刷资本主义、教育、官方语言被"想象"出来，侧重文化机制与情感维度。<br><b>马克思主义：</b>民族意识根植于生产方式与阶级关系，是政治经济结构的上层表达。<br><b>可互补：</b>用马克思主义揭示"想象"背后的国家权力与经济利益机制，使研究更具解释深度。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>民族区域自治 vs 民族分权制度</b>中国方案的特殊性？</div>
+      <div class="flip-b"><b>中国：</b>"统一中有自治"——单一制国家下以区域为单元赋予治理权；<b>不承认退出权</b>，不设主权地位的民族共和国；政治、军事、外交服从中央。<br><b>苏联/西方：</b>加盟共和国名义上有退出权；联邦制/分权制衡下主权下放。<br><b>关键。</b>自治不等于独立，统一高于差异。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>中华民族共同体意识 vs 西方多元文化主义</b>根本差异？</div>
+      <div class="flip-b"><b>共同体意识：</b>"多元一体"国家认同，以中华文化为纽带，追求价值共识与命运认同；目标是融合认同。<br><b>多元文化主义：</b>侧重差异尊重与权利平衡，易导致族群"并置共存"而非"融合认同"，甚至造成社会碎片化。<br><b>中国范式：</b>既尊重多样性又强化共同性，超越"文化隔离"与"同化主义"二元困境。</div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="flip-f"><b>全球化 vs 新殖民主义</b>如何理解？</div>
+      <div class="flip-b"><b>全球化：</b>中性描述——商品、资本、人口、技术、文化跨国流动加快。<br><b>新殖民主义：</b>结构性压迫——通过不平等贸易、债务控制、技术垄断、文化渗透实现间接统治，再生产中心—边缘结构。<br><b>教学提示：</b>区分"现象描述"与"本质判断"，避免将全球化误解为均衡发展的必然路径。</div>
+    </div></div>
+  </div>
+  <div class="note"><b>翻转卡使用法：</b>教师逐张投影正面，请学生用 30 秒说出区别，再点击翻面。</div>
+</div></section>
+
+<!-- ===== P4 ===== -->
+<section id="p4"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">04</div><div><h2>核心文本导读地图</h2><p>哪本经典支撑哪个命题？建立"文本—命题"对应关系。</p></div></div>
+  <div class="card"><table>
+    <tr><th>文本</th><th>年代/作者</th><th>核心命题</th><th>课堂用法</th></tr>
+    <tr><td>《共产党宣言》</td><td>1848 马恩</td><td>"工人没有祖国"；无产者先取得民族地位；每个人的自由发展是一切人自由发展的条件</td><td>导入课：追问"没有祖国"是否等于"不要民族"</td></tr>
+    <tr><td>《家庭、私有制和国家的起源》</td><td>1884 恩格斯</td><td>以易洛魁人为证：民族与国家随私有制和阶级分化而生成</td><td>配合"发明传统"讲民族建构性</td></tr>
+    <tr><td>致恩格斯书信 / 《国际工人协会宣言》</td><td>1860s 马克思</td><td>"一个民族压迫另一个民族，自己也不能获得解放"；支持爱尔兰独立</td><td>案例实验室核心命题</td></tr>
+    <tr><td>《论民族自决权》</td><td>1914 列宁</td><td>"不承认被压迫民族分离的权利，就是默认压迫"；自决服务于国际主义</td><td>辨析自决权与分离主义</td></tr>
+    <tr><td>《民族与殖民地问题提纲》</td><td>1920 列宁</td><td>民族运动若不结合社会主义无产阶级斗争，将沦为资产阶级工具</td><td>讲"历史进步性"判断标准</td></tr>
+    <tr><td>《马克思主义与民族问题》</td><td>1913 斯大林</td><td>民族五要素定义</td><td>辨析贡献与局限</td></tr>
+    <tr><td>《共同纲领》/1954宪法</td><td>1949/1954</td><td>民族区域自治入宪，三级自治架构，无退出权</td><td>与苏联模式对照</td></tr>
+    <tr><td>《在中央民族工作会议上的讲话》</td><td>2014 习近平</td><td>铸牢中华民族共同体意识</td><td>讲中国化最新成果</td></tr>
+    <tr><td>《想象的共同体》《发明的传统》</td><td>1983 安德森/霍布斯鲍姆</td><td>民族是被建构的想象/传统是被发明的</td><td>理论对话擂台</td></tr>
+    <tr><td>《历史的终结与最后的人》</td><td>1992 福山</td><td>民族国家将被自由民主普遍化替代（作为对照观点）</td><td>讨论：为何被现实逆转</td></tr>
+  </table></div>
+  <div class="note t"><b>教学提示：</b>博士生常见问题是"知道观点不知道出处"。建议要求学生做一张"命题—文本"对照表，写论文时可直接引用。</div>
+</div></section>
+
+<!-- ===== P5 ===== -->
+<section id="p5"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">05</div><div><h2>案例实验室：用"历史进步性"四问作判断</h2><p>先点选四个判断（支持/存疑/反对），再看书稿立场的分析。这是本章最重要的能力训练。</p></div></div>
+
+  <div class="card">
+    <h3>判断工具：书稿给出的四条标准</h3>
+    <div class="grid3">
+      <div><span class="tag r">标准一</span><p class="small">是否有助于推动社会生产力的解放与发展？</p></div>
+      <div><span class="tag r">标准二</span><p class="small">是否有利于打破僵化社会结构、扩大民主参与空间？</p></div>
+      <div><span class="tag r">标准三</span><p class="small">是否为被剥削阶级争取更有利的分配格局与制度保障？</p></div>
+      <div><span class="tag r">标准四</span><p class="small">是否有助于反对霸权主义、促进国际主义团结？</p></div>
+      <div><span class="tag">简化三问</span><p class="small">反对社会压迫与经济剥削？提升政治参与与公共服务公平？契合社会整体解放方向？</p></div>
+      <div><span class="tag g">结论等级</span><p class="small">进步性运动 / 需具体分析 / 保守或反动——避免简单套用反殖民框架。</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>案例一 · 爱尔兰民族解放运动（书稿典型历史案例）</h3>
+    <div class="case">
+      <h4>一句话故事：19世纪中后期，爱尔兰被英国统治。土地集中在英国地主手里，爱尔兰农民交着高额地租。1845—1852年马铃薯歉收，上百万人饿死或逃走。</h4>
+      <p class="small">马克思起初只盯着"工人和老板"的矛盾，后来越想越明白：英国工人之所以被压迫，一个重要原因就是英国在压着爱尔兰。民族压迫不是"顺便提一下"的小问题，它就长在阶级压迫的内部。</p>
+      <div class="criteria" data-case="c1">
+        <div class="crit" data-v="y">① 解放生产力？</div>
+        <div class="crit" data-v="y">② 扩大参与？</div>
+        <div class="crit" data-v="y">③ 有利分配？</div>
+        <div class="crit" data-v="y">④ 国际团结？</div>
+      </div>
+      <button onclick="showVerdict('c1')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+      <div class="verdict" id="c1"><b>书稿立场：支持爱尔兰独立。</b>打个比方：英国资产阶级在爱尔兰身上占的便宜（便宜的土地、原料、缓冲地带），让它有余力去压英国本土的工人。所以马克思说——爱尔兰不解放，英国工人自己也解放不了；英国工人对爱尔兰人的偏见，正是资产阶级分化他们的工具。<b>理论突破：</b>第一次把"民族"和"阶级"两条线交叉起来分析。</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>案例二 · 苏格兰独立运动</h3>
+      <div class="case">
+        <h4>一句话故事：苏格兰1707年并入英国，但法律、教育、宗教一直自成一套。撒切尔时代国企改革让造船、采矿等老工业垮掉，北海又发现了石油——"资源外流却没享受到好处"的感觉越来越强。1999年苏格兰议会恢复，2014年举行独立公投，55%的人选择留下。</h4>
+        <p class="small">有意思的是：支持独立的人里，工人、白领、中产都有，不分阶层。苏格兰民族党把"独立"和"免费教育、全民基本收入、绿色经济"绑在一起，做成了一个跨越左右的政治联盟。</p>
+        <div class="criteria" data-case="c2">
+          <div class="crit" data-v="p">① 解放生产力？</div>
+          <div class="crit" data-v="p">② 扩大参与？</div>
+          <div class="crit" data-v="y">③ 有利分配？</div>
+          <div class="crit" data-v="n">④ 国际团结？</div>
+        </div>
+        <button onclick="showVerdict('c2')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+        <div class="verdict" id="c2"><b>书稿立场：不能一概而论，要拆开看。</b>如果它是在反抗紧缩政策、争取更公平的福利，那它有进步的一面；如果它变成"用民族身份取代阶级议题、用文化排外掩盖社会矛盾"，那就走向保守了。<b>方法论价值：</b>它打破了"民族问题只是老封建残余"的老看法——在高度发达的资本主义国家里，民族认同照样能被经济转型重新点燃。</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>案例三 · 泛斯拉夫主义（反例）</h3>
+      <div class="case">
+        <h4>一句话故事：19世纪中叶，东欧一些斯拉夫族群中流行一种主张——回到"皇帝加教会"的老秩序里去。它打着民族的旗号，但方向是往回走。</h4>
+        <div class="criteria" data-case="c3">
+          <div class="crit" data-v="n">① 解放生产力？</div>
+          <div class="crit" data-v="n">② 扩大参与？</div>
+          <div class="crit" data-v="n">③ 有利分配？</div>
+          <div class="crit" data-v="n">④ 国际团结？</div>
+        </div>
+        <button onclick="showVerdict('c3')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+        <div class="verdict" id="c3"><b>书稿立场：反对。</b>恩格斯直截了当地说：这些民族"不是进步的力量，而是反动联盟的一部分"。<b>教学价值：</b>这个反例最能说明问题——马克思主义从来不是"只要是民族运动就支持"，关键看它推动历史往前走，还是把人往回拉。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>案例四 · 芬兰独立（1920s实践）</h3>
+      <div class="case">
+        <h4>一句话故事：芬兰从1809年起是俄国治下的"自治大公国"，但自治权不断被收回。1917年十月革命后，芬兰议会宣布独立——新生的苏维埃政权成了世界上第一个承认它的国家。</h4>
+        <div class="criteria" data-case="c4">
+          <div class="crit" data-v="y">① 解除压迫？</div>
+          <div class="crit" data-v="y">② 扩大参与？</div>
+          <div class="crit" data-v="p">③ 有利分配？</div>
+          <div class="crit" data-v="y">④ 国际团结？</div>
+        </div>
+        <button onclick="showVerdict('c4')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+        <div class="verdict" id="c4"><b>书稿立场：承认。</b>列宁的态度很明确："社会主义者必须承认民族分离的自由，这才是真正的国际主义。"这是世界上第一次有社会主义国家按自决原则承认一个民族脱离。<b>关键辨析：</b>承认"可以分离的权利"，和鼓励"实际去分裂"，完全是两回事——承认权利，恰恰是为了让联合变成自愿的、真心的。</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>案例五 · 中亚民族划界</h3>
+      <div class="case">
+        <h4>一句话故事：苏联初期的中亚，各族混着住、语言交错、宗教多元，民族边界本来是模糊的。政府动手"划界"：谁算乌兹别克、谁算哈萨克、谁算塔吉克……最后划出五个加盟共和国。</h4>
+        <div class="criteria" data-case="c5">
+          <div class="crit" data-v="p">① 解除压迫？</div>
+          <div class="crit" data-v="y">② 政治代表权？</div>
+          <div class="crit" data-v="p">③ 有利分配？</div>
+          <div class="crit" data-v="n">④ 长期稳定？</div>
+        </div>
+        <button onclick="showVerdict('c5')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+        <div class="verdict" id="c5"><b>书稿立场：一把双刃剑。</b>好处是：每个"基本民族单位"因此有了政治代表权和文化自治权，被沙俄压着的民族终于有了自己的位置。麻烦是：本来流动的边界被画成了固定的线，民族身份被写进了行政表格——等中央权威一弱，这些线就可能变成分裂的现成工具。<b>思考题：</b>给民族"上户口"，到底是保障，还是把它钉死了？</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>案例六 · 乌克兰大饥荒（1932—1933）</h3>
+      <div class="case">
+        <h4>一句话故事：1932—1933年，苏联搞农业集体化，向乌克兰大量征粮，造成大饥荒，死亡人数估计300万到700万。几十年后，这件事被一步步塑造成乌克兰民族记忆的核心符号——建纪念设施、进教科书、设纪念日。</h4>
+        <div class="criteria" data-case="c6">
+          <div class="crit" data-v="n">① 反对压迫？</div>
+          <div class="crit" data-v="n">② 扩大参与？</div>
+          <div class="crit" data-v="n">③ 有利分配？</div>
+          <div class="crit" data-v="n">④ 国际团结？</div>
+        </div>
+        <button onclick="showVerdict('c6')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+        <div class="verdict" id="c6"><b>书稿立场：一个沉重的制度警示。</b>用强制手段搞"一刀切"，短期内或许能把政权稳住，代价却是把民族的认同基础烧穿了——几十年后，这段记忆成了凝聚民族情感、乃至决裂的核心符号。<b>课堂提醒：</b>对这件事的史学解释本身有分歧（是政策失误还是刻意打压），课堂上要把不同观点都摆出来，按学术规范讨论。</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>案例七 · 凉山彝族社会转型</h3>
+      <div class="case">
+        <h4>一句话故事：新中国成立前，凉山彝族地区还停留在半奴隶制社会：诺苏是统治阶层，曲诺是被压迫者。山高谷深、交通闭塞。1956年，国家在这里推行民主改革。</h4>
+        <div class="criteria" data-case="c7">
+          <div class="crit" data-v="y">① 废除奴隶制？</div>
+          <div class="crit" data-v="y">② 扩大参与？</div>
+          <div class="crit" data-v="y">③ 改善民生？</div>
+          <div class="crit" data-v="y">④ 文化保护？</div>
+        </div>
+        <button onclick="showVerdict('c7')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+        <div class="verdict" id="c7"><b>书稿立场：制度落地的成功样板。</b>国家做了几件事：废除奴隶制、分土地、办学校、建卫生所、培养本民族干部——同时又创制彝文新文字、保护彝族的语言服饰节庆。结果，凉山从一个"国家权力够不着的边缘社会"，变成了有自治能力的区域社会：识字率上去了、国家认同强了，彝族文化也没丢。<b>研究线索：</b>为什么"国家整合"和"文化保护"在这里能同时做成？</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>案例八 · 甘孜藏区协商实践（西藏大学关联）</h3>
+      <div class="case">
+        <h4>一句话故事：1936年红军长征进入西康、甘孜一带藏族聚居区。他们没有硬碰硬，而是坐下来和当地藏族上层商量，成立"西康民族自治政府筹备处"，还发表《告康藏人民书》，明确说尊重藏人的宗教、风俗和地方自治。</h4>
+        <div class="criteria" data-case="c8">
+          <div class="crit" data-v="y">① 尊重宗教风俗？</div>
+          <div class="crit" data-v="y">② 协商合作？</div>
+          <div class="crit" data-v="y">③ 民生改善？</div>
+          <div class="crit" data-v="p">④ 国家认同？</div>
+        </div>
+        <button onclick="showVerdict('c8')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+        <div class="verdict" id="c8"><b>书稿立场：一次"历史先声"。</b>这是中共第一次用党政文件的形式，把"民族区域自治"落到地方实践上。红军尊重寺庙、帮群众分粮救灾、调解矛盾，当地人对"汉人政权"的印象从"对立排斥"变成了"协商合作"——后来西藏等地和平解放，群众基础正是这时打下的。<b>博士选题提示：</b>对西藏大学的同学，这里有个现成的好题目：甘孜经验和后来的民族区域自治制度之间，制度逻辑是怎么延续和演变的？</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>案例九 · 法国"黄背心"运动（困境样本）</h3>
+      <div class="case">
+        <h4>一句话故事：2018年11月，法国政府说要涨燃油税，结果引爆全国抗议——人都穿着黄色反光背心上街，所以叫"黄背心"。参与者主要是小城镇的普通劳动者、个体户和小老板：不在大都市，享受不到好服务；主流政党也不代表他们；感觉被全球化甩在了后面。</h4>
+        <p class="small">一开始，他们反对的是紧缩政策、退休改革、碳税——听起来是标准的"阶级抗议"。可运动过程中，"反巴黎""反欧盟""反移民"的口号慢慢渗了进来。</p>
+        <div class="criteria" data-case="c9">
+          <div class="crit" data-v="y">① 反对不平等？</div>
+          <div class="crit" data-v="p">② 扩大参与？</div>
+          <div class="crit" data-v="p">③ 有利分配？</div>
+          <div class="crit" data-v="n">④ 国际团结？</div>
+        </div>
+        <button onclick="showVerdict('c9')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
+        <div class="verdict" id="c9"><b>书稿立场：把理论的困境暴露得最彻底的一个案例。</b>表面看是"穷人对抗富人"，可"国家优先""反巴黎""反欧盟""反移民"这些话一进来，性质就变了。它让经典理论遇到三个难题：①"工人无祖国"这句话没人爱听了；②人们更愿意用民族、文化身份来表达不满；③理论原本以为"民族主义只是资产阶级的工具"，现实却是下层民众自己也在用。<b>关键提醒：</b>这种民族主义容易被右翼民粹收编，进步性很成问题。</div>
+      </div>
+    </div>
+  </div>
+  <div class="note r"><b>教学提醒：</b>案例判定不要追求"标准答案一致"。重点看学生能否说出<b>判断依据</b>——依据来自书稿哪条标准、对应哪个经验事实。这就是博士生与本科生的区别。</div>
+</div></section>
+
+<!-- ===== P6 ===== -->
+<section id="p6"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06</div><div><h2>中国化跃迁：从"自决"到"共同体"</h2><p>四步战略转化，一步一个制度创新。</p></div></div>
+  <div class="card">
+    <svg class="vis" viewBox="0 0 1050 320" role="img" aria-label="中国化马克思主义民族理论四步跃迁">
+      <defs><marker id="arw" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9E3D32"/></marker></defs>
+      <g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+        <rect x="25" y="60" width="220" height="190" rx="12" fill="#FAEBE7" stroke="#9E3D32" stroke-width="2"/>
+        <text x="135" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#7E2E26" font-family="Songti SC,serif">第一步　民族自决</text>
+        <text x="135" y="120" text-anchor="middle" font-size="12" fill="#22262B">1922年中共提纲</text>
+        <text x="135" y="146" text-anchor="middle" font-size="11.5" fill="#616B73">反帝反封建 · 直接借鉴苏联</text>
+        <text x="135" y="176" text-anchor="middle" font-size="11.5" fill="#616B73">"统一中华苏维埃共和国下</text>
+        <text x="135" y="195" text-anchor="middle" font-size="11.5" fill="#616B73">各民族有权自决"</text>
+        <text x="135" y="227" text-anchor="middle" font-size="11" fill="#9E3D32">现实约束：大杂居小聚居</text>
+
+        <rect x="285" y="60" width="220" height="190" rx="12" fill="#FAF1DC" stroke="#B8893B" stroke-width="2"/>
+        <text x="395" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#8A6427" font-family="Songti SC,serif">第二步　民族联合</text>
+        <text x="395" y="120" text-anchor="middle" font-size="12" fill="#22262B">1930年代中期起</text>
+        <text x="395" y="146" text-anchor="middle" font-size="11.5" fill="#616B73">"平等·团结·联合"转向</text>
+        <text x="395" y="174" text-anchor="middle" font-size="11.5" fill="#616B73">统一战线 · 甘孜协商实践</text>
+        <text x="395" y="202" text-anchor="middle" font-size="11.5" fill="#616B73">延安民族学院培养干部</text>
+        <text x="395" y="227" text-anchor="middle" font-size="11" fill="#8A6427">逻辑：团结—整合为政治目标</text>
+
+        <rect x="545" y="60" width="220" height="190" rx="12" fill="#E9F0F7" stroke="#2C5A86" stroke-width="2"/>
+        <text x="655" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#1B3A5C" font-family="Songti SC,serif">第三步　民族区域自治</text>
+        <text x="655" y="120" text-anchor="middle" font-size="12" fill="#22262B">1949共同纲领 · 1954宪法</text>
+        <text x="655" y="146" text-anchor="middle" font-size="11.5" fill="#616B73">自治区/州/县三级架构</text>
+        <text x="655" y="174" text-anchor="middle" font-size="11.5" fill="#616B73">自治权·民族干部·语言权利</text>
+        <text x="655" y="202" text-anchor="middle" font-size="11.5" fill="#616B73">财政转移·差异性立法</text>
+        <text x="655" y="227" text-anchor="middle" font-size="11" fill="#1B3A5C">关键：宪法无退出权</text>
+
+        <rect x="805" y="60" width="220" height="190" rx="12" fill="#E3F1EE" stroke="#2E7D74" stroke-width="2"/>
+        <text x="915" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D74" font-family="Songti SC,serif">第四步　中华民族共同体</text>
+        <text x="915" y="120" text-anchor="middle" font-size="12" fill="#22262B">2014年以来新时代主线</text>
+        <text x="915" y="146" text-anchor="middle" font-size="11.5" fill="#616B73">五个认同 · 多元一体</text>
+        <text x="915" y="174" text-anchor="middle" font-size="11.5" fill="#616B73">从权利保障到认同凝聚</text>
+        <text x="915" y="202" text-anchor="middle" font-size="11.5" fill="#616B73">从身份治理到共同体治理</text>
+        <text x="915" y="227" text-anchor="middle" font-size="11" fill="#2E7D74">世界价值：中国式解答</text>
+
+        <path d="M248 155 L280 155" stroke="#9E3D32" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M508 155 L540 155" stroke="#9E3D32" stroke-width="2.5" marker-end="url(#arw)"/>
+        <path d="M768 155 L800 155" stroke="#9E3D32" stroke-width="2.5" marker-end="url(#arw)"/>
+        <text x="525" y="292" text-anchor="middle" font-size="15" font-weight="bold" fill="#9E3D32" font-family="Songti SC,serif">"统一中的多样性，差别中的整合性"——对苏联经验的创造性转化</text>
+      </g>
+    </svg>
+    <div class="note"><b>课堂提问：</b>为什么说"共同体意识"不是对民族平等原则的否定，而是它的升华？请学生用书稿中的话回答（"平等是认同的基础，认同是平等的归宿"）。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>三种当代表达（第二节）</h3><p><span class="tag">表达一</span>中华民族共同体意识建构——从"差异治理"到"认同建构"的逻辑转型。</p><p><span class="tag">表达二</span>民族区域自治制度稳定与发展——从"赋权保障"走向"融合治理"（法治统一化、治理精细化、功能多样化）。</p><p><span class="tag">表达三</span>民族团结进步创建机制制度化——从"宣传教育"到"体制建设"（目标责任制、示范创建、项目申报、动态评估）。</p></div>
+    <div class="card"><h3>中国方案的三个世界意义</h3><p><span class="tag g">理论升华</span>从"民族平等权"向"国家认同权"的理论拓展。</p><p><span class="tag g">治理创新</span>从"身份治理"向"共同体治理"转型，民族团结上升为国家治理全局议题。</p><p><span class="tag g">国际贡献</span>超越"文化隔离"与"同化主义"二元困境的"共同性导向包容性治理范式"。</p></div>
+  </div>
+</div></section>
+
+<!-- ===== P7 ===== -->
+<section id="p7"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>理论对话擂台：同一现象，四种解释</h2><p>把"民族是什么"这个问题交给不同理论家，看他们如何交锋。</p></div></div>
+  <div class="card"><table>
+    <tr><th>理论立场</th><th>民族是什么</th><th>认同从哪来</th><th>压迫的根源</th><th>解放的路径</th></tr>
+    <tr><td><b>马克思主义</b><br><span class="small">马克思·恩格斯·列宁</span></td><td>特定历史阶段的社会共同体；历史范畴</td><td>生产方式与阶级关系的结构表达</td><td>阶级压迫、殖民掠夺、资本主义世界体系</td><td>阶级解放 + 被压迫民族解放 + 自由联合</td></tr>
+    <tr><td><b>发明传统 / 想象共同体</b><br><span class="small">霍布斯鲍姆·安德森</span></td><td>被建构出来的政治-文化共同体</td><td>印刷资本主义、教育、官方语言、仪式符号</td><td>文化本质主义与建构机制的遮蔽</td><td>揭示"传统"的建构性，破除自然化叙事</td></tr>
+    <tr><td><b>国家可识别化 / 帝国逻辑</b><br><span class="small">斯科特·奈格里</span></td><td>被国家简化为可管理的"人口单元"</td><td>行政分类、统计、标签与治理便利</td><td>中心—边缘的帝国式国家逻辑</td><td>重构可识别化之外的流动性认同</td></tr>
+    <tr><td><b>文化资本 / 新种族主义</b><br><span class="small">布尔迪厄·巴利巴尔</span></td><td>被结构化的象征资本与排斥边界</td><td>教育、语言、审美、文化习得的代际再生产</td><td>"没有种族主义的种族主义"——文化差异的政治化</td><td>再分配与承认并重，跨民族平等主体联结</td></tr>
+  </table>
+  <div class="note t"><b>研讨设计：</b>分四组，每组代表一种立场，用同一案例（如苏格兰独立或黄背心）发言。要求：先说"我认为民族是……"，再说"因此我如何解释这个案例"，最后回应其他组的质疑。<b>产出物：</b>一张四方对话矩阵。</div>
+  </div>
+</div></section>
+
+<!-- ===== P8 ===== -->
+<section id="p8"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>当代困境：黄背心运动三层解剖</h2><p>点击逐层揭开：表面是阶级抗议，深处是理论困境。</p></div></div>
+  <div class="card">
+    <div class="stepper"><button class="on" data-s="l1">第一层 · 阶级动员</button><button data-s="l2">第二层 · 民族话语渗透</button><button data-s="l3">第三层 · 理论困境</button></div>
+    <div class="step-panel on" id="l1">
+      <h4>参与者：双重边缘化的"下层中产"</h4>
+      <p><b>地理边缘化：</b>中小城镇与乡村，交通、教育、医疗等公共服务滞后。<br><b>政治代表性稀薄：</b>主流政党缺乏有效代言，右翼民族主义政党争夺支持。<br><b>阶级认同模糊：</b>经济地位接近工人，但不隶属传统工会，缺乏系统意识形态指引。</p>
+      <p class="small">诉求：反对马克龙财政紧缩、退休制度改革、碳税增收——表面上是一场典型的"社会阶级反抗"。</p>
+    </div>
+    <div class="step-panel" id="l2">
+      <h4>民族主义话语如何进入运动</h4>
+      <p><b>通道一 · 对"巴黎精英"的仇视：</b>"地方民众 vs 首都精英"对立叙事，将治理危机简化为地域文化差异。<br><b>通道二 · 替罪羊机制：</b>"社会资源被移民占用""穆斯林文化威胁法国世俗价值"——转移对资本结构的关注。<br><b>通道三 · 反欧盟与主权焦虑合流：</b>"退出欧盟""收回经济主权"演化为"本国优先"的经济民族主义。</p>
+      <p class="small">结果：阶级诉求与民族情绪构成"新的政治混合体"——既反抗不平等，又包含对"他者"的防御性想象。</p>
+    </div>
+    <div class="step-panel" id="l3">
+      <h4>三重困境与理论反思</h4>
+      <p><b>困境1 · 国际主义话语失效：</b>劳动者组织形态不再以阶级归属为首要认同，"工人无祖国"难以获得情感认同。<br><b>困境2 · 身份建构方式转化：</b>去工业化与再分配弱化后，民族/文化/语言成为获取"政治能见度"的资源。<br><b>困境3 · 理论预设与现实错位：</b>经典理论建立在"阶级主导—民族从属"逻辑上，但现实中的民族主义已与下层焦虑交织，构成"下层的民族主义"。</p>
+      <div class="note r"><b>关键结论：</b>民族情绪并非总是"虚假意识"，它可能成为底层表达集体创伤的载体；但缺乏进步性时，极易被右翼民粹收编。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>身份政治对阶级叙事的四重挑战（第三节）</h3>
+    <table><tr><th>挑战维度</th><th>具体表现</th><th>书稿的分析</th></tr>
+    <tr><td>理论范式</td><td>差异正义 vs 普遍主义正义</td><td>交叉性理论使阶级被置于众多压迫轴线之一，冲击"统一战线""无产阶级主体"设想</td></tr>
+    <tr><td>现实动员</td><td>BLM等去中心化、去领导化运动</td><td>诉诸"群体认同的可见性"而非"劳动者的经济联合"；工人阶级难以作为跨身份整合平台</td></tr>
+    <tr><td>商品化身份</td><td>"身份洗牌"（identity laundering）</td><td>企业借"包容性文化"建构道德资本，象征性正义承诺掩盖无实质结构改革</td></tr>
+    <tr><td>转化路径</td><td>弗雷泽/赖特/巴利巴尔</td><td>再分配与承认双重正义；反资本主义社会实验；"平等的多样性"</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<!-- ===== P9 ===== -->
+<section id="p9"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">09</div><div><h2>三条理论回应路径：连一连</h2><p>把学者与其核心概念、分析对象配对。这是第三节的收束训练。</p></div></div>
+  <div class="card">
+    <div class="matchrow"><div class="l"><b>① 布尔迪厄路径</b>　文化资本 × 阶级结构交叉分析</div><select data-k="m1"><option value="">—选择—</option><option value="A">A. 没有种族主义的种族主义；文化差异政治化</option><option value="B">B. 象征暴力；教育系统中"合法文化"与"被压文化"的分裂</option><option value="C">C. 算法画像；平台式失语；快感民族主义</option></select><span class="fb" id="f-m1"></span></div>
+    <div class="matchrow"><div class="l"><b>② 巴利巴尔路径</b>　新种族主义与全球治理批判</div><select data-k="m2"><option value="">—选择—</option><option value="A">A. 没有种族主义的种族主义；文化差异政治化</option><option value="B">B. 象征暴力；教育系统中"合法文化"与"被压文化"的分裂</option><option value="C">C. 算法画像；平台式失语；快感民族主义</option></select><span class="fb" id="f-m2"></span></div>
+    <div class="matchrow"><div class="l"><b>③ 数字民族建构路径</b>　算法治理批判</div><select data-k="m3"><option value="">—选择—</option><option value="A">A. 没有种族主义的种族主义；文化差异政治化</option><option value="B">B. 象征暴力；教育系统中"合法文化"与"被压文化"的分裂</option><option value="C">C. 算法画像；平台式失语；快感民族主义</option></select><span class="fb" id="f-m3"></span></div>
+    <button onclick="checkMatch()" style="margin-top:12px;background:var(--crimson);color:#fff;border:0;border-radius:8px;padding:8px 18px;cursor:pointer">核对答案</button>
+    <div class="score" id="mscore" style="display:none"></div>
+    <div class="note" style="margin-top:12px"><b>共同指向：</b>在全球资本主义新阶段，民族问题的本质依旧根植于社会结构性不平等，但其表达方式、动员机制与话语逻辑正在发生历史性重构。</div>
+  </div>
+</div></section>
+
+<!-- ===== P10 ===== -->
+<section id="p10"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>观点投票：先亮立场，再看书稿</h2><p>用于课堂导入或中途唤醒。教师可不公布答案，让学生带着争议进入下一环节。</p></div></div>
+  <div class="card">
+    <div class="vote-q"><p>① "工人没有祖国"意味着马克思主义否定民族的存在。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>书稿立场：不同意。</b>该命题并非否认民族的现实存在，而是强调无产阶级的阶级利益超越民族疆界；马克思同时强调"无产者首先要取得民族的地位，建立自己的国家"。</div></div>
+    <div class="vote-q"><p>② 民族自决权必然导向民族分离主义。</p><div class="vote-btns"><button onclick="vote(this,'v2',false)">同意</button><button onclick="vote(this,'v2',true)">不同意</button></div><div class="vote-res" id="v2"><b>书稿立场：不同意。</b>列宁明确："承认被压迫民族的自决权，并不是宣扬民族分裂，而是为实现各民族真正自由联合创造条件。"自决权以是否有利于社会进步为判断标准。</div></div>
+    <div class="vote-q"><p>③ 在当代社会，民族认同已取代阶级认同成为最主要的政治动员方式。</p><div class="vote-btns"><button onclick="vote(this,'v3',true)">同意（部分成立）</button><button onclick="vote(this,'v3',false)">不同意</button></div><div class="vote-res" id="v3"><b>书稿立场：部分成立，但需警惕。</b>身份政治确实使阶级分析"工具性退位"，黄背心运动显示民族认同可成为下层表达不满的形式；但书稿强调应将其纳入阶级分析的广义范畴，而非承认其取代阶级视角。</div></div>
+    <div class="vote-q"><p>④ 中国的民族区域自治制度是对苏联模式的简单复制。</p><div class="vote-btns"><button onclick="vote(this,'v4',false)">同意</button><button onclick="vote(this,'v4',true)">不同意</button></div><div class="vote-res" id="v4"><b>书稿立场：不同意。</b>中国做了关键修正：宪法不设退出机制；强化共同体意识构建；差别性保障与一体化推进结合。核心理念是"统一中的多样性、差别中的整合性"。</div></div>
+  </div>
+</div></section>
+
+<!-- ===== P11 ===== -->
+<section id="p11"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">11</div><div><h2>随堂测验：12题自动计分</h2><p>点击选项即时反馈。</p></div></div>
+  <div class="card" id="quizbox"></div>
+  <div class="score" id="qscore">已答 0 / 12　得分 0</div>
+</div></section>
+
+<!-- ===== P12 ===== -->
+<section id="p12"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">12</div><div><h2>学术实践：把章节内容转成你的选题</h2><p>书稿第四节给出两个推荐选题和一套方法论训练，这里改造成可直接填写的孵化卡。</p></div></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>选题孵化卡 A · 数字时代民族认同的算法构建</h3>
+      <p><span class="tag">背景</span>民族认同建构从家庭、学校、国家话语空间转向算法驱动的数字媒介场域，出现"民族身份被平台规训"的问题意识。</p>
+      <p><span class="tag">理论</span>福柯"规训权力" + 卡斯特"网络社会" + 平台治理研究 → 构建"算法—权力—认同"三元模型。</p>
+      <p><span class="tag">方法</span>对短视频平台、微博、B站民族话题的视频评论、内容标签、用户画像做话语分析与情绪极化测度。</p>
+      <p><b>三个可行研究问题：</b></p>
+      <p class="small">① 结构化呈现：民族认同内容如何被分类、排序、分发？算法建构的叙事与传统制度建构有何差异？<br>② 机制影响：流量/标签/互动机制中，哪些促进交往交流交融？哪些强化刻板印象？<br>③ 数字不平等：不同人口规模民族的认同表达是否有话语权差异？</p>
+      <div class="note"><b>西藏大学适配：</b>可将研究对象聚焦为涉藏题材短视频的叙事框架比较，考察"高原/生态/文化/发展"等标签的算法分发逻辑。</div>
+    </div>
+    <div class="card">
+      <h3>选题孵化卡 B · 民族区域自治制度的法理悖论</h3>
+      <p><span class="tag">背景</span>制度既承诺区域差异下的自治权利，又嵌入统一国家法律体系；"象征性自治""形式自治实权有限"等问题受学界关注。</p>
+      <p><span class="tag">理论</span>法哲学 + 比较宪政理论 + 民族法学，聚焦"法律统一性"与"地方自治性"的结构性张力。</p>
+      <p><span class="tag">方法</span>规范分析与判例研究结合，比较中国、印度、加拿大等多民族国家宪政安排。</p>
+      <p><b>三个典型研究问题：</b></p>
+      <p class="small">① 宪法地位与可诉性：自治权受侵害时是否有完备救济渠道？<br>② 权力边界：自治权与中央立法权、行政权的法理边界如何界定？<br>③ 双重正当性协调："民族"维度与"区域"维度如何协调？</p>
+      <div class="note t"><b>西藏大学适配：</b>可聚焦西藏自治区立法中"变通权"的实践边界，或双语法官制度在统一法治与民族语言权利之间的协调机制。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>方法论训练 · 比较历史分析（CHA）四步法</h3>
+    <div class="flow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0">
+      <span style="background:var(--indigo-soft);border:1px solid #C9D9E8;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--indigo)">① 案例遴选</span><span style="color:var(--gold);font-size:18px">→</span>
+      <span style="background:var(--indigo-soft);border:1px solid #C9D9E8;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--indigo)">② 过程追踪</span><span style="color:var(--gold);font-size:18px">→</span>
+      <span style="background:var(--indigo-soft);border:1px solid #C9D9E8;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--indigo)">③ 机制归纳</span><span style="color:var(--gold);font-size:18px">→</span>
+      <span style="background:var(--crimson-soft);border:1px solid #E3B8B0;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--crimson)">④ 理论命题</span>
+    </div>
+    <table><tr><th>步骤</th><th>书稿示例："苏联民族裂变" vs "中国民族区域自治持续稳定"</th></tr>
+    <tr><td>案例遴选</td><td>控制时间、空间与制度类型等变量，确保可比性</td></tr>
+    <tr><td>过程追踪</td><td>重构政策演化路径与关键节点："联邦制—族群权利—政治分裂" vs "统一多民族国家—差异性治理—社会整合"</td></tr>
+    <tr><td>机制归纳</td><td>识别深层机制：政党体系约束、认同建构结构、中央—地方关系格局</td></tr>
+    <tr><td>教学价值</td><td>增强历史因果链条把握能力，提升对结构性变量（意识形态、制度惯性、边疆战略）的敏感度</td></tr>
+    </table>
+    <p class="small"><b>推荐阅读：</b>Theda Skocpol, <i>States and Social Revolutions</i> (1979); Mahoney & Rueschemeyer eds., <i>Comparative Historical Analysis in the Social Sciences</i> (2003)。</p>
+  </div>
+
+  <div class="card">
+    <h3>经典文献精读清单（书稿表1-3）</h3>
+    <table><tr><th>序号</th><th>文献标题</th><th>作者</th><th>刊物</th><th>年份/期</th></tr>
+    <tr><td>1</td><td>马克思恩格斯民族理论到中国化路径的历史逻辑</td><td>王延中</td><td>《民族研究》</td><td>2022年第2期</td></tr>
+    <tr><td>2</td><td>列宁民族自决权理论在新时代的再阐释</td><td>李晓东</td><td>《世界民族》</td><td>2023年第4期</td></tr>
+    <tr><td>3</td><td>马克思主义视角下中华民族共同体意识建构机制</td><td>王伟、张伦阳</td><td>《中央民族大学学报（哲学社会科学版）》</td><td>2021年第6期</td></tr>
+    <tr><td>4</td><td>推进马克思主义民族理论中国化时代化</td><td>赵付科</td><td>《马克思主义研究》</td><td>2023年第8期</td></tr>
+    <tr><td>5</td><td>中国新时代铸牢中华民族共同体意识的逻辑缘起</td><td>王伟、张伦阳</td><td>《中央民族大学学报（哲学社会科学版）》</td><td>2021年第6期</td></tr>
+    </table>
+    <div class="note"><b>精读要求：</b>每篇文献写一张"三句话卡片"——① 它要解决什么问题？② 它的核心命题是什么？③ 它可以支撑我选题的哪一部分？五张卡片即为文献综述初稿。</div>
+  </div>
+</div></section>
+
+<!-- ===== P13 ===== -->
+<section id="p13"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">13</div><div><h2>授课要点与常见误解纠偏</h2><p>各环节的讲授要点 + 学生最易出错的六个点。</p></div></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>授课要点</h3>
+      <details open><summary>开场：为什么博士还要学经典理论？</summary><div class="body">经典理论不是"背过的知识"，而是<b>分析工具</b>——具体说，是一把叫"历史进步性"的尺子。教学目标：能独立判断一场民族运动该不该支持，并说出理由；这比记住马克思说过什么更重要。</div></details>
+      <details><summary>讲"工人没有祖国"时</summary><div class="body">这句话最容易被误读。马克思紧接着说"无产者首先要取得民族的地位"，可见他不是否定民族，而是否定<b>资产阶级把民族当作统治工具</b>。博士生要习惯在这种看似矛盾的表述张力中思考。</div></details>
+      <details><summary>讲从"自决"到"联合"时</summary><div class="body">这个转变不是理论倒退，而是<b>理论面对现实的一次修正</b>。中国的民族分布是"大杂居、小聚居"，简单套用自决逻辑会导致国家破裂风险；30年代中期转向"平等、团结、联合"，这是马克思主义中国化的第一个关键动作。</div></details>
+      <details><summary>讲中国化跃迁时</summary><div class="body">四步要记牢：自决→联合→自治→共同体，每一步对应一个制度创新。第四步最关键：从"保障权利"到"凝聚认同"。<b>平等是认同的基础，认同是平等的归宿。</b></div></details>
+      <details><summary>讲黄背心时</summary><div class="body">按经典理论，民族主义是资产阶级分化工人的工具；但黄背心表明，下层民众也会用民族语言表达不满。不能简单斥为"虚假意识"。书稿的态度：<b>既批判其保守本质，又理解其阶级焦虑根源。</b></div></details>
+      <details><summary>结课：给博士生的三句话</summary><div class="body">① 理论不是答案，是提问的方式。② 判断理论有没有用，看它能否解释反常——黄背心就是反常。③ 研究要从西藏经验出发去和经典理论对话，而不是把西藏经验塞进别人的框架。</div></details>
+    </div>
+
+    <div class="card">
+      <h3>六个常见误解纠偏</h3>
+      <table><tr><th>误解</th><th>纠偏</th></tr>
+      <tr><td>"工人没有祖国"=否定民族</td><td>强调阶级利益超越民族疆界，但无产阶级仍需取得民族地位、建立国家</td></tr>
+      <tr><td>民族自决权=支持一切独立</td><td>以历史进步性为标准；承认分离权是为了促成自由联合</td></tr>
+      <tr><td>斯大林五要素是科学定义</td><td>有制度贡献，但存在本质主义、标准僵化、压制主观认同的局限</td></tr>
+      <tr><td>民族区域自治=苏联模式翻版</td><td>关键差异：宪法无退出权；统一高于差异；共同体意识构建</td></tr>
+      <tr><td>共同体意识=否定民族差异</td><td>核心不在否定差异，而在建立超越族群差异的国家认同纽带</td></tr>
+      <tr><td>身份政治完全错误</td><td>揭示文化暴力盲点有贡献；问题是使阶级维度边缘化、走向碎片化</td></tr>
+      </table>
+      <div class="note r"><b>板书建议：</b>黑板只写三行——① "民族是历史范畴" ② "历史进步性四问" ③ "自决→联合→自治→共同体"。其余用投影。学生笔记应以这三行为骨架。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>学生任务单（可直接打印发放）</h3>
+    <div class="ws"><h4>任务一 · 案例判定单（30分）</h4><p class="small">从"案例实验室"任选3个案例，用历史进步性四问逐一判定，每问须写出：① 你的判断（支持/存疑/反对）② 书稿中的一句依据 ③ 一个经验事实。</p></div>
+    <div class="ws"><h4>任务二 · 中国化跃迁图（30分）</h4><p class="small">默画"自决→联合→自治→共同体"四步图，每步标注一个标志性文本或事件，并用一句话说明前一步为何需要转向下一步。</p></div>
+    <div class="ws"><h4>任务三 · 选题孵化卡（40分）</h4><p class="small">从书稿两个推荐选题中选一个，结合西藏大学民族学博士培养方向（藏族文化、涉藏地区社会发展、西藏人口较少民族、民族关系与跨界民族、马克思主义民族理论与政策在西藏的实践），写出：① 研究对象 ② 核心问题（须含理论张力）③ 对话对象 ④ 可行方法 ⑤ 预期贡献。</p></div>
+    <div class="note t"><b>评分要点：</b>不看结论是否与书稿一致，看是否"有依据、有事实、有逻辑"。三项齐备即为优秀。</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>《社会科学研究手册》第一章教学工具 · 西藏大学民族学博士研究生</b><br>
+  内容依据：书稿第一章正文、表1-1（民族自决权与民族分离主义对比）、表1-2（全球视野下民族理论流派比较）、表1-3（经典文献精读清单）。
+</div></footer>
+
+<script>
+(function(){
+  /* timeline */
+  document.querySelectorAll('.tl button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.tl button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      document.querySelectorAll('.tl-panel').forEach(function(p){p.classList.remove('on')});
+      var el=document.getElementById(b.getAttribute('data-t')); if(el) el.classList.add('on');
+    });
+  });
+
+  /* stepper */
+  document.querySelectorAll('.stepper button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.stepper button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      document.querySelectorAll('.step-panel').forEach(function(p){p.classList.remove('on')});
+      var el=document.getElementById(b.getAttribute('data-s')); if(el) el.classList.add('on');
+    });
+  });
+
+  /* criteria toggle */
+  document.querySelectorAll('.crit').forEach(function(c){
+    c.addEventListener('click',function(){
+      var states=['','y','n','p'], i=states.indexOf(c.dataset.cur||'');
+      i=(i+1)%4; c.dataset.cur=states[i];
+      c.classList.remove('y','n','p'); if(states[i]) c.classList.add(states[i]);
+    });
+  });
+  window.showVerdict=function(id){var el=document.getElementById(id); if(el) el.classList.add('show')};
+
+  /* vote */
+  window.vote=function(btn,id,isSecond){
+    var box=btn.closest('.vote-q');
+    box.querySelectorAll('.vote-btns button').forEach(function(x){x.style.outline='';x.style.background='#fff';x.style.color=''});
+    btn.style.background=isSecond?'var(--teal)':'var(--crimson)';
+    btn.style.color='#fff';
+    var res=document.getElementById(id); if(res) res.classList.add('show');
+  };
+
+  /* matching */
+  window.checkMatch=function(){
+    var ans={m1:'B',m2:'A',m3:'C'}, n=0;
+    Object.keys(ans).forEach(function(k){
+      var sel=document.querySelector('select[data-k="'+k+'"]'), fb=document.getElementById('f-'+k);
+      if(sel.value===ans[k]){fb.textContent='✓';fb.style.color='#2E7D74';n++}
+      else{fb.textContent='✗';fb.style.color='#9E3D32'}
+    });
+    var s=document.getElementById('mscore'); s.style.display='block';
+    s.innerHTML='连线正确 <b>'+n+' / 3</b>　'+(n===3?'三条回应路径已掌握。':'请回到第三节重新对照。');
+  };
+
+  /* quiz data */
+  var Q=[
+   {q:'1. 《共产党宣言》中"工人没有祖国"的真实含义是？',o:['否定民族的存在','强调无产阶级利益超越民族疆界','主张工人不应参与政治','反对一切民族运动'],a:1,e:'并非否认民族，而是强调阶级利益超越民族疆界；马克思同时主张无产者要先取得民族地位。'},
+   {q:'2. 恩格斯在《家庭、私有制和国家的起源》中以易洛魁人为例说明？',o:['民族是血缘自然共同体','民族随私有制与阶级分化而历史地形成','氏族制度优于现代国家','宗教是民族起源的根本'],a:1,e:'易洛魁人原为母系氏族、共有制；私有制与父权制确立后民族与国家才逐步形成。'},
+   {q:'3. 马克思对爱尔兰问题的核心命题是？',o:['民族问题是阶级问题的附属','被压迫民族解放是压迫民族无产阶级解放的前提','爱尔兰应留在英国','工人阶级应支持殖民统治'],a:1,e:'"一个民族压迫另一个民族，自己也不能获得解放"——民族问题成为阶级斗争内部结构的重要组成。'},
+   {q:'4. 判断一场民族运动是否具有历史进步性的标准不包括？',o:['是否推动社会生产力解放','是否扩大民主参与空间','是否支持者人数众多','是否促进国际主义团结'],a:2,e:'书稿四问：生产力解放、打破僵化结构扩大参与、有利分配格局、反对霸权促进国际团结。人数多寡不是标准。'},
+   {q:'5. 斯大林民族五要素定义的主要局限是？',o:['完全否认文化因素','本质主义化、标准僵化、压制主观认同','否认共同地域','只适用于资本主义国家'],a:1,e:'排斥游牧/跨境/失语民族，弱化自我认同；当代应引入社会建构主义动态理解。'},
+   {q:'6. 安德森"想象的共同体"与马克思主义的核心分歧在于？',o:['是否承认民族存在','侧重文化机制还是物质基础与阶级关系','是否支持民族独立','是否使用历史材料'],a:1,e:'安德森侧重文化符号生产机制；马克思主义强调经济结构与阶级关系。二者可互补。'},
+   {q:'7. 中国共产党从"民族自决"转向"民族联合"的主要原因是？',o:['苏联政府的命令','认识到中国大杂居小聚居的格局与国家破裂风险','民族问题已解决','经济改革需要'],a:1,e:'30年代中期起调整；面对杂居格局，简单自决易造成国家破裂风险。'},
+   {q:'8. 中国民族区域自治制度与苏联模式最根本的区别是？',o:['设立更多自治单位','宪法不设退出权，统一高于差异','允许民族共和国主权独立','取消民族语言权利'],a:1,e:'中国宪法未规定退出权；政治、军事、外交服从中央；"自治不等于独立"。'},
+   {q:'9. 中华民族共同体意识的理论基础不包括？',o:['马克思的"联合体"理想','列宁的"自愿联合"与"文化融合"','霍布斯鲍姆的"发明传统"','国家建构的主体性与认同整合'],a:2,e:'书稿列举三条：马克思联合体理想、列宁自愿联合、国家建构主体性；霍布斯鲍姆是分析工具而非理论基础。'},
+   {q:'10. 身份政治对阶级叙事的挑战主要表现为？',o:['强化了工人阶级组织能力','使阶级分析工具性退位，身份碎片化','取消了文化研究','证明阶级概念完全无效'],a:1,e:'交叉性理论使阶级成为众多轴线之一；BLM等以身份可见性而非经济联合为动员逻辑。'},
+   {q:'11. 法国"黄背心"运动对马克思主义民族理论提出的最大难题是？',o:['参与者全是资产阶级','民族主义成为部分下层表达不满的形式，易被右翼收编','运动完全没有经济诉求','证明民族国家已经消亡'],a:1,e:'书稿强调：民族情绪并非总是虚假意识，但缺乏进步性时极易被右翼民粹收编。'},
+   {q:'12. 巴利巴尔"没有种族主义的种族主义"指的是？',o:['生物种族分类的复兴','通过文化差异政治化实现制度性排斥','种族歧视已完全消失','民族国家的自动瓦解'],a:1,e:'不使用生物种族分类，而通过文化差异、民族特性与国家安全逻辑政治化实现排斥。'}
+  ];
+  var box=document.getElementById('quizbox'), answered=0, score=0;
+  Q.forEach(function(item,idx){
+    var d=document.createElement('div'); d.className='quiz';
+    var html='<p>'+item.q+'</p><div class="opts">';
+    item.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'" data-qi="'+idx+'">'+String.fromCharCode(65+i)+'. '+o+'</button>'});
+    html+='</div><div class="ans" id="qa'+idx+'"><b>'+(item.a+1===0?'':'')+'</b>'+item.e+'</div>';
+    d.innerHTML=html; box.appendChild(d);
+  });
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var qi=parseInt(b.getAttribute('data-qi')), i=parseInt(b.getAttribute('data-i')), item=Q[qi];
+      var grp=document.querySelectorAll('.opt[data-qi="'+qi+'"]');
+      if(grp[0].dataset.done) return;
+      grp.forEach(function(x){x.dataset.done='1';x.disabled=true; if(parseInt(x.getAttribute('data-i'))===item.a) x.classList.add('right')});
+      if(i===item.a){score++} else b.classList.add('wrong');
+      document.getElementById('qa'+qi).classList.add('show');
+      answered++;
+      var s=document.getElementById('qscore');
+      s.innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=10?'优秀：核心概念已掌握。':score>=8?'良好：错题对应章节需回顾。':'需复习：建议重听第1课时。'):'');
+    });
+  });
+
+  window.beforePrint=function(){
+    document.querySelectorAll('details').forEach(function(d){d.open=true});
+  };
+
+  /* nav active */
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY+130, cur=secs[0];
+    secs.forEach(function(s){if(s.offsetTop<=y) cur=s});
+    links.forEach(function(a){a.classList.toggle('active',cur && a.getAttribute('href')==='#'+cur.id)});
+  });
+})();
+</script>
+</body>
+</html>
