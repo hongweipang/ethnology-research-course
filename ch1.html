@@ -134,6 +134,9 @@ details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
 .criteria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}
 @media(max-width:760px){.criteria{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit b{display:block;font-weight:700;font-size:12px}
+.crit span{display:block;font-size:10.5px;line-height:1.4;margin-top:4px;opacity:.85;font-weight:400;color:var(--muted)}
+.crit.y span,.crit.n span,.crit.p span{opacity:.95}
 .crit:hover{border-color:var(--gold)}
 .crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
 .crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson-d)}
@@ -407,10 +410,10 @@ footer b{color:#F6DDB0}
       <h4>一句话故事：19世纪中后期，爱尔兰被英国统治。土地集中在英国地主手里，爱尔兰农民交着高额地租。1845—1852年马铃薯歉收，上百万人饿死或逃走。</h4>
       <p class="small">马克思起初只盯着"工人和老板"的矛盾，后来越想越明白：英国工人之所以被压迫，一个重要原因就是英国在压着爱尔兰。民族压迫不是"顺便提一下"的小问题，它就长在阶级压迫的内部。</p>
       <div class="criteria" data-case="c1">
-        <div class="crit" data-v="y">① 解放生产力？</div>
-        <div class="crit" data-v="y">② 扩大参与？</div>
-        <div class="crit" data-v="y">③ 有利分配？</div>
-        <div class="crit" data-v="y">④ 国际团结？</div>
+        <div class="crit" data-v="y"><b>① 解放生产力？</b><span>看这场运动是否让社会生产往前走、而不是倒退</span></div>
+        <div class="crit" data-v="y"><b>② 扩大参与？</b><span>看普通民众有没有获得更多政治和社会参与机会</span></div>
+        <div class="crit" data-v="y"><b>③ 有利分配？</b><span>看土地、收入、资源是否向更公平的方向调整</span></div>
+        <div class="crit" data-v="y"><b>④ 国际团结？</b><span>看它是否有利于国际工人运动与民族解放的联合</span></div>
       </div>
       <button onclick="showVerdict('c1')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c1"><b>书稿立场：支持爱尔兰独立。</b>打个比方：英国资产阶级在爱尔兰身上占的便宜（便宜的土地、原料、缓冲地带），让它有余力去压英国本土的工人。所以马克思说——爱尔兰不解放，英国工人自己也解放不了；英国工人对爱尔兰人的偏见，正是资产阶级分化他们的工具。<b>理论突破：</b>第一次把"民族"和"阶级"两条线交叉起来分析。</div>
@@ -424,10 +427,10 @@ footer b{color:#F6DDB0}
         <h4>一句话故事：苏格兰1707年并入英国，但法律、教育、宗教一直自成一套。撒切尔时代国企改革让造船、采矿等老工业垮掉，北海又发现了石油——"资源外流却没享受到好处"的感觉越来越强。1999年苏格兰议会恢复，2014年举行独立公投，55%的人选择留下。</h4>
         <p class="small">有意思的是：支持独立的人里，工人、白领、中产都有，不分阶层。苏格兰民族党把"独立"和"免费教育、全民基本收入、绿色经济"绑在一起，做成了一个跨越左右的政治联盟。</p>
         <div class="criteria" data-case="c2">
-          <div class="crit" data-v="p">① 解放生产力？</div>
-          <div class="crit" data-v="p">② 扩大参与？</div>
-          <div class="crit" data-v="y">③ 有利分配？</div>
-          <div class="crit" data-v="n">④ 国际团结？</div>
+          <div class="crit" data-v="p"><b>① 解放生产力？</b><span>看这场运动是否让社会生产往前走、而不是倒退</span></div>
+          <div class="crit" data-v="p"><b>② 扩大参与？</b><span>看普通民众有没有获得更多政治和社会参与机会</span></div>
+          <div class="crit" data-v="y"><b>③ 有利分配？</b><span>看土地、收入、资源是否向更公平的方向调整</span></div>
+          <div class="crit" data-v="n"><b>④ 国际团结？</b><span>看它是否有利于国际工人运动与民族解放的联合</span></div>
         </div>
         <button onclick="showVerdict('c2')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
         <div class="verdict" id="c2"><b>书稿立场：不能一概而论，要拆开看。</b>如果它是在反抗紧缩政策、争取更公平的福利，那它有进步的一面；如果它变成"用民族身份取代阶级议题、用文化排外掩盖社会矛盾"，那就走向保守了。<b>方法论价值：</b>它打破了"民族问题只是老封建残余"的老看法——在高度发达的资本主义国家里，民族认同照样能被经济转型重新点燃。</div>
@@ -436,12 +439,12 @@ footer b{color:#F6DDB0}
     <div class="card">
       <h3>案例三 · 泛斯拉夫主义（反例）</h3>
       <div class="case">
-        <h4>一句话故事：19世纪中叶，东欧一些斯拉夫族群中流行一种主张——回到"皇帝加教会"的老秩序里去。它打着民族的旗号，但方向是往回走。</h4>
+        <h4>一句话故事：19世纪中叶，东欧不少斯拉夫族群还处在奥斯曼和哈布斯堡帝国的统治下。一些知识分子提出泛斯拉夫主义：主张所有斯拉夫人联合起来，但联合的旗帜是"皇帝加教会"的传统秩序——由沙皇俄国主导、以东正教为纽带。它看起来是民族运动，实际上要恢复的是等级森严的旧制度。马克思和恩格斯因此把它列为反面案例：打着民族旗号，方向却是历史倒退。</h4>
         <div class="criteria" data-case="c3">
-          <div class="crit" data-v="n">① 解放生产力？</div>
-          <div class="crit" data-v="n">② 扩大参与？</div>
-          <div class="crit" data-v="n">③ 有利分配？</div>
-          <div class="crit" data-v="n">④ 国际团结？</div>
+          <div class="crit" data-v="n"><b>① 解放生产力？</b><span>看这场运动是否让社会生产往前走、而不是倒退</span></div>
+          <div class="crit" data-v="n"><b>② 扩大参与？</b><span>看普通民众有没有获得更多政治和社会参与机会</span></div>
+          <div class="crit" data-v="n"><b>③ 有利分配？</b><span>看土地、收入、资源是否向更公平的方向调整</span></div>
+          <div class="crit" data-v="n"><b>④ 国际团结？</b><span>看它是否有利于国际工人运动与民族解放的联合</span></div>
         </div>
         <button onclick="showVerdict('c3')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
         <div class="verdict" id="c3"><b>书稿立场：反对。</b>恩格斯直截了当地说：这些民族"不是进步的力量，而是反动联盟的一部分"。<b>教学价值：</b>这个反例最能说明问题——马克思主义从来不是"只要是民族运动就支持"，关键看它推动历史往前走，还是把人往回拉。</div>
@@ -455,10 +458,10 @@ footer b{color:#F6DDB0}
       <div class="case">
         <h4>一句话故事：芬兰从1809年起是俄国治下的"自治大公国"，但自治权不断被收回。1917年十月革命后，芬兰议会宣布独立——新生的苏维埃政权成了世界上第一个承认它的国家。</h4>
         <div class="criteria" data-case="c4">
-          <div class="crit" data-v="y">① 解除压迫？</div>
-          <div class="crit" data-v="y">② 扩大参与？</div>
-          <div class="crit" data-v="p">③ 有利分配？</div>
-          <div class="crit" data-v="y">④ 国际团结？</div>
+          <div class="crit" data-v="y"><b>① 解除压迫？</b><span>看是否结束了压迫关系、让被压迫者获得解放</span></div>
+          <div class="crit" data-v="y"><b>② 扩大参与？</b><span>看普通民众有没有获得更多政治和社会参与机会</span></div>
+          <div class="crit" data-v="p"><b>③ 有利分配？</b><span>看土地、收入、资源是否向更公平的方向调整</span></div>
+          <div class="crit" data-v="y"><b>④ 国际团结？</b><span>看它是否有利于国际工人运动与民族解放的联合</span></div>
         </div>
         <button onclick="showVerdict('c4')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
         <div class="verdict" id="c4"><b>书稿立场：承认。</b>列宁的态度很明确："社会主义者必须承认民族分离的自由，这才是真正的国际主义。"这是世界上第一次有社会主义国家按自决原则承认一个民族脱离。<b>关键辨析：</b>承认"可以分离的权利"，和鼓励"实际去分裂"，完全是两回事——承认权利，恰恰是为了让联合变成自愿的、真心的。</div>
@@ -469,10 +472,10 @@ footer b{color:#F6DDB0}
       <div class="case">
         <h4>一句话故事：苏联初期的中亚，各族混着住、语言交错、宗教多元，民族边界本来是模糊的。政府动手"划界"：谁算乌兹别克、谁算哈萨克、谁算塔吉克……最后划出五个加盟共和国。</h4>
         <div class="criteria" data-case="c5">
-          <div class="crit" data-v="p">① 解除压迫？</div>
-          <div class="crit" data-v="y">② 政治代表权？</div>
-          <div class="crit" data-v="p">③ 有利分配？</div>
-          <div class="crit" data-v="n">④ 长期稳定？</div>
+          <div class="crit" data-v="p"><b>① 解除压迫？</b><span>看是否结束了压迫关系、让被压迫者获得解放</span></div>
+          <div class="crit" data-v="y"><b>② 政治代表权？</b><span>看各族是否能真正参与决定自己的公共事务</span></div>
+          <div class="crit" data-v="p"><b>③ 有利分配？</b><span>看土地、收入、资源是否向更公平的方向调整</span></div>
+          <div class="crit" data-v="n"><b>④ 长期稳定？</b><span>看划界之后族群关系是更稳还是埋下新冲突</span></div>
         </div>
         <button onclick="showVerdict('c5')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
         <div class="verdict" id="c5"><b>书稿立场：一把双刃剑。</b>好处是：每个"基本民族单位"因此有了政治代表权和文化自治权，被沙俄压着的民族终于有了自己的位置。麻烦是：本来流动的边界被画成了固定的线，民族身份被写进了行政表格——等中央权威一弱，这些线就可能变成分裂的现成工具。<b>思考题：</b>给民族"上户口"，到底是保障，还是把它钉死了？</div>
@@ -486,10 +489,10 @@ footer b{color:#F6DDB0}
       <div class="case">
         <h4>一句话故事：1932—1933年，苏联搞农业集体化，向乌克兰大量征粮，造成大饥荒，死亡人数估计300万到700万。几十年后，这件事被一步步塑造成乌克兰民族记忆的核心符号——建纪念设施、进教科书、设纪念日。</h4>
         <div class="criteria" data-case="c6">
-          <div class="crit" data-v="n">① 反对压迫？</div>
-          <div class="crit" data-v="n">② 扩大参与？</div>
-          <div class="crit" data-v="n">③ 有利分配？</div>
-          <div class="crit" data-v="n">④ 国际团结？</div>
+          <div class="crit" data-v="n"><b>① 反对压迫？</b><span>看它是否针对真实的压迫、而非制造对立叙事</span></div>
+          <div class="crit" data-v="n"><b>② 扩大参与？</b><span>看普通民众有没有获得更多政治和社会参与机会</span></div>
+          <div class="crit" data-v="n"><b>③ 有利分配？</b><span>看土地、收入、资源是否向更公平的方向调整</span></div>
+          <div class="crit" data-v="n"><b>④ 国际团结？</b><span>看它是否有利于国际工人运动与民族解放的联合</span></div>
         </div>
         <button onclick="showVerdict('c6')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
         <div class="verdict" id="c6"><b>书稿立场：一个沉重的制度警示。</b>用强制手段搞"一刀切"，短期内或许能把政权稳住，代价却是把民族的认同基础烧穿了——几十年后，这段记忆成了凝聚民族情感、乃至决裂的核心符号。<b>课堂提醒：</b>对这件事的史学解释本身有分歧（是政策失误还是刻意打压），课堂上要把不同观点都摆出来，按学术规范讨论。</div>
@@ -500,10 +503,10 @@ footer b{color:#F6DDB0}
       <div class="case">
         <h4>一句话故事：新中国成立前，凉山彝族地区还停留在半奴隶制社会：诺苏是统治阶层，曲诺是被压迫者。山高谷深、交通闭塞。1956年，国家在这里推行民主改革。</h4>
         <div class="criteria" data-case="c7">
-          <div class="crit" data-v="y">① 废除奴隶制？</div>
-          <div class="crit" data-v="y">② 扩大参与？</div>
-          <div class="crit" data-v="y">③ 改善民生？</div>
-          <div class="crit" data-v="y">④ 文化保护？</div>
+          <div class="crit" data-v="y"><b>① 废除奴隶制？</b><span>看是否终结了人身依附和等级压迫制度</span></div>
+          <div class="crit" data-v="y"><b>② 扩大参与？</b><span>看普通民众有没有获得更多政治和社会参与机会</span></div>
+          <div class="crit" data-v="y"><b>③ 改善民生？</b><span>看普通人的吃穿住行、教育医疗是否真的变好</span></div>
+          <div class="crit" data-v="y"><b>④ 文化保护？</b><span>看民族文化是否得到尊重与传承，而不是被消灭</span></div>
         </div>
         <button onclick="showVerdict('c7')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
         <div class="verdict" id="c7"><b>书稿立场：制度落地的成功样板。</b>国家做了几件事：废除奴隶制、分土地、办学校、建卫生所、培养本民族干部——同时又创制彝文新文字、保护彝族的语言服饰节庆。结果，凉山从一个"国家权力够不着的边缘社会"，变成了有自治能力的区域社会：识字率上去了、国家认同强了，彝族文化也没丢。<b>研究线索：</b>为什么"国家整合"和"文化保护"在这里能同时做成？</div>
@@ -517,10 +520,10 @@ footer b{color:#F6DDB0}
       <div class="case">
         <h4>一句话故事：1936年红军长征进入西康、甘孜一带藏族聚居区。他们没有硬碰硬，而是坐下来和当地藏族上层商量，成立"西康民族自治政府筹备处"，还发表《告康藏人民书》，明确说尊重藏人的宗教、风俗和地方自治。</h4>
         <div class="criteria" data-case="c8">
-          <div class="crit" data-v="y">① 尊重宗教风俗？</div>
-          <div class="crit" data-v="y">② 协商合作？</div>
-          <div class="crit" data-v="y">③ 民生改善？</div>
-          <div class="crit" data-v="p">④ 国家认同？</div>
+          <div class="crit" data-v="y"><b>① 尊重宗教风俗？</b><span>看是否尊重当地信仰和生活方式，不强行改造</span></div>
+          <div class="crit" data-v="y"><b>② 协商合作？</b><span>看是坐下来谈出来的，还是靠强制推下去的</span></div>
+          <div class="crit" data-v="y"><b>③ 民生改善？</b><span>判断这一条是否符合案例实际</span></div>
+          <div class="crit" data-v="p"><b>④ 国家认同？</b><span>看群众对国家共同体的归属感是增强还是削弱</span></div>
         </div>
         <button onclick="showVerdict('c8')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
         <div class="verdict" id="c8"><b>书稿立场：一次"历史先声"。</b>这是中共第一次用党政文件的形式，把"民族区域自治"落到地方实践上。红军尊重寺庙、帮群众分粮救灾、调解矛盾，当地人对"汉人政权"的印象从"对立排斥"变成了"协商合作"——后来西藏等地和平解放，群众基础正是这时打下的。<b>博士选题提示：</b>对西藏大学的同学，这里有个现成的好题目：甘孜经验和后来的民族区域自治制度之间，制度逻辑是怎么延续和演变的？</div>
@@ -532,10 +535,10 @@ footer b{color:#F6DDB0}
         <h4>一句话故事：2018年11月，法国政府说要涨燃油税，结果引爆全国抗议——人都穿着黄色反光背心上街，所以叫"黄背心"。参与者主要是小城镇的普通劳动者、个体户和小老板：不在大都市，享受不到好服务；主流政党也不代表他们；感觉被全球化甩在了后面。</h4>
         <p class="small">一开始，他们反对的是紧缩政策、退休改革、碳税——听起来是标准的"阶级抗议"。可运动过程中，"反巴黎""反欧盟""反移民"的口号慢慢渗了进来。</p>
         <div class="criteria" data-case="c9">
-          <div class="crit" data-v="y">① 反对不平等？</div>
-          <div class="crit" data-v="p">② 扩大参与？</div>
-          <div class="crit" data-v="p">③ 有利分配？</div>
-          <div class="crit" data-v="n">④ 国际团结？</div>
+          <div class="crit" data-v="y"><b>① 反对不平等？</b><span>判断这一条是否符合案例实际</span></div>
+          <div class="crit" data-v="p"><b>② 扩大参与？</b><span>看普通民众有没有获得更多政治和社会参与机会</span></div>
+          <div class="crit" data-v="p"><b>③ 有利分配？</b><span>看土地、收入、资源是否向更公平的方向调整</span></div>
+          <div class="crit" data-v="n"><b>④ 国际团结？</b><span>看它是否有利于国际工人运动与民族解放的联合</span></div>
         </div>
         <button onclick="showVerdict('c9')" style="border:1px solid var(--crimson);background:#fff;color:var(--crimson);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
         <div class="verdict" id="c9"><b>书稿立场：把理论的困境暴露得最彻底的一个案例。</b>表面看是"穷人对抗富人"，可"国家优先""反巴黎""反欧盟""反移民"这些话一进来，性质就变了。它让经典理论遇到三个难题：①"工人无祖国"这句话没人爱听了；②人们更愿意用民族、文化身份来表达不满；③理论原本以为"民族主义只是资产阶级的工具"，现实却是下层民众自己也在用。<b>关键提醒：</b>这种民族主义容易被右翼民粹收编，进步性很成问题。</div>

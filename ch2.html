@@ -114,6 +114,9 @@ details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
 .criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
 @media(max-width:760px){.criteria{grid-template-columns:1fr}}
 .crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit b{display:block;font-weight:700;font-size:12px}
+.crit span{display:block;font-size:10.5px;line-height:1.4;margin-top:4px;opacity:.85;font-weight:400;color:var(--muted)}
+.crit.y span,.crit.n span,.crit.p span{opacity:.95}
 .crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-d)}
 .crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
 .crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
@@ -372,7 +375,7 @@ footer b{color:#F6DDB0}
       <h4>一句话故事：1951年西藏和平解放，随后废除了封建农奴制；1965年西藏自治区成立，逐步建立起以藏族干部为主导的地方政权，同时依法管理宗教事务。</h4>
       <p class="small">原来管不了的地方，现在有了自己的自治机关；百万农奴获得人身自由，群众对国家的认同感大幅上升。</p>
       <div class="criteria" data-case="c1">
-        <div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div>
+        <div class="crit" data-v="y"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="y"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="y"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div>
       </div>
       <button onclick="showVerdict('c1')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c1"><b>书稿立场：制度奠基的成功案例。</b>从革命时期的政治承认，转向社会主义制度体系下的制度化治理；建立以藏族干部为主导的地方政权，同时加强宗教事务依法管理。三个维度都到位，为后来"中华民族共同体意识"的提出奠定了历史基础。</div>
@@ -383,14 +386,14 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例二 · 新疆生产建设兵团农垦</h3><div class="case">
       <h4>一句话故事：1950年代起，兵团大规模开荒、修水利、改良土壤。到1960年代中期，耕地比建国初增长近三倍，粮食从不足10万吨涨到60多万吨，棉花从不足万吨到近10万吨。</h4>
       <p class="small">不仅兵团自己够吃，还向国家提供了大量商品粮和优质长绒棉。</p>
-      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="p">③ 文化语境？</div></div>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="y"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="p"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div></div>
       <button onclick="showVerdict('c2')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c2"><b>书稿立场：发展型民族工作的样板。</b>国家通过中央财政转移支付、物资倾斜、人才派遣，改善民族地区基础设施。"以工促农、以城带乡"打开了民族地区城镇化与现代化进程，改变了"边疆落后—中心先进"的空间格局。</div>
     </div></div>
     <div class="card"><h3>案例三 · 宁夏引黄灌溉工程</h3><div class="case">
       <h4>一句话故事：1958年青铜峡水利枢纽动工，同时扩建秦汉以来的古老灌渠。灌区面积从建国初不足140万亩扩大到1970年代400多万亩，粮食从20多万吨增至60多万吨。</h4>
       <p class="small">宁夏平原从"自己种自己吃"，变成了国家重要的商品粮基地，亩产翻了两倍多。</p>
-      <div class="criteria" data-case="c3"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="p">③ 文化语境？</div></div>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="y"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="y"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="p"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div></div>
       <button onclick="showVerdict('c3')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c3"><b>书稿立场：重点工程改变发展格局。</b>与青藏公路、川藏公路同属1950年代国家面向民族地区的重大投入。这些工程把"发展成果"变成了群众看得见、摸得着的东西——书稿说，认同不是靠宣传灌输，是靠发展成果积累起来的。</div>
     </div></div>
@@ -398,16 +401,16 @@ footer b{color:#F6DDB0}
 
   <div class="grid2">
     <div class="card"><h3>案例四 · 青藏、川藏公路通车（1954）</h3><div class="case">
-      <h4>一句话故事：1954年，青藏公路和川藏公路开通，西藏和内地第一次有了稳定的交通通道。</h4>
+      <h4>一句话故事：1954年，青藏、川藏两条公路通车。此前西藏与内地之间没有可通车的道路，物资全靠人背马驮，进出一趟要走上几个月。筑路部队在高原冻土和悬崖峭壁上施工，付出了巨大代价。公路一通，粮食、盐茶、药品能稳定运进西藏，人员往来从数月缩短到数天——西藏第一次真正和内地连成一体，也为后来的自治区成立和各项建设打下了交通基础。</h4>
       <p class="small">在那之前，高山深谷让中央政令和资源很难进入；路通了，人和物才开始双向流动。</p>
-      <div class="criteria" data-case="c4"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="p">③ 文化语境？</div></div>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="y"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="y"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="p"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div></div>
       <button onclick="showVerdict('c4')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c4"><b>书稿立场：基础设施是制度落地的物质前提。</b>没有交通，自治机关即使成立，也难以提供公共服务、难以把国家发展红利送到群众身边。这与第一章"甘孜协商"形成对照：先是关系转变，再是制度建立，最后是基础设施跟上。</div>
     </div></div>
     <div class="card"><h3>案例五 · 西双版纳傣族自治州</h3><div class="case">
       <h4>一句话故事：1953年成立的西双版纳傣族自治州，主体民族是傣族，同时有汉族、哈尼族、拉祜族、布朗族、基诺族等十多个民族聚居。自治州下辖一市两县，在民族事务管理、傣文教育、生态保护上有相对独立的治理权。</h4>
       <p class="small">这是"自治州"这一层级的典型——比自治区小，但在本地区民族事务上能自己拿主意。</p>
-      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="p">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="p"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="y"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div></div>
       <button onclick="showVerdict('c5')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c5"><b>书稿立场：多层级结构适应"聚居与杂居交错"。</b>自治州层级的设计，正是为了处理"不像自治区那样集中、又不是普通县"的中间状态。书稿还以这里的中华民族共有精神家园体验馆为例，说明文化保护已从"博物馆式保存"走向"活态传承"。</div>
     </div></div>
@@ -417,14 +420,14 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例六 · 新疆"访惠聚"与脱贫攻坚</h3><div class="case">
       <h4>一句话故事：驻村工作队与自治地方基层组织联动，把扶贫资金和项目与民族特色产业结合起来——和田的地毯、喀什的林果业。到2020年底，全疆308.9万贫困人口全部脱贫，3666个贫困村退出。</h4>
       <p class="small">不是简单发钱，而是让特色产业成为可持续的收入来源。</p>
-      <div class="criteria" data-case="c6"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="y"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="y"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="y"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div></div>
       <button onclick="showVerdict('c6')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c6"><b>书稿立场："精准脱贫—乡村振兴—融合提升"三步走。</b>把民族特色产业纳入脱贫产业链，是"发展带动认同"的具体机制。书稿强调，这类实践体现的是从"文化保障型"向"发展驱动型"的政策转型。</div>
     </div></div>
     <div class="card"><h3>案例七 · 黔东南"村BA"</h3><div class="case">
       <h4>一句话故事：黔东南苗族侗族自治州一个乡村篮球赛火遍全网，顺势带火了苗绣、银饰、酸汤等非遗产品。2023年全州接待游客超过1.2亿人次。</h4>
       <p class="small">一场村里比赛，把民族文化、市场经济和乡村振兴串成了一条链。</p>
-      <div class="criteria" data-case="c7"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="y"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="y"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="y"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div></div>
       <button onclick="showVerdict('c7')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c7"><b>书稿立场：民族文化保护与市场经济良性融合。</b>这是自治州层面"制度创新典范功能"的体现——民族地区不是被动等扶持，而是靠自己的文化资源形成内生增长能力。可与"一区多园""民族+数字""文化+生态"等模式对照研究。</div>
     </div></div>
@@ -434,14 +437,14 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例八 · 日喀则民族团结教育（西藏大学关联）</h3><div class="case">
       <h4>一句话故事：日喀则构建分层递进的民族团结教育课程体系：小学开石头画兴趣班融入"五个认同"，初中上"龙藏杯"示范课800多节，高中依托7300万元援建项目组织3125名学生做科技实训。378名教师参加教材专题培训，全面推行"混合编班、混合住宿、混合就餐"，还和佳木斯六中视频共升国旗，惠及1.2万余名学生。</h4>
       <p class="small">从"上课讲团结"变成了"一起住宿、一起吃饭、一起升国旗"。</p>
-      <div class="criteria" data-case="c8"><div class="crit" data-v="y">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="y"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="y"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="y"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div></div>
       <button onclick="showVerdict('c8')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c8"><b>书稿立场：教育体系的认同涵育机制。</b>这是"全员、全过程、全方位"育人的具体化：情感启蒙（小学）→"四个与共"（初中）→政治素养（高中），再加上"三混"和"云端+实地"交流网络。<b>博士选题提示：</b>可研究"混合编班"对跨民族交往的实际效果——这正是可观察、可测量的研究问题。</div>
     </div></div>
     <div class="card"><h3>案例九 · 伊宁六星街"奶茶会"</h3><div class="case">
       <h4>一句话故事：伊宁六星街社区里，汉族、维吾尔族、哈萨克族、俄罗斯族、塔塔尔族"你中有我、我中有你"。社区办起"伊犁人的奶茶会"——铜壶煮奶茶，大家围坐一圈聊天；还开展读书分享会，现在80%的居民能用国家通用语言交流，多民族成员组成的手风琴乐队成了文旅地标。</h4>
       <p class="small">不是开会传达文件，而是在奶茶桌边把认同"聊"出来。</p>
-      <div class="criteria" data-case="c9"><div class="crit" data-v="p">① 制度空间？</div><div class="crit" data-v="y">② 执行能力？</div><div class="crit" data-v="y">③ 文化语境？</div></div>
+      <div class="criteria" data-case="c9"><div class="crit" data-v="p"><b>① 制度空间？</b><span>看制度有没有给地方留出自主解决问题的合法余地</span></div><div class="crit" data-v="y"><b>② 执行能力？</b><span>看基层有没有把它真正落地的人手、财政和组织能力</span></div><div class="crit" data-v="y"><b>③ 文化语境？</b><span>看做法是否尊重当地宗教、语言、风俗，群众是否买账</span></div></div>
       <button onclick="showVerdict('c9')" style="border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看书稿判定</button>
       <div class="verdict" id="c9"><b>书稿立场：基层社会治理的制度渗透机制。</b>"双语服务+社区参与"把文化认同嵌入国家治理结构；奶茶会、读书沙龙把宏大的共同体意识变成了日常交往。<b>对照：</b>书稿提醒要防范"行政性国家认同灌输"的形式主义——符号接受了、情感抗拒了。六星街的做法之所以有效，正在于它是"润物细无声"。</div>
     </div></div>

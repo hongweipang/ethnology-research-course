@@ -109,6 +109,9 @@ details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
 .criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
 @media(max-width:760px){.criteria{grid-template-columns:1fr}}
 .crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit b{display:block;font-weight:700;font-size:12px}
+.crit span{display:block;font-size:10.5px;line-height:1.4;margin-top:4px;opacity:.85;font-weight:400;color:var(--muted)}
+.crit.y span,.crit.n span,.crit.p span{opacity:.95}
 .crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
 .crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
 .crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
@@ -356,9 +359,9 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
 
   <div class="grid2">
     <div class="card"><h3>案例一 · 兴边富民行动成效</h3><div class="case">
-      <h4>一句话故事：国家投了钱修路、建学校、搞产业，边疆地区面貌变了。可"有没有用"这句话太大——到底该看什么？</h4>
+      <h4>一句话故事：兴边富民行动连续多年投入资金，在边境县修路、建学校、扶持特色产业，口岸和小镇的面貌明显变化。但"有没有用"是一个太大的问题：收入涨了算不算有用？年轻人愿意留下算不算？边疆各族对国家的认同有没有增强？如果只看其中一项，就可能把"修了路"当成"治好了"，所以需要一套多维的评估框架来回答到底该看什么、怎么称重。</h4>
       <p class="small">书稿把目标拆成经济、社会、文化三维度，每维度再设一级、二级指标，最后合成综合得分。</p>
-      <div class="criteria" data-case="c1"><div class="crit" data-v="y">① 多维指标？</div><div class="crit" data-v="y">② 赋权？</div><div class="crit" data-v="y">③ 三维解释？</div></div>
+      <div class="criteria" data-case="c1"><div class="crit" data-v="y"><b>① 多维指标？</b><span>看成效是否能用经济、社会、文化多维衡量</span></div><div class="crit" data-v="y"><b>② 赋权？</b><span>看各指标权重是怎么确定的、依据是否可靠</span></div><div class="crit" data-v="y"><b>③ 三维解释？</b><span>看能否从制度、执行、文化三个层面解释差异</span></div></div>
       <button onclick="showVerdict('c1')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c1"><b>书稿做法：四位一体框架。</b>经济维度看GDP、收入、市场主体；社会维度看入学率、医保、通村公路、民族关系和谐度；文化维度看语言活力指数、非遗传承人、节庆参与、认同评分。权重用德尔菲+熵值融合，得分做比较性、结构性、演变性解释。<b>关键：</b>某地区经济好但文化认同低，后续政策就要补文化短板——评估的目的是"改得动"。</div>
     </div></div>
@@ -366,7 +369,7 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
     <div class="card"><h3>案例二 · 内蒙古双语教育的效果</h3><div class="case">
       <h4>一句话故事：有人说双语教育让孩子学会了普通话、考上了好学校；也有人说民族语言被边缘化、孩子丢了文化根基。两边都对——问题出在只问了"有没有用"。</h4>
       <p class="small">书稿提出两条竞争性假设，让它们同台接受数据检验。</p>
-      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① 假设A？</div><div class="crit" data-v="y">② 假设B？</div><div class="crit" data-v="y">③ PSM+t检验？</div></div>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y"><b>① 假设A？</b><span>看是否检验了双语教育的社会流动效应</span></div><div class="crit" data-v="y"><b>② 假设B？</b><span>看是否检验了双语教育的认同建构效应</span></div><div class="crit" data-v="y"><b>③ PSM+t检验？</b><span>看是否先用匹配消除选择偏差再比较</span></div></div>
       <button onclick="showVerdict('c2')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c2"><b>书稿做法：竞争性假设 + PSM。</b>假设A社会流动路径（通用语言→人力资本→收入），假设B认同建构路径（民族语言→文化归属→教育自尊）。用logit估倾向得分、psmatch2最近邻卡尺匹配、pstest平衡检验，再对hanlang_score与ethnic_id_score分别做t检验。<b>四种结果：</b>只A显著/只B显著/都显著（双路径并存）/都不显著（反思执行）。<b>教学点：</b>竞争性假设不是非此即彼，而是比较解释力。</div>
     </div></div>
@@ -374,17 +377,17 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
 
   <div class="grid2">
     <div class="card"><h3>案例三 · 毕节易地扶贫搬迁</h3><div class="case">
-      <h4>一句话故事：某县规定贫困风险指数低于60分才能搬迁。59分和61分的两户人家条件几乎一样，却一个搬一个不搬——这就是天然的准实验。</h4>
+      <h4>一句话故事：某易地扶贫搬迁县用"贫困风险指数"筛选搬迁对象，规定评分低于60分的家庭才有资格。这就产生了一个有趣的比较：59分和61分的两户人家，家庭条件几乎一模一样，仅仅因为小数点前后的差别，一户搬进了新村、一户留在原地。由于评分在60分附近是连续的，我们可以把这两户当作可比的对照——这就是断点回归（RDD）的准实验逻辑。但要让结论可信，还要做稳健性检验：换带宽、换多项式阶数、在55分和65分处做伪断点检验，再用PSM交叉验证。</h4>
       <p class="small">书稿用RDD识别因果，再用口述史补上数字讲不出的"失根感"。</p>
-      <div class="criteria" data-case="c3"><div class="crit" data-v="y">① RDD？</div><div class="crit" data-v="y">② 稳健性检验？</div><div class="crit" data-v="y">③ 质性补充？</div></div>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="y"><b>① RDD？</b><span>看门槛附近的准实验设计是否成立</span></div><div class="crit" data-v="y"><b>② 稳健性检验？</b><span>看换设定后结论是否依然成立</span></div><div class="crit" data-v="y"><b>③ 质性补充？</b><span>看统计结论是否有访谈材料支撑</span></div></div>
       <button onclick="showVerdict('c3')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c3"><b>书稿做法：三层嵌套评估。</b>RDD：<code>rdplot income score, c(60)</code>看跳跃，<code>rdrobust income score, c(60) p(1) kernel(triangular)</code>估效应——收入+1860元、教育+0.8年、融入+12.7个百分点。稳健性：带宽±5/10/15、高阶多项式、伪断点55/65、PSM交叉验证。质性：42户口述史，一位老人说"住上了楼房，但'打伙伙'再也没有了"。<b>结论：</b>经济改善显著，文化整合仍需努力。</div>
     </div></div>
 
     <div class="card"><h3>案例四 · 广西民族团结示范社区</h3><div class="case">
-      <h4>一句话故事：社区里壮族、汉族、苗族、瑶族混居，表面其乐融融。可谁和谁真的来往？谁是连接各民族的桥梁？问卷看不出来，网络图能看出来。</h4>
+      <h4>一句话故事：广西一个民族团结示范社区里，壮族、汉族、苗族、瑶族混居，社区活动搞得热闹，问卷上大家都说"关系融洽"。但"其乐融融"是真融入还是客套话？问卷问不出来。社会网络分析（SNA）换了个角度：让居民说出"遇到困难时你会找谁帮忙""平时和谁一起喝茶聊天"，把回答画成网络图。图上一看就知道哪些族群之间其实没有连线、哪些人处在连接不同族群的关键位置。找到这些"桥梁人物"，才能设计真正有效的交往交流交融方案。</h4>
       <p class="small">书稿用SNA"看见"结构，再用设计思维"想象"路径。</p>
-      <div class="criteria" data-case="c4"><div class="crit" data-v="y">① SNA？</div><div class="crit" data-v="y">② 设计思维？</div><div class="crit" data-v="p">③ 制度配套？</div></div>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="y"><b>① SNA？</b><span>看社会网络里谁是连接各群体的关键节点</span></div><div class="crit" data-v="y"><b>② 设计思维？</b><span>看是否从人的真实需求出发设计改进</span></div><div class="crit" data-v="p"><b>③ 制度配套？</b><span>看做法是否能嵌入正式制度持续运行</span></div></div>
       <button onclick="showVerdict('c4')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c4"><b>书稿做法：276份问卷+98项活动记录+12万字访谈，构建4187条关系边。</b>指标：度中心性（高频交往者）、介数中心性（民族沟通枢纽）、模块度（族群封闭性）、结构洞（桥接型个体）。发现少数民族居民处于边缘节点的概率更高。设计思维五步：共情→定义→构思（民族文化共创空间、结对机制）→原型（民族邻里卡、节日互访周）→测试迭代。<b>关键：</b>群众是"共创者"而非"接受者"。</div>
     </div></div>
@@ -392,17 +395,17 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
 
   <div class="grid2">
     <div class="card"><h3>案例五 · 权重之争：谁说了算</h3><div class="case">
-      <h4>一句话故事：评估方案里，经济指标该占多少？文化认同这种"软"指标怎么定权重？专家说重要，数据说差异不大——听谁的？</h4>
+      <h4>一句话故事：设计民族政策评估方案时，最棘手的问题是权重：收入增长、基础设施这些硬指标该占多少？文化认同、群众获得感这些软指标又该占多少？请专家打分，专家说文化认同最重要；但看数据，各地区的文化认同得分差异很小，区分度不高。听谁的？书稿给出两条路：德尔菲法通过多轮匿名征询让专家意见收敛；熵值法则根据指标自身的变异程度客观定权——差异越大的指标权重越高。最后用组合赋权把两者融合，避免单一方法的偏颇。</h4>
       <p class="small">书稿给出主客观融合的答案。</p>
-      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① 德尔菲？</div><div class="crit" data-v="y">② 熵值法？</div><div class="crit" data-v="y">③ 融合？</div></div>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y"><b>① 德尔菲？</b><span>看专家意见能否在多轮反馈中收敛</span></div><div class="crit" data-v="y"><b>② 熵值法？</b><span>看数据自身的差异能否客观决定权重</span></div><div class="crit" data-v="y"><b>③ 融合？</b><span>看主客观赋权能否结合、避免单一偏颇</span></div></div>
       <button onclick="showVerdict('c5')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c5"><b>书稿做法：Wj = α·Wj(德尔菲) + (1−α)·Wj(熵值)。</b>德尔菲法用≥15位专家、两轮李克特打分、均值归一化，能处理软变量但带主观性；熵值法按指标变异性赋权，消除人为干预但只看数据结构。<b>教学点：</b>权重不是纯技术问题，它决定评估的价值导向——必须公开说明来源，这是方法论正当性问题。</div>
     </div></div>
 
     <div class="card"><h3>案例六 · 双语教育结果的四种可能</h3><div class="case">
-      <h4>一句话故事：t检验跑出来了：普通话成绩涨了7.5分（p&lt;0.01），民族认同涨了2.1分（p&lt;0.05）。这说明什么？</h4>
+      <h4>一句话故事：双语教育效果评估跑出了两个显著的t检验结果：普通话成绩提高7.5分（p<0.01），民族认同提高2.1分（p<0.05）。很多研究到此就写"双语教育双赢"了。但书稿提醒：显著性只说明变化不太可能是偶然的，不等于效应很大或有实践意义。更重要的是，两个结果同时显著时，要追问：这是两种不同的政策路径同时起效（社会流动路径与认同建构路径），还是存在权衡关系？对不同学生群体，效应是否一样？只看p值会漏掉这些关键问题。</h4>
       <p class="small">书稿给出标准解读模板，也提醒反向结果的Handling。</p>
-      <div class="criteria" data-case="c6"><div class="crit" data-v="y">① 都显著？</div><div class="crit" data-v="p">② 一显著一不显著？</div><div class="crit" data-v="y">③ 异质性？</div></div>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="y"><b>① 都显著？</b><span>看两个结果同时变好时该如何解释</span></div><div class="crit" data-v="p"><b>② 一显著一不显著？</b><span>看结果不一致时是否需要警惕权衡关系</span></div><div class="crit" data-v="y"><b>③ 异质性？</b><span>看不同群体的效应是否存在系统性差异</span></div></div>
       <button onclick="showVerdict('c6')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c6"><b>书稿结论模板：</b>"双语教育显著提升了学生的国家语言能力与文化认同水平，政策路径呈现功能性与象征性双重效应，印证了双路径竞争性假设。"若某项不显著或负向，须结合区域文化氛围、教师配置、课程结构解释；若方向相反，提示政策存在认知张力或目标偏离。<b>异质性：</b><code>reg hanlang_score c.treat##i.minority</code>揭示不同民族、城乡的差异化响应。</div>
     </div></div>
@@ -410,17 +413,17 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
 
   <div class="grid2">
     <div class="card"><h3>案例七 · 搬迁政策的稳健性检验</h3><div class="case">
-      <h4>一句话故事：RDD跑出收入+1860元。可如果换带宽、换多项式、把断点挪到55分，结果还在吗？</h4>
+      <h4>一句话故事：断点回归跑出结论：搬迁使收入提高1860元。但一个稳健的结论应该经得起反复折腾：如果把断点附近的样本窗口从±10分改成±5分，结论还在吗？如果不用线性拟合而用二次、三次多项式，系数会大幅变化吗？更关键的是，如果把断点人为挪到55分或65分——那里本不该有政策效应——还能跑出"显著结果"吗？如果假断点也显著，说明原来的结果可能是模型设定造出来的，而非真实政策效应。这组检验就是稳健性检验。</h4>
       <p class="small">书稿用四道检验排除"模型设定碰巧显著"的可能。</p>
-      <div class="criteria" data-case="c7"><div class="crit" data-v="y">① 带宽？</div><div class="crit" data-v="y">② 高阶？</div><div class="crit" data-v="y">③ 伪断点+PSM？</div></div>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="y"><b>① 带宽？</b><span>看换窗口宽度后结论是否稳定</span></div><div class="crit" data-v="y"><b>② 高阶？</b><span>看换多项式阶数后结论是否稳定</span></div><div class="crit" data-v="y"><b>③ 伪断点+PSM？</b><span>看假断点处是否无跳跃、匹配后是否稳健</span></div></div>
       <button onclick="showVerdict('c7')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c7"><b>书稿做法：四重稳健性。</b>① 带宽±5/10/15分，收入效应始终为正且显著；② 阶数从一次提高至二次三次，方向不变；③ 伪断点55/65处效应不显著，说明真实断点有政策因果基础；④ PSM再匹配，结果变量依旧差异。<b>教学点：</b>因果结论的可信度来自"经得起折腾"，不是首次跑出的那个p值。</div>
     </div></div>
 
     <div class="card"><h3>案例八 · "民族记忆地图"课程试点</h3><div class="case">
-      <h4>一句话故事：某自治区高一民族班让学生用数字工具记录家庭口述迁徙史。参与率92%，认同得分上升0.46分，老师说"教学代入感提升"。</h4>
+      <h4>一句话故事：某自治区高一民族班做了一次教学试点：让学生用数字工具记录家里的口述迁徙史，做成"民族记忆地图"。结果很亮眼：参与率92%，认同量表得分上升0.46分，老师说"教学代入感明显提升"。但一个试点的成功还不够：它能不能推广？书稿用设计思维五步法来审视——是否先从学生的真实感受出发（共情）、是否清晰定义了要解决的问题、有没有做出原型并在小范围测试、最后能否嵌入正式课程制度持续运行。只有走完这几步，试点经验才可能变成可推广的做法。</h4>
       <p class="small">这是设计思维在共同体意识培育中的落地样本。</p>
-      <div class="criteria" data-case="c8"><div class="crit" data-v="y">① 共情定义？</div><div class="crit" data-v="y">② 原型测试？</div><div class="crit" data-v="p">③ 制度嵌入？</div></div>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="y"><b>① 共情定义？</b><span>看是否先理解群众的真实处境再定义问题</span></div><div class="crit" data-v="y"><b>② 原型测试？</b><span>看小范围试点能否验证方案可行性</span></div><div class="crit" data-v="p"><b>③ 制度嵌入？</b><span>看试点经验能否变成常态制度</span></div></div>
       <button onclick="showVerdict('c8')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c8"><b>书稿做法：五步法落地。</b>共情（焦点小组提"教材与生活脱节"）→ 定义 → 原型（三代人文化对话、数字地图记录迁徙史）→ 小范围测试（三类数据：问卷/口述反馈/课堂表现）。<b>制度配套：</b>把试点路径写入社区议事章程、专项资金保障、建"共同体意识培育指标体系"、成立居民自组织。<b>西藏大学适配：</b>可迁移到藏族家庭口述史与迁徙记忆的数字地图项目。</div>
     </div></div>

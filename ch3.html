@@ -109,6 +109,9 @@ details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
 .criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
 @media(max-width:760px){.criteria{grid-template-columns:1fr}}
 .crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit b{display:block;font-weight:700;font-size:12px}
+.crit span{display:block;font-size:10.5px;line-height:1.4;margin-top:4px;opacity:.85;font-weight:400;color:var(--muted)}
+.crit.y span,.crit.n span,.crit.p span{opacity:.95}
 .crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
 .crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
 .crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
@@ -333,7 +336,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>场景一 · 西南地区认同张力</h3><div class="case">
       <h4>一句话故事：云南怒江、广西崇左的田野发现一个怪现象——少数民族群众对本民族文化高度认同，但面对国旗、普通话、主流节庆时态度中性甚至矛盾。青年群体、文化创业从业者、跨境通婚家庭尤其明显。</h4>
       <p class="small">书稿没有简单说"认同弱化"，而是造了三个指标：文化认同强度CIS、国家认同结构NIC、两者标准化差异形成的"认同张力指数"ITI。</p>
-      <div class="criteria" data-case="c1"><div class="crit" data-v="y">① 质性？</div><div class="crit" data-v="y">② 量化？</div><div class="crit" data-v="p">③ 需混合？</div></div>
+      <div class="criteria" data-case="c1"><div class="crit" data-v="y"><b>① 质性？</b><span>看是否需要进田野做深度访谈和观察才能理解</span></div><div class="crit" data-v="y"><b>② 量化？</b><span>看能否用问卷数据测出变量之间的关系</span></div><div class="crit" data-v="p"><b>③ 需混合？</b><span>看单独一种方法是否不够、需要质与量接力</span></div></div>
       <button onclick="showVerdict('c1')" style="border:1px solid var(--violet);background:#fff;color:var(--violet-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c1"><b>书稿做法：矛盾分析法的实证转化。</b>先用Likert量表测CIS与NIC，算出ITI识别张力强度；再分析三类矛盾叠加（文化传统vs市场逻辑、地方自治vs国家规训、跨境网络vs主权边界）；最后看制度回应与文化协商的双轨调节。<b>要点：</b>认同张力不是"是否认同"的二元对立，而是结构性矛盾长期互动的结果。</div>
     </div></div>
@@ -341,7 +344,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>场景二 · 贵州"村BA"出圈</h3><div class="case">
       <h4>一句话故事：台江县一个乡村篮球赛火遍全网。苗族服饰、侗族鼓乐成了流量密码，返乡青年重新回到村里，农特产品和文创跟着卖出去——可也有人质疑：真正在打球的村民，到底得到了什么？</h4>
       <p class="small">书稿把它看成"场域转化"：文化资本变象征资本，再经直播电商变经济资本；但"能否被看见"受算法、资本、文化品位三重过滤。</p>
-      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① 场域理论？</div><div class="crit" data-v="y">② 数字民族志？</div><div class="crit" data-v="y">③ 阶级分析？</div></div>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y"><b>① 场域理论？</b><span>看能否用布迪厄的场域—资本框架解释位置变化</span></div><div class="crit" data-v="y"><b>② 数字民族志？</b><span>看网络空间是不是必须纳入田野观察范围</span></div><div class="crit" data-v="y"><b>③ 阶级分析？</b><span>看谁受益谁受损的阶级维度是否被看见</span></div></div>
       <button onclick="showVerdict('c2')" style="border:1px solid var(--violet);background:#fff;color:var(--violet-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c2"><b>书稿做法：四步数字民族志。</b>① 爬取抖音微博的点赞转发评论做时间序列；② NVivo编码评论情感与语义网络，识别"民族荣耀""返乡青年"等认同母题；③ 线下参与观察赛事组织的权力安排与经济分配，半结构访谈互证；④ 追踪5名草根球员"地方青年—民族代表—商业IP"的身份跃迁。<b>理论落点：</b>认同政治与阶级再生产深度交织——能被看见的权利受算法机制支配。</div>
     </div></div>
@@ -351,7 +354,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>场景三 · 教育公平感知的分歧</h3><div class="case">
       <h4>一句话故事：同样是民族地区的教育公平，有人认为"资源倾斜让少数民族受益"，有人认为"加分政策造成隐性不公"，还有人觉得"家庭条件才是决定因素"——三种意见都说得通，用普通量表根本测不出来。</h4>
       <p class="small">书稿用Q方法：把各种说法做成30—50条陈述，让20—40位受访者按赞同程度强制排序。</p>
-      <div class="criteria" data-case="c3"><div class="crit" data-v="y">① Q样本？</div><div class="crit" data-v="y">② 强制排序？</div><div class="crit" data-v="y">③ 因子诠释？</div></div>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="y"><b>① Q样本？</b><span>看被访者的观点类型是否足够多样、能否被分类</span></div><div class="crit" data-v="y"><b>② 强制排序？</b><span>看是否让受访者对陈述做比较排序而非随意打分</span></div><div class="crit" data-v="y"><b>③ 因子诠释？</b><span>看能否从排序结果中解释出几种典型立场</span></div></div>
       <button onclick="showVerdict('c3')" style="border:1px solid var(--violet);background:#fff;color:var(--violet-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c3"><b>书稿做法：Q方法五步。</b>Q样本（如"城市学校教学资源显著优于农村学校"）→ P样本按理论抽样选20—40人 → -4到+4的金字塔强制排序 → 因子分析提取认知类型 → 诠释为"制度信任型""公平焦虑型"等。<b>教学点：</b>P样本不追求统计代表性，追求的是意见多样性。</div>
     </div></div>
@@ -359,7 +362,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>场景四 · 边境跨境电商参与度</h3><div class="case">
       <h4>一句话故事：广西崇左、百色的边境民族地区，有人靠着跨境电商把生意做到东南亚，有人明明会玩手机却死活不参与。问卷能测出"技术能力""制度信任"的影响，却解释不了为什么同一政策在不同民族群体中反应完全不同。</h4>
       <p class="small">书稿用解释性序列混合设计：先SEM建模找路径，再访谈挖文化机制。</p>
-      <div class="criteria" data-case="c4"><div class="crit" data-v="y">① SEM定量？</div><div class="crit" data-v="y">② 主题分析？</div><div class="crit" data-v="y">③ 两阶段衔接？</div></div>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="y"><b>① SEM定量？</b><span>看结构方程模型能否处理潜变量与路径关系</span></div><div class="crit" data-v="y"><b>② 主题分析？</b><span>看访谈文本里反复出现的主题是什么</span></div><div class="crit" data-v="y"><b>③ 两阶段衔接？</b><span>看定性发现如何变成定量检验的假设</span></div></div>
       <button onclick="showVerdict('c4')" style="border:1px solid var(--violet);background:#fff;color:var(--violet-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c4"><b>书稿做法：500+份问卷→AMOS建模→12人理论抽样访谈→NVivo六步主题分析。</b>定量发现技术能力与文化资本正向影响、制度信任起中介；定性提炼五大主题（制度语义偏差、文化身份风险意识、技术能力的文化资本化困境、性别与家庭干预、市场异地焦虑）。<b>关键：</b>定性主题反哺模型——可加入"文化紧张感知"作为新中介。</div>
     </div></div>
@@ -369,15 +372,15 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>场景五 · "非遗商业化导致认同弱化"？</h3><div class="case">
       <h4>一句话故事：某地大力开发民族文化旅游，文物部门担心"文化被商品化掏空"，旅游部门说"这是活态传承"。争论停在立场层面，谁也说服不了谁。</h4>
       <p class="small">书稿提示：把争论拆成可检验的模型——文化资源开发程度为自变量，文化主体性为因变量，国家支持为调节变量。</p>
-      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① 变量化？</div><div class="crit" data-v="y">② 调节效应？</div><div class="crit" data-v="y">③ 跨区域比较？</div></div>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y"><b>① 变量化？</b><span>看抽象的文化争论能否拆成可测量的变量</span></div><div class="crit" data-v="y"><b>② 调节效应？</b><span>看制度质量是否改变了资源与不平等的关系强度</span></div><div class="crit" data-v="y"><b>③ 跨区域比较？</b><span>看不同地区的差异能否支持机制判断</span></div></div>
       <button onclick="showVerdict('c5')" style="border:1px solid var(--violet);background:#fff;color:var(--violet-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c5"><b>书稿做法：矛盾互动关系的模型构建。</b>若β₁为负且显著，提示商品化可能削弱文化主体性；若β₃显著为正，说明国家支持缓解了张力。还可用SEM分析"经济不平等→相对剥夺感→认同危机"的链式路径，用多层线性模型考察个体认同与区域治理的嵌套效应。<b>教学点：</b>这就是从"价值争论"到"可检验命题"的转化。</div>
     </div></div>
 
     <div class="card"><h3>场景六 · 云南德宏 vs 贵州黔东南</h3><div class="case">
-      <h4>一句话故事：两个民族地区都在做文化旅游，背景相似，但一个偏向"文化保护优先"，一个偏向"市场扩张优先"，后来的认同走势也不同。</h4>
+      <h4>一句话故事：云南德宏和贵州黔东南都在发展民族文化旅游，起点相似：都有少数民族村寨、非遗手艺和文旅政策扶持。但两地的做法分了岔：一个坚持文化保护优先，限制过度商业化；另一个走市场扩张路线，快速引入资本和流量。几年之后，两地的民族认同走势出现了差异——这为比较历史分析提供了绝佳素材：背景相似、做法不同、结果不同，正好可以追问"是哪种机制在起作用"。</h4>
       <p class="small">书稿把它作为"交叉案例研究"的示范：相似治理背景、矛盾走向不同，最适合检验制度变量的解释力。</p>
-      <div class="criteria" data-case="c6"><div class="crit" data-v="y">① 横向比较？</div><div class="crit" data-v="y">② 机制归纳？</div><div class="crit" data-v="p">③ 类型化建议？</div></div>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="y"><b>① 横向比较？</b><span>看相似背景下的不同做法能否形成对照</span></div><div class="crit" data-v="y"><b>② 机制归纳？</b><span>看能否从事实中提炼出可解释的因果链条</span></div><div class="crit" data-v="p"><b>③ 类型化建议？</b><span>看结论能否上升为可推广的类型与政策建议</span></div></div>
       <button onclick="showVerdict('c6')" style="border:1px solid var(--violet);background:#fff;color:var(--violet-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c6"><b>书稿做法：矛盾分析法的比较路径。</b>横向比较不同地区政策效果异同；纵向比较同一地区不同时期的演化，识别矛盾激化或缓和的关键节点；交叉案例并置相似背景但不同走向的地区。通过识别"文化保护与市场扩张""民族自决与国家监管"的制度回应差异，形成类型化政策建议。</div>
     </div></div>
@@ -387,15 +390,15 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>场景七 · 双语教育满意度研究</h3><div class="case">
       <h4>一句话故事：想研究民族地区学生对双语教育满不满意。满意度是"满意/不满意"的二分类，影响因素有教学质量、母语维系、家庭背景等一堆变量。</h4>
       <p class="small">书稿在方法训练中给出明确建议：二元因变量用Logit/Probit，多级态度用Ordered Probit，复杂路径用SEM。</p>
-      <div class="criteria" data-case="c7"><div class="crit" data-v="y">① Logit？</div><div class="crit" data-v="p">② Ordered Probit？</div><div class="crit" data-v="y">③ 结果解释？</div></div>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="y"><b>① Logit？</b><span>看二分类因变量是否用了合适的离散选择模型</span></div><div class="crit" data-v="p"><b>② Ordered Probit？</b><span>看有序分类结果是否用了有序模型</span></div><div class="crit" data-v="y"><b>③ 结果解释？</b><span>看系数能否翻译成普通人能懂的概率变化</span></div></div>
       <button onclick="showVerdict('c7')" style="border:1px solid var(--violet);background:#fff;color:var(--violet-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c7"><b>书稿做法：Stata实证建模练习。</b>导入自治区调查数据，构建满意度（0=不满意，1=满意）为因变量的Logit模型，检验"教学服务质量""母语维系程度"的影响方向与显著性。<b>训练目标：</b>掌握数据清理、变量设定、模型选择逻辑与结果的理论解读——不是跑出显著性就完事。</div>
     </div></div>
 
     <div class="card"><h3>场景八 · 测量"共同体意识认同度"</h3><div class="case">
-      <h4>一句话故事：要测青年对中华民族共同体意识的认同度。"认同"看不见摸不着，怎么变成能统计的数字？</h4>
+      <h4>一句话故事：我们要研究民族地区青年对中华民族共同体的认同程度，但"认同"是一种内心的态度，看不见也摸不着，不能直接拿尺子量。研究方法上必须做两步：先把它拆成若干可以回答的具体陈述（比如"我为中华民族感到自豪"），让受访者按五级量表打分；再用 Cronbach α 系数检验这些题目是否在测同一个东西、用 KMO 检验数据是否适合做因子分析。这样才能把抽象概念变成可靠的数据。</h4>
       <p class="small">书稿方法训练给出量表构建全流程：概念→维度→条目→预测试→信效度检验。</p>
-      <div class="criteria" data-case="c8"><div class="crit" data-v="y">① 操作化？</div><div class="crit" data-v="y">② Likert五级？</div><div class="crit" data-v="y">③ α系数/KMO？</div></div>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="y"><b>① 操作化？</b><span>看抽象的认同感如何变成可测量的具体指标</span></div><div class="crit" data-v="y"><b>② Likert五级？</b><span>看是否用五级量表把态度强度量化出来</span></div><div class="crit" data-v="y"><b>③ α系数/KMO？</b><span>看量表的信度和结构效度是否达标</span></div></div>
       <button onclick="showVerdict('c8')" style="border:1px solid var(--violet);background:#fff;color:var(--violet-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c8"><b>书稿做法：问卷与量表构建实验。</b>确定核心概念→参考已有研究提取测量维度→编制Likert条目（如"我愿意与其他民族群体共同工作""我认同国家统一政策"）→预测试与信效度分析（Cronbach's α、KMO）→修正形成正式工具。<b>教学点：</b>量表不是抄来的，是从概念一层层操作化出来的。</div>
     </div></div>

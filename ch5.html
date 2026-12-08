@@ -109,6 +109,9 @@ details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
 .criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
 @media(max-width:760px){.criteria{grid-template-columns:1fr}}
 .crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
+.crit b{display:block;font-weight:700;font-size:12px}
+.crit span{display:block;font-size:10.5px;line-height:1.4;margin-top:4px;opacity:.85;font-weight:400;color:var(--muted)}
+.crit.y span,.crit.n span,.crit.p span{opacity:.95}
 .crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
 .crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
 .crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
@@ -354,7 +357,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例一 · 鄂尔多斯的"中国迪拜"</h3><div class="case">
       <h4>一句话故事：鄂尔多斯地下全是煤。2000到2011年GDP年均增速超20%，2011年人均GDP一度超过北京上海。可煤价一跌，财政赤字激增，新城成了"鬼城"，牧民失了草场又进不了煤矿核心岗位。</h4>
       <p class="small">书稿没有停在经济数据上，而是追问：国家掌握审批、资本获得收益、社区承担代价——这三条线怎么缠在一起？</p>
-      <div class="criteria" data-case="c1"><div class="crit" data-v="y">① 政治经济学？</div><div class="crit" data-v="p">② 计量模型？</div><div class="crit" data-v="y">③ 社区补偿？</div></div>
+      <div class="criteria" data-case="c1"><div class="crit" data-v="y"><b>① 政治经济学？</b><span>看资源收益如何被权力结构分配</span></div><div class="crit" data-v="p"><b>② 计量模型？</b><span>看资源依赖与不平等的因果关系能否被识别</span></div><div class="crit" data-v="y"><b>③ 社区补偿？</b><span>看受损牧民是否得到可持续的补偿与安置</span></div></div>
       <button onclick="showVerdict('c1')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c1"><b>书稿做法：政治经济学 + 面板模型双轨。</b>理论上拆三组张力（中央/地方、国家资本/社区、身份/表达）；实证上用 <code>Inequality = α + β1 Resource + β2 Institution + β3 Resource×Institution + ...</code>，检验制度质量的调节作用。结果：资源依赖显著推高不平等，制度质量负向影响，交互项显著为负——<b>好制度能缓解资源依赖的放大效应</b>。出路是达拉特旗"资源入股、按股分红"的社区股权合作模式：社区从"受损者"变成"参与者、受益者"。</div>
     </div></div>
@@ -362,7 +365,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例二 · 瑞丽直播电商</h3><div class="case">
       <h4>一句话故事：瑞丽原本做珠宝玉石加工和边贸，链条短、附加值低。2019年后抖音快手进来，到2022年底注册电商企业超4600家、年交易额158亿元，直播占62%。主播穿着傣族服饰，把景颇织锦、缅甸玉石讲成"文化故事"——带民族元素的商品客单价高出34.5%。</h4>
       <p class="small">可书稿也提醒：这是"被看见的民族性"，平台算法决定谁能被看见。</p>
-      <div class="criteria" data-case="c2"><div class="crit" data-v="y">① GVC理论？</div><div class="crit" data-v="y">② SNA？</div><div class="crit" data-v="y">③ 平台治理批判？</div></div>
+      <div class="criteria" data-case="c2"><div class="crit" data-v="y"><b>① GVC理论？</b><span>看在全球价值链中是否实现了升级而非锁定</span></div><div class="crit" data-v="y"><b>② SNA？</b><span>看社会网络里谁是连接各群体的关键节点</span></div><div class="crit" data-v="y"><b>③ 平台治理批判？</b><span>看平台规则是否加剧了文化商品化</span></div></div>
       <button onclick="showVerdict('c2')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c2"><b>书稿做法：四层叠加。</b>① GVC看"再嵌入"：从要素嵌入走向功能嵌入（设计、品牌、平台治理）；② SNA看结构位置：头部主播是度中心性与中介中心性极高的"网络核心"，作坊依附分销；③ 平台治理批判：算法排序、流量分发构建新的经济—文化统治结构；④ 制度转向：边境数字经济试验区、地理标志、自主平台、跨境协同。<b>核心警示：</b>文化商品化可能滑向文化空心化，"降门槛"也可能变成新依附。</div>
     </div></div>
@@ -372,7 +375,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例三 · 白族扎染传承人</h3><div class="case">
       <h4>一句话故事：大理喜洲的20位白族扎染传承人，年长的坚持植物染料说"祖宗留下的规矩"，中青年的学设计、做直播、讲品牌。同一个人，既是文化传承者，又是市场主体，还是拿补贴的"非遗代表"。</h4>
       <p class="small">书稿用Q方法让他们给36条陈述强制排序，再用情感分析读访谈文本的情绪温度。</p>
-      <div class="criteria" data-case="c3"><div class="crit" data-v="y">① Q方法？</div><div class="crit" data-v="y">② 情感分析？</div><div class="crit" data-v="y">③ 三维认同？</div></div>
+      <div class="criteria" data-case="c3"><div class="crit" data-v="y"><b>① Q方法？</b><span>看能否把传承人的主观立场归纳成几种类型</span></div><div class="crit" data-v="y"><b>② 情感分析？</b><span>看文本情绪能否反映认同的微妙差别</span></div><div class="crit" data-v="y"><b>③ 三维认同？</b><span>看文化、市场、政策三种身份能否同时被解释</span></div></div>
       <button onclick="showVerdict('c3')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c3"><b>书稿做法：混合方法识别认同类型。</b>36条陈述 + 20人9点强制排序 + 因子分析 → 三类：文化使命型（强调技艺神圣性、弱化市场）、市场导向型（身份是品牌资本）、政策回应型（认同来自制度认可）。情感分析补充：使命型谈族群历史时情绪最饱满，政策回应型谈认证补助时情绪波动显著。<b>结论：</b>认同不只是认知判断，更是情感动员过程。</div>
     </div></div>
@@ -380,7 +383,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例四 · 壮族"三月三"歌圩</h3><div class="case">
       <h4>一句话故事：壮族三月三被叫"情人节"，青年男女在歌坡上自由对歌。可书稿问的是：为什么对歌有固定顺序？为什么男性主动、女性设问拒答？为什么香包既是信物又是身份交换的媒介？</h4>
       <p class="small">用格雷马斯行动元模型拆结构，再用LDA从892条歌词里读趋势。</p>
-      <div class="criteria" data-case="c4"><div class="crit" data-v="y">① 符号学？</div><div class="crit" data-v="y">② LDA？</div><div class="crit" data-v="p">③ 文化再生产？</div></div>
+      <div class="criteria" data-case="c4"><div class="crit" data-v="y"><b>① 符号学？</b><span>看歌圩中的符号如何传递身份与秩序</span></div><div class="crit" data-v="y"><b>② LDA？</b><span>看主题模型能否从歌词里自动提取主题</span></div><div class="crit" data-v="p"><b>③ 文化再生产？</b><span>看仪式如何在代际间传递社会结构</span></div></div>
       <button onclick="showVerdict('c4')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c4"><b>书稿做法：结构符号学 + 数字人文。</b>行动元模型：青年男女=主体，配偶与族群认同=客体，祖先传统=赠与者，服饰山歌=助力者，外来审美与语言流失=阻力者。时间结构是"准备—聚集—告别"，对应"分离—过渡—聚合"礼仪三段论。LDA跑出5主题：爱情/自然/祖先仍是主干，但"直播、手机、游客"的现代性干扰主题增势明显。<b>教学点：</b>结构解释"为什么这样"，LDA发现"正在怎么变"。</div>
     </div></div>
@@ -390,7 +393,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例五 · 微博"民族团结"舆情</h3><div class="case">
       <h4>一句话故事：2020—2023年微博上带"民族团结""民族关系"等关键词的帖子，原始抓了98,231条，清洗后剩74,836条。情感打分后发现分布是两个峰——一边很积极，一边很消极，中间少。</h4>
       <p class="small">书稿不止描述情绪，还追情绪怎么传播、谁在带节奏。</p>
-      <div class="criteria" data-case="c5"><div class="crit" data-v="y">① SnowNLP？</div><div class="crit" data-v="y">② SNA？</div><div class="crit" data-v="y">③ EUSI指数？</div></div>
+      <div class="criteria" data-case="c5"><div class="crit" data-v="y"><b>① SnowNLP？</b><span>看中文情感打分工具是否适合这批微博文本</span></div><div class="crit" data-v="y"><b>② SNA？</b><span>看社会网络里谁是连接各群体的关键节点</span></div><div class="crit" data-v="y"><b>③ EUSI指数？</b><span>看能否把情感分布转化成可比较的认同指标</span></div></div>
       <button onclick="showVerdict('c5')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c5"><b>书稿做法：Python + Stata 跨工具链。</b>SnowNLP情感打分 → CSV → Stata <code>import delimited</code>、<code>reg sentiment_score i.user_type i.region text_length</code> → 按日均值构建EUSI指数、<code>tsline</code>看趋势。SNA用nwcommands查中介中心性：认证媒体与政府号是"议题设置"节点，高活跃普通用户是"议题放大器"。<b>发现：</b>情感呈"议题驱动型"响应，在宣传月、涉疆报道、边境事件时明显波动；传播呈"多中心扩散"。</div>
     </div></div>
@@ -398,7 +401,7 @@ footer b{color:#F6DDB0}
     <div class="card"><h3>案例六 · 新疆维吾尔族人口预测</h3><div class="case">
       <h4>一句话故事：手里有1982—2020年新疆维吾尔族人口数据。要预测未来，是用经典时间序列、小样本灰色模型，还是机器学习？书稿把三个模型放上擂台。</h4>
       <p class="small">结论不是"谁最先进"，而是"什么数据条件用什么模型"。</p>
-      <div class="criteria" data-case="c6"><div class="crit" data-v="p">① ARIMA？</div><div class="crit" data-v="p">② GM(1,1)？</div><div class="crit" data-v="y">③ XGBoost？</div></div>
+      <div class="criteria" data-case="c6"><div class="crit" data-v="p"><b>① ARIMA？</b><span>看经典时间序列模型能否捕捉人口趋势</span></div><div class="crit" data-v="p"><b>② GM(1,1)？</b><span>看小样本灰色模型是否适合快速初估</span></div><div class="crit" data-v="y"><b>③ XGBoost？</b><span>看机器学习模型在预测精度上是否更优</span></div></div>
       <button onclick="showVerdict('c6')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c6"><b>书稿做法：多元模型互补。</b>ARIMA（<code>dfuller</code>平稳性检验、一阶差分、arima(1,1,1)）中短期拟合好，但临界年份波动大、识别不了政策冲击；GM(1,1)累加生成降波动，小样本稳定但反应迟缓；XGBoost多变量非线性，政策干预频繁时表现最佳但可解释性弱。<b>空间扩展：</b>考虑到阿勒泰与伊犁虽同为哈萨克族聚居区却路径不同，用GWR/空间滞后捕捉空间异质性。<b>教学点：</b>模型选择是权衡，不是追新。</div>
     </div></div>
@@ -406,17 +409,17 @@ footer b{color:#F6DDB0}
 
   <div class="grid2">
     <div class="card"><h3>案例七 · 资源调节效应的机制识别</h3><div class="case">
-      <h4>一句话故事：同样靠资源吃饭，有的地方越挖越不平等，有的地方却把收益转成公共服务。差别在哪？书稿把"制度质量"放进模型当调节变量。</h4>
+      <h4>一句话故事：同样是资源型地区，鄂尔多斯式的"资源诅咒"在有的地方应验了——越挖越不平等；但也有地方把资源收益转化成公共服务和产业基金，走出了不同结果。差别究竟在哪？书稿的假设是"制度质量"在起调节作用：制度好的地方，资源收益更可能被用于公共目的；制度差的地方，收益更容易被少数人攫取。检验方法是在回归里加入"资源依赖×制度质量"交互项，再用margins图画出不同制度水平下资源依赖的边际效应，把机制讲清楚。</h4>
       <p class="small">交互项 Resource×Institution 显著为负，说明好制度能缓解资源依赖的放大效应。</p>
-      <div class="criteria" data-case="c7"><div class="crit" data-v="y">① 交互项？</div><div class="crit" data-v="y">② margins图？</div><div class="crit" data-v="y">③ 机制解释？</div></div>
+      <div class="criteria" data-case="c7"><div class="crit" data-v="y"><b>① 交互项？</b><span>看制度质量是否改变了资源依赖的后果</span></div><div class="crit" data-v="y"><b>② margins图？</b><span>看边际效应图能否直观展示调节作用</span></div><div class="crit" data-v="y"><b>③ 机制解释？</b><span>看统计结果背后是否有可讲通的故事</span></div></div>
       <button onclick="showVerdict('c7')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c7"><b>书稿做法：stata命令链。</b><code>gen res_inst = resource_share * institution_index</code> → <code>xtset regionid year</code> → <code>xtreg inequality_index resource_share institution_index res_inst ..., fe vce(cluster regionid)</code> → <code>margins, dydx(resource_share) at(institution_index=(0.2(0.2)0.8))</code> + <code>marginsplot</code>。<b>机制：</b>政策透明增强收益公共性、居民参与提升谈判权、法治遏制寻租。<b>提醒：</b>调节效应不等于因果，仍需讨论制度变量的内生性。</div>
     </div></div>
 
     <div class="card"><h3>案例八 · 边境产业升级的四条路径</h3><div class="case">
-      <h4>一句话故事：瑞丽做跨境电商做成了，可另一个西部内陆民族地区也有非遗和工艺，却只停留在"文化展演"，形不成商业闭环。差在哪？</h4>
+      <h4>一句话故事：瑞丽的跨境电商做成了：珠宝玉石和民族元素结合，直播带货形成完整链条。但另一个西部内陆民族地区同样有非遗手艺和民族文化，却始终停留在"文化展演"层面——有人看、有人叹，就是形不成可持续的生意。用全球价值链（GVC）理论分析，差距可能在于是否嵌入了"设计—生产—营销—渠道"的完整链条，以及能否把文化符号转化为可交易的产品。通过两个案例的关键节点比较，可以提炼出四条升级路径，并讨论产业如何"再嵌入"本地社会关系。</h4>
       <p class="small">书稿总结四个条件：口岸区位+政策特殊性、文化资源的视觉叙事力、平台主动嫁接、地方政府制度保障。</p>
-      <div class="criteria" data-case="c8"><div class="crit" data-v="y">① GVC四路径？</div><div class="crit" data-v="y">② 案例比较？</div><div class="crit" data-v="y">③ 再嵌入？</div></div>
+      <div class="criteria" data-case="c8"><div class="crit" data-v="y"><b>① GVC四路径？</b><span>看升级路径是否有四种可比较的类型</span></div><div class="crit" data-v="y"><b>② 案例比较？</b><span>看两个地区的差异是否能支持机制推断</span></div><div class="crit" data-v="y"><b>③ 再嵌入？</b><span>看产业是否重新嵌入本地社会关系</span></div></div>
       <button onclick="showVerdict('c8')" style="border:1px solid var(--amber);background:#fff;color:var(--amber-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c8"><b>书稿做法：全球嵌入与本地再造的双向构图。</b>GVC四路径：产品升级、工艺升级、职能升级、链际升级。三转向：从生产参与到价值攫取、从成本导向到文化导向、从政策输入到制度创新。最终目标是"区域文化经济体"再定位——建立民族特色文化数字经济示范区、拓展文化经济走廊、争取平台规则话语空间。<b>关键：</b>瑞丽经验有特殊性，不能简单复制；"双重融合"才是方向。</div>
     </div></div>
