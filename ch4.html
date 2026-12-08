@@ -703,18 +703,18 @@ rdrobust satisfy income, c(10000)</pre></div>
   })});
   function flash(btn,text){var old=btn.textContent;btn.textContent=text;setTimeout(function(){btn.textContent=old},1400)}
   var Q=[
-   {q:'1. 把民族变量放进回归的正确做法是？',o:['直接当连续变量','用 i.ethnicity 前缀生成哑变量','删掉民族变量','取对数'],a:1,e:'i.前缀自动生成哑变量；也可用 tabulate ethnicity, generate(ethnic_)。',d:'基础'},
-   {q:'2. 判断FE还是RE应使用？',o:['Breusch-Pagan检验','Sargan检验','Hausman检验','Moran检验'],a:2,e:'Hausman检验显著（p<0.05）则拒绝随机效应假设，建议用固定效应。',d:'基础'},
-   {q:'3. 双向固定效应中的 i.year 用来控制？',o:['全国共性时间波动','个体不随时间变特征','空间相关性','缺失值'],a:0,e:'个体FE控制不随时间变的地区特征；i.year控制宏观政策、经济周期等随地区不变的时间冲击。',d:'基础'},
+   {q:'1. 把民族变量放进回归的正确做法是？',o:['把民族类别直接当作连续变量纳入','用 i.ethnicity 前缀生成哑变量','因 ethnic 变量难以量化而予以删除','对民族变量取自然对数后进入模型'],a:1,e:'i.前缀自动生成哑变量；也可用 tabulate ethnicity, generate(ethnic_)。',d:'基础'},
+   {q:'2. 判断FE还是RE应使用？',o:['用Breusch-Pagan检验判断','用Sargan检验判断','Hausman检验','用Moran检验判断'],a:2,e:'Hausman检验显著（p<0.05）则拒绝随机效应假设，建议用固定效应。',d:'基础'},
+   {q:'3. 双向固定效应中的 i.year 用来控制？',o:['全国共性时间波动','个体层面不随时间变化的特征','地区之间的空间相关性','样本中的缺失值分布'],a:0,e:'个体FE控制不随时间变的地区特征；i.year控制宏观政策、经济周期等随地区不变的时间冲击。',d:'基础'},
    {q:'4. 检验异方差并采用稳健标准误的命令组合是？',o:['estat vif + vce(cluster)','hausman + fe','estat abond + gmm','estat hettest + vce(robust)'],a:3,e:'Breusch-Pagan异方差检验用estat hettest；存在异方差用vce(robust)。estat vif检验多重共线性。',d:'基础'},
-   {q:'5. DID识别的致命前提是什么？',o:['样本量足够大','工具变量相关','平行趋势假设','没有缺失值'],a:2,e:'政策前处理组与控制组趋势应相似。用政策前年份虚拟变量交互项检验，不显著才成立。',d:'进阶'},
-   {q:'6. 空间自相关的全局检验指标是？',o:['Moran I指数','Gini系数','Cronbach alpha','VIF'],a:0,e:'spatgsa 计算全局Moran I：大于0且显著表示正向空间自相关；不显著则不宜做空间模型。',d:'进阶'},
-   {q:'7. 空间滞后模型中的 rho 表示？',o:['误差项空间关联','时间趋势','个体固定效应','空间传染效应强度'],a:3,e:'lag(W1)模型的rho衡量一个地区受邻近地区影响的空间扩散程度；error(W1)的lambda衡量误差项空间关联。',d:'进阶'},
-   {q:'8. 收入变量为非完全随机缺失（MAR）时，书稿推荐？',o:['直接删除样本','多重插补 mi impute','均值替代','忽略缺失'],a:1,e:'mi set mlong → mi register imputed → mi impute regress ..., add(5) → mi estimate:',d:'进阶'},
-   {q:'9. 工具变量有效性的两个关键检验是？',o:['相关性与外生性（firststage与endog）','平行趋势与平衡性','Moran I与LISA','Hausman与Sargan'],a:0,e:'estat firststage看F值是否远大于10（相关性/弱工具），estat endog检验内生性；排他性（外生性）需理论论证。',d:'挑战'},
-   {q:'10. PSM匹配后必须做的检验是？',o:['平行趋势检验','Hausman检验','平衡性检验 pstest','Moran检验'],a:2,e:'pstest 检验匹配前后协变量平衡性，配合Love Plot；平衡不成立则匹配质量不足。',d:'挑战'},
-   {q:'11. 动态面板引入滞后项后应使用的估计方法是？',o:['OLS','Logit','PSM','系统GMM（xtabond2）'],a:3,e:'经济增长存在路径依赖时用系统GMM，并做estat abond（自相关）与estat sargan（工具有效性）检验。',d:'挑战'},
-   {q:'12. RDD估计的效应类型是？',o:['平均处理效应ATT','局部平均处理效应LATE','条件相关关系','空间溢出效应'],a:1,e:'RDD识别门槛附近的局部平均处理效应，不能推广到远离门槛的人群。',d:'挑战'}
+   {q:'5. DID识别的致命前提是什么？',o:['样本量足够大且分布均匀','工具变量与内生变量高度相关','平行趋势假设','数据中不存在任何缺失值'],a:2,e:'政策前处理组与控制组趋势应相似。用政策前年份虚拟变量交互项检验，不显著才成立。',d:'进阶'},
+   {q:'6. 空间自相关的全局检验指标是？',o:['Moran I指数','Gini系数','Cronbach alpha系数','方差膨胀因子VIF'],a:0,e:'spatgsa 计算全局Moran I：大于0且显著表示正向空间自相关；不显著则不宜做空间模型。',d:'进阶'},
+   {q:'7. 空间滞后模型中的 rho 表示？',o:['误差项之间的空间关联强度','随时间变化的宏观趋势','个体固定效应的大小','空间传染效应强度'],a:3,e:'lag(W1)模型的rho衡量一个地区受邻近地区影响的空间扩散程度；error(W1)的lambda衡量误差项空间关联。',d:'进阶'},
+   {q:'8. 收入变量为非完全随机缺失（MAR）时，书稿推荐？',o:['直接删除存在缺失的样本','多重插补 mi impute','用均值替代缺失收入值','忽略缺失直接运行回归'],a:1,e:'mi set mlong → mi register imputed → mi impute regress ..., add(5) → mi estimate:',d:'进阶'},
+   {q:'9. 工具变量有效性的两个关键检验是？',o:['相关性与外生性（firststage与endog）','平行趋势检验与平衡性检验','Moran I与LISA聚类检验','Hausman检验与Sargan检验'],a:0,e:'estat firststage看F值是否远大于10（相关性/弱工具），estat endog检验内生性；排他性（外生性）需理论论证。',d:'挑战'},
+   {q:'10. PSM匹配后必须做的检验是？',o:['平行趋势检验','Hausman检验','平衡性检验 pstest','Moran空间相关检验'],a:2,e:'pstest 检验匹配前后协变量平衡性，配合Love Plot；平衡不成立则匹配质量不足。',d:'挑战'},
+   {q:'11. 动态面板引入滞后项后应使用的估计方法是？',o:['普通最小二乘OLS','二元Logit模型','倾向得分匹配PSM','系统GMM（xtabond2）'],a:3,e:'经济增长存在路径依赖时用系统GMM，并做estat abond（自相关）与estat sargan（工具有效性）检验。',d:'挑战'},
+   {q:'12. RDD估计的效应类型是？',o:['全体样本的平均处理效应ATT','局部平均处理效应LATE','变量间的条件相关关系','空间溢出与扩散效应'],a:1,e:'RDD识别门槛附近的局部平均处理效应，不能推广到远离门槛的人群。',d:'挑战'}
   ];
   var box=document.getElementById('quizbox'),answered=0,score=0;
   Q.forEach(function(item,idx){
