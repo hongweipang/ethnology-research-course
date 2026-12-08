@@ -555,7 +555,7 @@ rdrobust satisfy income, c(10000)</pre></div><p class="small"><b>关键：</b>PS
 
 <!-- P8 -->
 <section id="p8"><div class="wrap">
-  <div class="sec-head"><div class="sec-num">08</div><div><h2>随堂测验：12题自动计分</h2><p>点击选项即时反馈。</p></div></div>
+  <div class="sec-head"><div class="sec-num">08</div><div><h2>随堂测验：12题自动计分</h2><p>由基础到挑战梯度排列，点击选项即时反馈</p></div></div>
   <div class="card" id="quizbox"></div>
   <div class="score" id="qscore">已答 0 / 12　得分 0</div>
 </div></section>
@@ -703,23 +703,23 @@ rdrobust satisfy income, c(10000)</pre></div>
   })});
   function flash(btn,text){var old=btn.textContent;btn.textContent=text;setTimeout(function(){btn.textContent=old},1400)}
   var Q=[
-   {q:'1. 收入变量为非完全随机缺失（MAR）时，书稿推荐？',o:['直接删除样本','均值替代','多重插补 mi impute','忽略缺失'],a:2,e:'mi set mlong → mi register imputed → mi impute regress ..., add(5) → mi estimate:'},
-   {q:'2. 把民族变量放进回归的正确做法是？',o:['直接当连续变量','用 i.ethnicity 前缀生成哑变量','删掉民族变量','取对数'],a:1,e:'i.前缀自动生成哑变量；也可用 tabulate ethnicity, generate(ethnic_)。'},
-   {q:'3. 检验异方差并采用稳健标准误的命令组合是？',o:['estat vif + vce(cluster)','estat hettest + vce(robust)','hausman + fe','estat abond + gmm'],a:1,e:'Breusch-Pagan异方差检验用estat hettest；存在异方差用vce(robust)。estat vif检验多重共线性。'},
-   {q:'4. 工具变量有效性的两个关键检验是？',o:['平行趋势与平衡性','相关性与外生性（firststage与endog）','Moran I与LISA','Hausman与Sargan'],a:1,e:'estat firststage看F值是否远大于10（相关性/弱工具），estat endog检验内生性；排他性（外生性）需理论论证。'},
-   {q:'5. DID识别的致命前提是什么？',o:['样本量足够大','平行趋势假设','工具变量相关','没有缺失值'],a:1,e:'政策前处理组与控制组趋势应相似。用政策前年份虚拟变量交互项检验，不显著才成立。'},
-   {q:'6. 判断FE还是RE应使用？',o:['Breusch-Pagan检验','Hausman检验','Sargan检验','Moran检验'],a:1,e:'Hausman检验显著（p<0.05）则拒绝随机效应假设，建议用固定效应。'},
-   {q:'7. 双向固定效应中的 i.year 用来控制？',o:['个体不随时间变特征','全国共性时间波动','空间相关性','缺失值'],a:1,e:'个体FE控制不随时间变的地区特征；i.year控制宏观政策、经济周期等随地区不变的时间冲击。'},
-   {q:'8. 动态面板引入滞后项后应使用的估计方法是？',o:['OLS','系统GMM（xtabond2）','Logit','PSM'],a:1,e:'经济增长存在路径依赖时用系统GMM，并做estat abond（自相关）与estat sargan（工具有效性）检验。'},
-   {q:'9. 空间自相关的全局检验指标是？',o:['Gini系数','Moran I指数','Cronbach alpha','VIF'],a:1,e:'spatgsa 计算全局Moran I：大于0且显著表示正向空间自相关；不显著则不宜做空间模型。'},
-   {q:'10. 空间滞后模型中的 rho 表示？',o:['误差项空间关联','空间传染效应强度','时间趋势','个体固定效应'],a:1,e:'lag(W1)模型的rho衡量一个地区受邻近地区影响的空间扩散程度；error(W1)的lambda衡量误差项空间关联。'},
-   {q:'11. PSM匹配后必须做的检验是？',o:['平行趋势检验','平衡性检验 pstest','Hausman检验','Moran检验'],a:1,e:'pstest 检验匹配前后协变量平衡性，配合Love Plot；平衡不成立则匹配质量不足。'},
-   {q:'12. RDD估计的效应类型是？',o:['平均处理效应ATT','局部平均处理效应LATE','条件相关关系','空间溢出效应'],a:1,e:'RDD识别门槛附近的局部平均处理效应，不能推广到远离门槛的人群。'}
+   {q:'1. 把民族变量放进回归的正确做法是？',o:['直接当连续变量','用 i.ethnicity 前缀生成哑变量','删掉民族变量','取对数'],a:1,e:'i.前缀自动生成哑变量；也可用 tabulate ethnicity, generate(ethnic_)。',d:'基础'},
+   {q:'2. 判断FE还是RE应使用？',o:['Breusch-Pagan检验','Sargan检验','Hausman检验','Moran检验'],a:2,e:'Hausman检验显著（p<0.05）则拒绝随机效应假设，建议用固定效应。',d:'基础'},
+   {q:'3. 双向固定效应中的 i.year 用来控制？',o:['全国共性时间波动','个体不随时间变特征','空间相关性','缺失值'],a:0,e:'个体FE控制不随时间变的地区特征；i.year控制宏观政策、经济周期等随地区不变的时间冲击。',d:'基础'},
+   {q:'4. 检验异方差并采用稳健标准误的命令组合是？',o:['estat vif + vce(cluster)','hausman + fe','estat abond + gmm','estat hettest + vce(robust)'],a:3,e:'Breusch-Pagan异方差检验用estat hettest；存在异方差用vce(robust)。estat vif检验多重共线性。',d:'基础'},
+   {q:'5. DID识别的致命前提是什么？',o:['样本量足够大','工具变量相关','平行趋势假设','没有缺失值'],a:2,e:'政策前处理组与控制组趋势应相似。用政策前年份虚拟变量交互项检验，不显著才成立。',d:'进阶'},
+   {q:'6. 空间自相关的全局检验指标是？',o:['Moran I指数','Gini系数','Cronbach alpha','VIF'],a:0,e:'spatgsa 计算全局Moran I：大于0且显著表示正向空间自相关；不显著则不宜做空间模型。',d:'进阶'},
+   {q:'7. 空间滞后模型中的 rho 表示？',o:['误差项空间关联','时间趋势','个体固定效应','空间传染效应强度'],a:3,e:'lag(W1)模型的rho衡量一个地区受邻近地区影响的空间扩散程度；error(W1)的lambda衡量误差项空间关联。',d:'进阶'},
+   {q:'8. 收入变量为非完全随机缺失（MAR）时，书稿推荐？',o:['直接删除样本','多重插补 mi impute','均值替代','忽略缺失'],a:1,e:'mi set mlong → mi register imputed → mi impute regress ..., add(5) → mi estimate:',d:'进阶'},
+   {q:'9. 工具变量有效性的两个关键检验是？',o:['相关性与外生性（firststage与endog）','平行趋势与平衡性','Moran I与LISA','Hausman与Sargan'],a:0,e:'estat firststage看F值是否远大于10（相关性/弱工具），estat endog检验内生性；排他性（外生性）需理论论证。',d:'挑战'},
+   {q:'10. PSM匹配后必须做的检验是？',o:['平行趋势检验','Hausman检验','平衡性检验 pstest','Moran检验'],a:2,e:'pstest 检验匹配前后协变量平衡性，配合Love Plot；平衡不成立则匹配质量不足。',d:'挑战'},
+   {q:'11. 动态面板引入滞后项后应使用的估计方法是？',o:['OLS','Logit','PSM','系统GMM（xtabond2）'],a:3,e:'经济增长存在路径依赖时用系统GMM，并做estat abond（自相关）与estat sargan（工具有效性）检验。',d:'挑战'},
+   {q:'12. RDD估计的效应类型是？',o:['平均处理效应ATT','局部平均处理效应LATE','条件相关关系','空间溢出效应'],a:1,e:'RDD识别门槛附近的局部平均处理效应，不能推广到远离门槛的人群。',d:'挑战'}
   ];
   var box=document.getElementById('quizbox'),answered=0,score=0;
   Q.forEach(function(item,idx){
     var d=document.createElement('div');d.className='quiz';
-    var html='<p>'+item.q+'</p><div class="opts">';
+    var html='<p>'+item.q+(item.d?' <span class="qd qd-'+(item.d==='基础'?'b':item.d==='进阶'?'m':'h')+'">'+item.d+'</span>':'')+'</p><div class="opts">';
     item.o.forEach(function(o,i){html+='<button class="opt" data-i="'+i+'" data-qi="'+idx+'">'+String.fromCharCode(65+i)+'. '+o+'</button>'});
     html+='</div><div class="ans" id="qa'+idx+'">'+item.e+'</div>';
     d.innerHTML=html;box.appendChild(d);
