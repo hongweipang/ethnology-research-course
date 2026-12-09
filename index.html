@@ -147,13 +147,21 @@ section{padding:66px 0 8px}
 .filter-bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .chapters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 @media(max-width:1050px){.chapters{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.chapters,.tribe,.path,.stats{grid-template-columns:1fr}.path .stage:after{display:none}}
+@media(max-width:640px){.chapters,.tribe,.path{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:12px 13px}.stat b{font-size:24px}.stat span{font-size:11.5px}.path .stage:after{display:none}}
+/* 窄屏顶栏：收起次要导航，保留汉堡、品牌、进度 */
+@media(max-width:760px){
+  .topnav .wrap{gap:8px}
+  .topnav a.nav{display:none}
+  .brand{font-size:14px}
+  .brand .logo{width:28px;height:28px;font-size:14px}
+  .progress-pill{font-size:11px;padding:4px 9px;margin-left:auto}
+}
 .ch-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);transition:.28s;display:flex;flex-direction:column}
 .ch-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-h)}
 .ch-card .band{height:7px}
 .ch-card .body{padding:20px 19px 18px;display:flex;flex-direction:column;flex:1}
 .ch-card .no{font-family:var(--serif);font-size:12px;font-weight:700;opacity:.85}
-.ch-card h3{font-family:var(--serif);font-size:18px;line-height:1.45;margin:7px 0 8px;color:var(--navy)}
+.ch-card h3{font-family:var(--serif);font-size:18px;line-height:1.45;margin:7px 0 8px;color:var(--navy);min-height:2.9em}
 .ch-card .one{font-size:13px;color:var(--muted);flex:1;margin:0 0 13px}
 .ch-card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
 .ch-card .tags span{font-size:10.5px;background:#F1F3F6;color:#5C6670;border-radius:5px;padding:3px 7px}
@@ -166,6 +174,8 @@ section{padding:66px 0 8px}
 
 /* ===== 工具箱 ===== */
 .toolbox{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.toolbox{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.toolbox{grid-template-columns:1fr}}
 .tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;display:flex;gap:14px;transition:.22s}
 .tool:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .tool .ti{width:42px;height:42px;flex:0 0 42px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:var(--navy-soft)}
@@ -522,7 +532,7 @@ footer a{color:#9FC6E8}
     <div class="guide">
       <div class="gstep reveal"><div class="gn">1</div><h4>先看知识地图</h4><p>进入章节后，从"知识地图"开始，建立整体框架。</p></div>
       <div class="gstep reveal"><div class="gn">2</div><h4>参与互动组件</h4><p>翻转卡先答再看，案例实验室逐条勾选，投票先亮立场。</p></div>
-      <div class="gstep reveal"><div class="gn">3</div><h4>完成随堂自测</h4><p>12 题自动计分，错题回到对应环节回顾。</p></div>
+      <div class="gstep reveal"><div class="gn">3</div><h4>完成自测并标记</h4><p>12 题自动计分、错题回看解析；学完点本章末尾"标记已学会"，进度自动记入首页。</p></div>
       <div class="gstep reveal"><div class="gn">4</div><h4>转成自己的选题</h4><p>用"学术实践"里的孵化卡与任务单，把章节内容变成研究问题。</p></div>
     </div>
   </div>

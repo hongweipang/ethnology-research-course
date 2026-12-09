@@ -108,10 +108,10 @@ details .body{padding:0 15px 15px;border-top:1px solid var(--line)}
 .case h4{margin:0 0 7px;color:var(--amber-d);font-family:var(--serif);font-size:14.5px}
 .criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
 @media(max-width:760px){.criteria{grid-template-columns:1fr}}
-.crit{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;text-align:center;background:#fff}
-.crit b{display:block;font-weight:700;font-size:12px}
-.crit span{display:block;font-size:10.5px;line-height:1.4;margin-top:4px;opacity:.85;font-weight:400;color:var(--muted)}
-.crit.y span,.crit.n span,.crit.p span{opacity:.95}
+.crit{border:1px solid var(--line);border-radius:9px;padding:10px 11px;font-size:12px;cursor:pointer;text-align:left;background:#fff;transition:.15s}
+.crit b{display:block;font-weight:700;font-size:12.5px;line-height:1.35}
+.crit span{display:block;font-size:11.5px;line-height:1.55;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(0,0,0,.12);font-weight:400;color:#4C5560}
+.crit.y span,.crit.n span,.crit.p span{color:inherit;border-top-color:rgba(0,0,0,.15)}
 .crit.y{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
 .crit.n{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
 .crit.p{background:var(--gold-soft);border-color:var(--gold);color:#8A6427}
@@ -138,6 +138,23 @@ footer b{color:#F6DDB0}
  pre{background:#F2F4F6;color:#16283C;border:1px solid #ccc}
  .grid2,.grid3{gap:10px}
 }
+
+/* 学完标记 */
+.finish-box{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#F4F7FA,#FBF6EC);border:1px solid #E4DED2;border-radius:14px;
+  padding:20px 22px;margin:34px 0 10px;box-shadow:0 6px 20px rgba(27,58,92,.06)}
+.finish-text b{display:block;font-size:15.5px;color:#1B3A5C;font-family:"Songti SC","Noto Serif SC",Georgia,serif}
+.finish-text span{display:block;font-size:12.5px;color:#69737C;margin-top:3px}
+.finish-actions{display:flex;gap:10px;flex-wrap:wrap}
+.finish-btn{border:1px solid #1B3A5C;background:#fff;color:#1B3A5C;border-radius:10px;padding:10px 18px;
+  font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s;font-family:inherit}
+.finish-btn:hover{background:#1B3A5C;color:#fff}
+.finish-btn.done{background:#2E7D74;border-color:#2E7D74;color:#fff}
+.next-btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:10px 18px;font-size:13.5px;
+  font-weight:700;text-decoration:none;color:#2A2310;background:linear-gradient(135deg,#E4B94A,#C0952F);
+  box-shadow:0 6px 16px rgba(192,149,47,.28);transition:.18s}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(192,149,47,.42)}
+@media(max-width:600px){.finish-box{padding:16px}.finish-actions{width:100%}.finish-btn,.next-btn{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -172,7 +189,7 @@ footer b{color:#F6DDB0}
 
 <!-- P0 -->
 <section id="p0"><div class="wrap">
-  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>核心任务：让学生明白——同一个民族问题，换个视角就换一套工具，问题不变、方法要匹配。</p></div></div>
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>核心任务：让学生明白——同一个民族问题，换个视角就换一套工具，问题不变、方法要匹配。（学生自学可跳过课时安排，直接从下方知识地图开始。）</p></div></div>
   <div class="card">
     <h3>教学闭环与产出物</h3>
     <table>
@@ -592,6 +609,16 @@ tsline population arima_fitted</pre></div>
   </div>
 </div></section>
 
+<div class="wrap">
+  <div class="finish-box">
+    <div class="finish-text"><b>学完这一章了吗？</b><span>点一下标记，自动记录到首页学习进度，下次接着学。</span></div>
+    <div class="finish-actions">
+      <button class="finish-btn" id="finishBtn">✓ 标记本章已学会</button>
+      <a class="next-btn" href="ch6.html">下一章 →</a>
+    </div>
+  </div>
+</div>
+
 <footer><div class="wrap">
   <b>《社会科学研究手册》第五章教学工具 · 西藏大学民族学博士研究生</b><br>
   内容依据：本教材第五章正文、表5-1（歌圩行动元）、表5-2（LDA主题）、表5-3（模型性能比较）、文献精读清单。
@@ -649,7 +676,7 @@ tsline population arima_fitted</pre></div>
     grp.forEach(function(x){x.dataset.done='1';x.disabled=true;if(parseInt(x.getAttribute('data-i'))===item.a)x.classList.add('right')});
     if(i===item.a)score++;else b.classList.add('wrong');
     document.getElementById('qa'+qi).classList.add('show');answered++;
-    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=10?'优秀：跨学科工具箱已掌握。':score>=8?'良好：错题对应视角需回顾。':'需复习：建议重读本章。'):'');
+    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=11?'🏆 通关！几乎全对，这一章你已经吃透了——可以去下一章了。':score>=9?'⭐ 优秀！核心知识已经掌握，翻回错题看看解析会更牢固。':score>=7?'👍 良好。基础不错，建议重做错题，并回到对应小节再过一遍。':'💪 还需加强。建议先重读知识地图和概念翻转卡，再来测一次。'):'');
   })});
   window.beforePrint=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
   var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
@@ -658,6 +685,23 @@ tsline population arima_fitted</pre></div>
     secs.forEach(function(s){if(s.offsetTop<=y)cur=s});
     links.forEach(function(a){a.classList.toggle('active',cur&&a.getAttribute('href')==='#'+cur.id)});
   });
+})();
+
+/* 学完标记 */
+(function(){
+  var KEY='sssh_visited_chapters', THIS='ch5.html';
+  var btn=document.getElementById('finishBtn'); if(!btn)return;
+  var list; try{list=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){list=[]}
+  function paint(){
+    var done=list.indexOf(THIS)>=0;
+    btn.textContent=done?'✓ 本章已学会':'✓ 标记本章已学会';
+    btn.classList.toggle('done',done);
+  }
+  btn.addEventListener('click',function(){
+    if(list.indexOf(THIS)<0){list.push(THIS);try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
+    paint();
+  });
+  paint();
 })();
 </script>
 </body>
