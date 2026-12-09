@@ -162,7 +162,7 @@ footer b{color:#F6DDB0}
 <header class="hero"><div class="wrap">
   <span class="kicker">《社会科学研究手册》第六章 · 配套教学工具 · 西藏大学民族学博士研究生</span>
   <h1>政策评估与案例研究：从"效果如何"到"为什么有效"<small>多维评估框架 · 竞争性假设 · 断点回归 · SNA与设计思维</small></h1>
-  <p>本章把本教材三节内容转化为可直接在课堂上使用的教学组件：授课流程、知识地图、评估工具箱、概念翻转卡、案例实验室、通俗案例、技术链、随堂测验与四项训练。所有交互无需联网，可打印成讲义。</p>
+  <p>本章把本教材三节内容转化为可直接使用、可打印的学习组件：章节导览、知识地图、评估工具箱、概念翻转卡、案例实验室、通俗案例、技术链、随堂测验与四项训练。所有交互无需联网，可打印成讲义。</p>
   <div class="hero-stats">
     <div><b>3</b>节内容全覆盖</div>
     <div><b>8</b>个案例实验室</div>
@@ -173,7 +173,7 @@ footer b{color:#F6DDB0}
 
 <nav><div class="wrap">
   <a href="index.html" style="background:var(--gold);color:#fff;font-weight:700">⌂ 课程首页</a>
-  <a href="#p0">授课总览</a>
+  <a href="#p0">本章导览</a>
   <a href="#p1">知识地图</a>
   <a href="#p2">评估工具箱</a>
   <a href="#p3">概念翻转卡</a>
@@ -183,13 +183,13 @@ footer b{color:#F6DDB0}
   <a href="#p7">观点投票</a>
   <a href="#p8">随堂测验</a>
   <a href="#p9">学术实践</a>
-  <a href="#p10">授课要点</a>
+  <a href="#p10">要点小结</a>
   <button class="print-btn" onclick="beforePrint();window.print()">打印讲义</button>
 </div></nav>
 
 <!-- P0 -->
 <section id="p0"><div class="wrap">
-  <div class="sec-head"><div class="sec-num">00</div><div><h2>授课总览：两课时怎么上</h2><p>核心任务：让学生把"政策有没有用"这个模糊问题，拆成可评估的维度、可检验的假设、可识别的因果。（学生自学可跳过课时安排，直接从下方知识地图开始。）</p></div></div>
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>本章导览：学什么、怎么学</h2><p>核心任务：让学生把"政策有没有用"这个模糊问题，拆成可评估的维度、可检验的假设、可识别的因果。</p></div></div>
   <div class="card">
     <h3>教学闭环与产出物</h3>
     <table>
@@ -205,10 +205,9 @@ footer b{color:#F6DDB0}
       <tr><td>检测15′ · 随堂测验</td><td>12道核心题的即时反馈与错题讲评</td><td>定位薄弱点，明确需要回顾的知识点</td></tr>
       <tr><td>延伸10′ · 学术实践</td><td>把选题改造成可执行的评估方案</td><td>形成一张评估设计卡</td></tr>
     </table>
-    <div class="note"><b>课堂纪律：</b>本章最容易停在"讲方法名"。务必坚持一条：<b>每个评估设计都要回答"这个数字能支撑什么结论、不能支撑什么"</b>。学生报出一个效应值不算完成，能说出识别前提与政策含义才算完成。</div>
   </div>
   <div class="grid3">
-    <div class="card"><h3>教学目标</h3><p class="small"><b>知识：</b>掌握多维评估、主客观赋权、竞争性假设、RDD、PSM、SNA与设计思维。<br><b>能力：</b>能设计评估方案、检验因果、做量质互证。<br><b>价值：</b>理解政策评估不能抽象于人之上。</p></div>
+    <div class="card"><h3>学习目标</h3><p class="small"><b>知识：</b>掌握多维评估、主客观赋权、竞争性假设、RDD、PSM、SNA与设计思维。<br><b>能力：</b>能设计评估方案、检验因果、做量质互证。<br><b>价值：</b>理解政策评估不能抽象于人之上。</p></div>
     <div class="card"><h3>课前准备</h3><p class="small">通读本教材第六章；精读《政府再造》《公共政策分析导论》相关段落与《政治经济学批判·导言》；预览本工具的评估工具箱与案例实验室。</p></div>
     <div class="card"><h3>课后产出</h3><p class="small">一份评估判定单（3个案例）+ 一张评估流程图 + 一份评估设计卡。三者合一即为本章学习档案，可作为开题报告的政策评估部分初稿。</p></div>
   </div>
@@ -309,7 +308,7 @@ spmap score using china_shp.dta, id(idcode) ///
   clmethod(quantile) fcolor(Blues)
 cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="small"><b>三种解释：</b>比较性（横向谁高谁低）·结构性（哪个维度是短板）·演变性（"激励—跃升—趋缓"三阶段）。</p></div>
     <div class="step-panel" id="e6"><h4>让多种因果机制同台竞技</h4><p><b>核心：</b>一种政策可能同时有多条影响路径，先提出竞争性假设，再用数据比较解释力。<br><b>双语教育双假设：</b>A社会流动路径（通用语言→人力资本→收入）vs B认同建构路径（民族语言→文化归属→教育自尊）。<br><b>四步：</b>logit估倾向得分 → psmatch2最近邻+卡尺(0.05) → pstest平衡检验（标准化差异&lt;10%）→ 双样本t检验比较两因变量。<br><b>四种结果：</b>A显著/B不显著 / A不显著/B显著 / 都显著（双路径并存）/ 都不显著（反思执行力）。</p></div>
-    <div class="step-panel" id="e7"><h4>找政策门槛 + 让群众共创</h4><p><b>RDD：</b>利用硬门槛（贫困评分60分）在断点附近构造近似随机——<code>rdplot</code>看跳跃、<code>rdrobust income score, c(60)</code>估局部效应、带宽敏感性/高阶拟合/伪断点做稳健性。<br><b>设计思维五步：</b>共情（访谈理解体验）→ 定义（提炼核心问题）→ 构思（头脑风暴）→ 原型（民族邻里卡/节日互访周）→ 测试（小范围试行迭代）。<br><b>共同点：</b>都强调"从真实场景出发"，而非自上而下套方案。</p></div>
+    <div class="step-panel" id="e7"><h4>找政策门槛 + 让群众共创</h4><p><b>RDD：</b>利用硬门槛（贫困评分60分）在断点附近构造近似随机--<code>rdplot</code>看跳跃、<code>rdrobust income score, c(60)</code>估局部效应、带宽敏感性/高阶拟合/伪断点做稳健性。<br><b>设计思维五步：</b>共情（访谈理解体验）→ 定义（提炼核心问题）→ 构思（头脑风暴）→ 原型（民族邻里卡/节日互访周）→ 测试（小范围试行迭代）。<br><b>共同点：</b>都强调"从真实场景出发"，而非自上而下套方案。</p></div>
   </div>
 </div></section>
 
@@ -319,7 +318,7 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
   <div class="grid2">
     <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
       <div class="flip-f"><b>政策绩效评估 vs 政策执行评估</b>看结果还是看过程？</div>
-      <div class="flip-b"><b>绩效评估：</b>目标导向，关注政策实现初始目标的有效性、效率与公平性——"结果视角"，重整体效应。<br><b>执行评估：</b>过程分析，聚焦执行链条中的资源配置、制度协调与落实障碍——"中间环节"，利于识别治理瓶颈。<br><b>互补：</b>绩效告诉你"有没有用"，执行告诉你"为什么没到位"。</div>
+      <div class="flip-b"><b>绩效评估：</b>目标导向，关注政策实现初始目标的有效性、效率与公平性--"结果视角"，重整体效应。<br><b>执行评估：</b>过程分析，聚焦执行链条中的资源配置、制度协调与落实障碍--"中间环节"，利于识别治理瓶颈。<br><b>互补：</b>绩效告诉你"有没有用"，执行告诉你"为什么没到位"。</div>
     </div></div>
     <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
       <div class="flip-f"><b>竞争性假设 vs 对立性假设</b>并存还是排他？</div>
@@ -331,7 +330,7 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
     </div></div>
     <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
       <div class="flip-f"><b>易地扶贫搬迁 vs 强制移民</b>差别在"协商"二字</div>
-      <div class="flip-b"><b>易地扶贫搬迁：</b>为生存条件恶劣群体提供可持续居住与生计，强调"群众自愿、科学评估、政府主导、后续跟进"。<br><b>强制移民：</b>常见于他国发展主义工程的行政迁徙，忽视文化适应、社区重建与主体意愿。<br><b>根本区别：</b>是否实现"制度嵌入"与"文化协商"——避免"搬得出"却"留不住""融不进"。</div>
+      <div class="flip-b"><b>易地扶贫搬迁：</b>为生存条件恶劣群体提供可持续居住与生计，强调"群众自愿、科学评估、政府主导、后续跟进"。<br><b>强制移民：</b>常见于他国发展主义工程的行政迁徙，忽视文化适应、社区重建与主体意愿。<br><b>根本区别：</b>是否实现"制度嵌入"与"文化协商"--避免"搬得出"却"留不住""融不进"。</div>
     </div></div>
     <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
       <div class="flip-f"><b>政策绩效 vs 社会嵌入效果</b>数字之外的效果</div>
@@ -339,17 +338,16 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
     </div></div>
     <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
       <div class="flip-f"><b>量化指标体系 vs 定性深描路径</b>指标主义 vs 经验感知</div>
-      <div class="flip-b"><b>量化：</b>可度量、可比，但常忽视文化复杂性与非结构性反馈。<br><b>定性深描：</b>重视政策接受者的体验与认同，但缺乏标准化与可推广性。<br><b>正确关系：</b>"定量构架—定性补充"——结构化数据建全貌，深描访谈还原语境，二者互补而非对立。</div>
+      <div class="flip-b"><b>量化：</b>可度量、可比，但常忽视文化复杂性与非结构性反馈。<br><b>定性深描：</b>重视政策接受者的体验与认同，但缺乏标准化与可推广性。<br><b>正确关系：</b>"定量构架—定性补充"--结构化数据建全貌，深描访谈还原语境，二者互补而非对立。</div>
     </div></div>
   </div>
-  <div class="note"><b>翻转卡使用法：</b>教师逐张投影正面，请学生说出区别，再点击翻面。</div>
 </div></section>
 
 <!-- P4 -->
 <section id="p4"><div class="wrap">
   <div class="sec-head"><div class="sec-num">04</div><div><h2>核心文本导读地图</h2><p>评估方法论与竞争假设的理论源头。</p></div></div>
   <div class="card"><table>
-    <tr><th>文本</th><th>作者/年代</th><th>核心命题</th><th>课堂用法</th></tr>
+    <tr><th>文本</th><th>作者/年代</th><th>核心命题</th><th>如何使用</th></tr>
     <tr><td>《政府再造：在企业化政府中竞争》</td><td>Osborne & Gaebler 1992</td><td>"结果导向型政府"；"衡量绩效才能管理绩效"</td><td>讲评估为何必要</td></tr>
     <tr><td>《公共政策分析导论》</td><td>Dunn 1994</td><td>"目标—效能—反馈"闭环；投入—产出—结果—影响四阶段</td><td>讲全过程评估逻辑</td></tr>
     <tr><td>《民族政策体系和治理能力现代化建设实施纲要》</td><td>2021—2035</td><td>健全监测、评估与反馈机制；文化社会经济三位一体追踪</td><td>讲中国情境的制度依据</td></tr>
@@ -370,7 +368,7 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
     <div class="grid3">
       <div><span class="tag gr">问题一</span><p class="small"><b>问的是什么？</b>成效如何→多维评估；为何有效→竞争假设；有没有因果→准实验。</p></div>
       <div><span class="tag gr">问题二</span><p class="small"><b>有没有门槛或对照？</b>有硬门槛→RDD；有处理/对照→PSM/DID；都没有→先建指标。</p></div>
-      <div><span class="tag gr">问题三</span><p class="small"><b>数字够不够？</b>不够就要配访谈、口述史、参与观察——量质互证。</p></div>
+      <div><span class="tag gr">问题三</span><p class="small"><b>数字够不够？</b>不够就要配访谈、口述史、参与观察--量质互证。</p></div>
     </div>
   </div>
 
@@ -380,11 +378,11 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
       <p class="small">本教材把目标拆成经济、社会、文化三维度，每维度再设一级、二级指标，最后合成综合得分。</p>
       <div class="criteria" data-case="c1"><div class="crit" data-v="y"><b>① 多维指标？</b><span>看成效是否能用经济、社会、文化多维衡量</span></div><div class="crit" data-v="y"><b>② 赋权？</b><span>看各指标权重是怎么确定的、依据是否可靠</span></div><div class="crit" data-v="y"><b>③ 三维解释？</b><span>看能否从制度、执行、文化三个层面解释差异</span></div></div>
       <button onclick="showVerdict('c1')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
-      <div class="verdict" id="c1"><b>本教材做法：四位一体框架。</b>经济维度看GDP、收入、市场主体；社会维度看入学率、医保、通村公路、民族关系和谐度；文化维度看语言活力指数、非遗传承人、节庆参与、认同评分。权重用德尔菲+熵值融合，得分做比较性、结构性、演变性解释。<b>关键：</b>某地区经济好但文化认同低，后续政策就要补文化短板——评估的目的是"改得动"。</div>
+      <div class="verdict" id="c1"><b>本教材做法：四位一体框架。</b>经济维度看GDP、收入、市场主体；社会维度看入学率、医保、通村公路、民族关系和谐度；文化维度看语言活力指数、非遗传承人、节庆参与、认同评分。权重用德尔菲+熵值融合，得分做比较性、结构性、演变性解释。<b>关键：</b>某地区经济好但文化认同低，后续政策就要补文化短板--评估的目的是"改得动"。</div>
     </div></div>
 
     <div class="card"><h3>案例二 · 内蒙古双语教育的效果</h3><div class="case">
-      <h4>一句话故事：有人说双语教育让孩子学会了普通话、考上了好学校；也有人说民族语言被边缘化、孩子丢了文化根基。两边都对——问题出在只问了"有没有用"。</h4>
+      <h4>一句话故事：有人说双语教育让孩子学会了普通话、考上了好学校；也有人说民族语言被边缘化、孩子丢了文化根基。两边都对--问题出在只问了"有没有用"。</h4>
       <p class="small">本教材提出两条竞争性假设，让它们同台接受数据检验。</p>
       <div class="criteria" data-case="c2"><div class="crit" data-v="y"><b>① 假设A？</b><span>看是否检验了双语教育的社会流动效应</span></div><div class="crit" data-v="y"><b>② 假设B？</b><span>看是否检验了双语教育的认同建构效应</span></div><div class="crit" data-v="y"><b>③ PSM+t检验？</b><span>看是否先用匹配消除选择偏差再比较</span></div></div>
       <button onclick="showVerdict('c2')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
@@ -394,11 +392,11 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
 
   <div class="grid2">
     <div class="card"><h3>案例三 · 毕节易地扶贫搬迁</h3><div class="case">
-      <h4>一句话故事：某易地扶贫搬迁县用"贫困风险指数"筛选搬迁对象，规定评分低于60分的家庭才有资格。这就产生了一个有趣的比较：59分和61分的两户人家，家庭条件几乎一模一样，仅仅因为小数点前后的差别，一户搬进了新村、一户留在原地。由于评分在60分附近是连续的，我们可以把这两户当作可比的对照——这就是断点回归（RDD）的准实验逻辑。但要让结论可信，还要做稳健性检验：换带宽、换多项式阶数、在55分和65分处做伪断点检验，再用PSM交叉验证。</h4>
+      <h4>一句话故事：某易地扶贫搬迁县用"贫困风险指数"筛选搬迁对象，规定评分低于60分的家庭才有资格。这就产生了一个有趣的比较：59分和61分的两户人家，家庭条件几乎一模一样，仅仅因为小数点前后的差别，一户搬进了新村、一户留在原地。由于评分在60分附近是连续的，我们可以把这两户当作可比的对照--这就是断点回归（RDD）的准实验逻辑。但要让结论可信，还要做稳健性检验：换带宽、换多项式阶数、在55分和65分处做伪断点检验，再用PSM交叉验证。</h4>
       <p class="small">本教材用RDD识别因果，再用口述史补上数字讲不出的"失根感"。</p>
       <div class="criteria" data-case="c3"><div class="crit" data-v="y"><b>① RDD？</b><span>看门槛附近的准实验设计是否成立</span></div><div class="crit" data-v="y"><b>② 稳健性检验？</b><span>看换设定后结论是否依然成立</span></div><div class="crit" data-v="y"><b>③ 质性补充？</b><span>看统计结论是否有访谈材料支撑</span></div></div>
       <button onclick="showVerdict('c3')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
-      <div class="verdict" id="c3"><b>本教材做法：三层嵌套评估。</b>RDD：<code>rdplot income score, c(60)</code>看跳跃，<code>rdrobust income score, c(60) p(1) kernel(triangular)</code>估效应——收入+1860元、教育+0.8年、融入+12.7个百分点。稳健性：带宽±5/10/15、高阶多项式、伪断点55/65、PSM交叉验证。质性：42户口述史，一位老人说"住上了楼房，但'打伙伙'再也没有了"。<b>结论：</b>经济改善显著，文化整合仍需努力。</div>
+      <div class="verdict" id="c3"><b>本教材做法：三层嵌套评估。</b>RDD：<code>rdplot income score, c(60)</code>看跳跃，<code>rdrobust income score, c(60) p(1) kernel(triangular)</code>估效应--收入+1860元、教育+0.8年、融入+12.7个百分点。稳健性：带宽±5/10/15、高阶多项式、伪断点55/65、PSM交叉验证。质性：42户口述史，一位老人说"住上了楼房，但'打伙伙'再也没有了"。<b>结论：</b>经济改善显著，文化整合仍需努力。</div>
     </div></div>
 
     <div class="card"><h3>案例四 · 广西民族团结示范社区</h3><div class="case">
@@ -412,11 +410,11 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
 
   <div class="grid2">
     <div class="card"><h3>案例五 · 权重之争：谁说了算</h3><div class="case">
-      <h4>一句话故事：设计民族政策评估方案时，最棘手的问题是权重：收入增长、基础设施这些硬指标该占多少？文化认同、群众获得感这些软指标又该占多少？请专家打分，专家说文化认同最重要；但看数据，各地区的文化认同得分差异很小，区分度不高。听谁的？本教材给出两条路：德尔菲法通过多轮匿名征询让专家意见收敛；熵值法则根据指标自身的变异程度客观定权——差异越大的指标权重越高。最后用组合赋权把两者融合，避免单一方法的偏颇。</h4>
+      <h4>一句话故事：设计民族政策评估方案时，最棘手的问题是权重：收入增长、基础设施这些硬指标该占多少？文化认同、群众获得感这些软指标又该占多少？请专家打分，专家说文化认同最重要；但看数据，各地区的文化认同得分差异很小，区分度不高。听谁的？本教材给出两条路：德尔菲法通过多轮匿名征询让专家意见收敛；熵值法则根据指标自身的变异程度客观定权--差异越大的指标权重越高。最后用组合赋权把两者融合，避免单一方法的偏颇。</h4>
       <p class="small">本教材给出主客观融合的答案。</p>
       <div class="criteria" data-case="c5"><div class="crit" data-v="y"><b>① 德尔菲？</b><span>看专家意见能否在多轮反馈中收敛</span></div><div class="crit" data-v="y"><b>② 熵值法？</b><span>看数据自身的差异能否客观决定权重</span></div><div class="crit" data-v="y"><b>③ 融合？</b><span>看主客观赋权能否结合、避免单一偏颇</span></div></div>
       <button onclick="showVerdict('c5')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
-      <div class="verdict" id="c5"><b>本教材做法：Wj = α·Wj(德尔菲) + (1−α)·Wj(熵值)。</b>德尔菲法用≥15位专家、两轮李克特打分、均值归一化，能处理软变量但带主观性；熵值法按指标变异性赋权，消除人为干预但只看数据结构。<b>教学点：</b>权重不是纯技术问题，它决定评估的价值导向——必须公开说明来源，这是方法论正当性问题。</div>
+      <div class="verdict" id="c5"><b>本教材做法：Wj = α·Wj(德尔菲) + (1−α)·Wj(熵值)。</b>德尔菲法用≥15位专家、两轮李克特打分、均值归一化，能处理软变量但带主观性；熵值法按指标变异性赋权，消除人为干预但只看数据结构。<b>教学点：</b>权重不是纯技术问题，它决定评估的价值导向--必须公开说明来源，这是方法论正当性问题。</div>
     </div></div>
 
     <div class="card"><h3>案例六 · 双语教育结果的四种可能</h3><div class="case">
@@ -430,7 +428,7 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
 
   <div class="grid2">
     <div class="card"><h3>案例七 · 搬迁政策的稳健性检验</h3><div class="case">
-      <h4>一句话故事：断点回归跑出结论：搬迁使收入提高1860元。但一个稳健的结论应该经得起反复折腾：如果把断点附近的样本窗口从±10分改成±5分，结论还在吗？如果不用线性拟合而用二次、三次多项式，系数会大幅变化吗？更关键的是，如果把断点人为挪到55分或65分——那里本不该有政策效应——还能跑出"显著结果"吗？如果假断点也显著，说明原来的结果可能是模型设定造出来的，而非真实政策效应。这组检验就是稳健性检验。</h4>
+      <h4>一句话故事：断点回归跑出结论：搬迁使收入提高1860元。但一个稳健的结论应该经得起反复折腾：如果把断点附近的样本窗口从±10分改成±5分，结论还在吗？如果不用线性拟合而用二次、三次多项式，系数会大幅变化吗？更关键的是，如果把断点人为挪到55分或65分--那里本不该有政策效应--还能跑出"显著结果"吗？如果假断点也显著，说明原来的结果可能是模型设定造出来的，而非真实政策效应。这组检验就是稳健性检验。</h4>
       <p class="small">本教材用四道检验排除"模型设定碰巧显著"的可能。</p>
       <div class="criteria" data-case="c7"><div class="crit" data-v="y"><b>① 带宽？</b><span>看换窗口宽度后结论是否稳定</span></div><div class="crit" data-v="y"><b>② 高阶？</b><span>看换多项式阶数后结论是否稳定</span></div><div class="crit" data-v="y"><b>③ 伪断点+PSM？</b><span>看假断点处是否无跳跃、匹配后是否稳健</span></div></div>
       <button onclick="showVerdict('c7')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
@@ -438,14 +436,14 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
     </div></div>
 
     <div class="card"><h3>案例八 · "民族记忆地图"课程试点</h3><div class="case">
-      <h4>一句话故事：某自治区高一民族班做了一次教学试点：让学生用数字工具记录家里的口述迁徙史，做成"民族记忆地图"。结果很亮眼：参与率92%，认同量表得分上升0.46分，老师说"教学代入感明显提升"。但一个试点的成功还不够：它能不能推广？本教材用设计思维五步法来审视——是否先从学生的真实感受出发（共情）、是否清晰定义了要解决的问题、有没有做出原型并在小范围测试、最后能否嵌入正式课程制度持续运行。只有走完这几步，试点经验才可能变成可推广的做法。</h4>
+      <h4>一句话故事：某自治区高一民族班做了一次教学试点：让学生用数字工具记录家里的口述迁徙史，做成"民族记忆地图"。结果很亮眼：参与率92%，认同量表得分上升0.46分，老师说"教学代入感明显提升"。但一个试点的成功还不够：它能不能推广？本教材用设计思维五步法来审视--是否先从学生的真实感受出发（共情）、是否清晰定义了要解决的问题、有没有做出原型并在小范围测试、最后能否嵌入正式课程制度持续运行。只有走完这几步，试点经验才可能变成可推广的做法。</h4>
       <p class="small">这是设计思维在共同体意识培育中的落地样本。</p>
       <div class="criteria" data-case="c8"><div class="crit" data-v="y"><b>① 共情定义？</b><span>看是否先理解群众的真实处境再定义问题</span></div><div class="crit" data-v="y"><b>② 原型测试？</b><span>看小范围试点能否验证方案可行性</span></div><div class="crit" data-v="p"><b>③ 制度嵌入？</b><span>看试点经验能否变成常态制度</span></div></div>
       <button onclick="showVerdict('c8')" style="border:1px solid var(--green);background:#fff;color:var(--green-d);border-radius:7px;padding:6px 14px;cursor:pointer;font-size:13px">查看解析</button>
       <div class="verdict" id="c8"><b>本教材做法：五步法落地。</b>共情（焦点小组提"教材与生活脱节"）→ 定义 → 原型（三代人文化对话、数字地图记录迁徙史）→ 小范围测试（三类数据：问卷/口述反馈/课堂表现）。<b>制度配套：</b>把试点路径写入社区议事章程、专项资金保障、建"共同体意识培育指标体系"、成立居民自组织。<b>西藏大学适配：</b>可迁移到藏族家庭口述史与迁徙记忆的数字地图项目。</div>
     </div></div>
   </div>
-  <div class="note r"><b>教学提醒：</b>评估设计不追求"方法越复杂越好"。重点看学生能否说出<b>这个设计能支撑什么结论、不能支撑什么</b>——说得出，才是真懂评估。</div>
+  <div class="note r"><b>教学提醒：</b>评估设计不追求"方法越复杂越好"。重点看学生能否说出<b>这个设计能支撑什么结论、不能支撑什么</b>--说得出，才是真懂评估。</div>
 </div></section>
 
 <!-- P6 -->
@@ -498,17 +496,17 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
         <text x="530" y="280" text-anchor="middle" font-size="15" font-weight="bold" fill="#2F7A5B" font-family="Songti SC,serif">看得见 · 比得出 · 改得动 · 说得清</text>
       </g>
     </svg>
-    <div class="note gr"><b>课堂练习：</b>请学生选一项自己关注的民族政策，沿六步画出评估流程，每步写出具体内容与数据来源。检查标准：能否回答"为什么选这套指标而不是另一套"。</div>
+    <div class="note gr"><b>动手练一练：</b>试着选一项自己关注的民族政策，沿六步画出评估流程，每步写出具体内容与数据来源。检查标准：能否回答"为什么选这套指标而不是另一套"。</div>
   </div>
 </div></section>
 
 <!-- P7 -->
 <section id="p7"><div class="wrap">
-  <div class="sec-head"><div class="sec-num">07</div><div><h2>观点投票：先亮立场，再看解析</h2><p>用于课堂导入或中途唤醒。</p></div></div>
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>观点投票：先亮立场，再看解析</h2><p>可用于自我检测或随时回顾。</p></div></div>
   <div class="card">
-    <div class="vote-q"><p>① GDP涨了、收入高了，政策就算成功了。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>本教材立场：不同意。</b>民族政策目标具有复合性——经济、社会、文化并行。本教材强调不能仅以GDP为标准，还要关注教育公平、民族文化传承等"软绩效"；毕节案例中收入显著改善但文化认同无变化，正说明单一经济指标不够。</div></div>
+    <div class="vote-q"><p>① GDP涨了、收入高了，政策就算成功了。</p><div class="vote-btns"><button onclick="vote(this,'v1',false)">同意</button><button onclick="vote(this,'v1',true)">不同意</button></div><div class="vote-res" id="v1"><b>本教材立场：不同意。</b>民族政策目标具有复合性--经济、社会、文化并行。本教材强调不能仅以GDP为标准，还要关注教育公平、民族文化传承等"软绩效"；毕节案例中收入显著改善但文化认同无变化，正说明单一经济指标不够。</div></div>
     <div class="vote-q"><p>② 指标权重应由数据自己决定，专家意见不科学。</p><div class="vote-btns"><button onclick="vote(this,'v2',false)">同意</button><button onclick="vote(this,'v2',true)">不同意</button></div><div class="vote-res" id="v2"><b>本教材立场：不同意。</b>德尔菲法能处理"民族认同""文化参与"这类无法直接量化的软变量，熵值法消除人为干预。二者融合（Wj=α·主观+(1−α)·客观）才是本教材推荐路径。权重不只是技术问题，更关乎方法论正当性。</div></div>
-    <div class="vote-q"><p>③ 竞争性假设就是设两个互斥的假设，看哪个被推翻。</p><div class="vote-btns"><button onclick="vote(this,'v3',false)">同意</button><button onclick="vote(this,'v3',true)">不同意</button></div><div class="vote-res" id="v3"><b>本教材立场：不同意。</b>竞争性假设可能并存、解释路径各异，目的是比较解释力；对立性假设（H₀/H₁）才具排他性。双语教育案例的结果可能"两条路径都显著"——这正是双路径并存，而非二选一。</div></div>
+    <div class="vote-q"><p>③ 竞争性假设就是设两个互斥的假设，看哪个被推翻。</p><div class="vote-btns"><button onclick="vote(this,'v3',false)">同意</button><button onclick="vote(this,'v3',true)">不同意</button></div><div class="vote-res" id="v3"><b>本教材立场：不同意。</b>竞争性假设可能并存、解释路径各异，目的是比较解释力；对立性假设（H₀/H₁）才具排他性。双语教育案例的结果可能"两条路径都显著"--这正是双路径并存，而非二选一。</div></div>
     <div class="vote-q"><p>④ RDD跑出显著效应，因果识别就成立了。</p><div class="vote-btns"><button onclick="vote(this,'v4',false)">同意</button><button onclick="vote(this,'v4',true)">不同意</button></div><div class="vote-res" id="v4"><b>本教材立场：不同意。</b>还需带宽敏感性、高阶多项式、伪断点检验、PSM交叉验证四重稳健性。真正让结论可信的是"经得起折腾"，不是首个p值。还要检验个体能否操控断点变量。</div></div>
   </div>
 </div></section>
@@ -526,7 +524,7 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
   <div class="grid2">
     <div class="card">
       <h3>选题孵化卡 A · 多级治理协同机制</h3>
-      <p><span class="tag">背景</span>"上有政策、下有对策"——政策在中央—省区—县乡—村社区传导中出现解释偏移、资源错位、责任模糊。</p>
+      <p><span class="tag">背景</span>"上有政策、下有对策"--政策在中央—省区—县乡—村社区传导中出现解释偏移、资源错位、责任模糊。</p>
       <p><span class="tag">理论</span>治理网络理论 + 多中心治理（Ostrom 2010）：主体结构—协同机制—治理绩效。</p>
       <p><span class="tag">路线</span>QCA识别关键变量组合 → Gephi治理网络图谱 → "政策协同指数+基层满意度"计量回归。</p>
       <div class="note"><b>西藏大学适配：</b>可聚焦驻村工作队在涉藏县乡的政策传导，研究"翻译中介"机制如何化解语言文化差异带来的执行偏移。</div>
@@ -548,7 +546,7 @@ cluster kmeans score econ_score soc_score cult_score, k(3)</pre></div><p class="
 xtset id year
 xtreg identity_index treat##post, fe robust
 xtreg score_chinese treat##post, fe robust</pre></div>
-    <p class="small"><b>案例结果：</b>认同+0.38分（p&lt;0.05），语文+5.6分（p&lt;0.01）——工具路径更显著；乡村学生工具路径占优，文化氛围浓厚学校认同路径突出。</p>
+    <p class="small"><b>案例结果：</b>认同+0.38分（p&lt;0.05），语文+5.6分（p&lt;0.01）--工具路径更显著；乡村学生工具路径占优，文化氛围浓厚学校认同路径突出。</p>
   </div>
 
   <div class="card">
@@ -558,14 +556,14 @@ xtreg score_chinese treat##post, fe robust</pre></div>
 * 收集断点两侧±5分样本
 rdrobust integration_index score, c(100)
 * 稳健性：变量跳跃·密度平衡·协变量连续·不同窗口宽度</pre></div>
-    <p class="small"><b>案例结果：</b>社区参与度+0.42点（p&lt;0.01）、邻里网络密度+12%，文化认同无明显变化——搬迁主要改善外部结构而非文化整合。</p>
+    <p class="small"><b>案例结果：</b>社区参与度+0.42点（p&lt;0.01）、邻里网络密度+12%，文化认同无明显变化--搬迁主要改善外部结构而非文化整合。</p>
   </div>
 
   <div class="card">
     <h3>训练三 · SNA在民族团结示范创建中的应用</h3>
     <p><span class="tag gr">目标</span>描绘协同网络、识别关键节点与薄弱环节。</p>
     <p><b>网络构建：</b>节点=学校/党支部/村委会/非遗承办方；边=联合活动/互聘专家/资源共享。Gephi导入边列表，算degree/betweenness、团体密度、模块度。</p>
-    <p class="small"><b>案例：</b>广西某县23个共建单位中，社区党支部为网络中心（承担89%资源分发），某小学与非遗传习所处于外围却连接两个子社群——典型"结构洞填补者"，建议增加其正式合作地位。</p>
+    <p class="small"><b>案例：</b>广西某县23个共建单位中，社区党支部为网络中心（承担89%资源分发），某小学与非遗传习所处于外围却连接两个子社群--典型"结构洞填补者"，建议增加其正式合作地位。</p>
   </div>
 
   <div class="card">
@@ -583,21 +581,21 @@ rdrobust integration_index score, c(100)
     <tr><td>3</td><td>社会网络视角下的民族团结建立机制研究</td><td>赵德成</td><td>《西南民族大学学报》</td><td>2020年第6期</td></tr>
     <tr><td>4</td><td>中华民族共同体意识培育的制度机制探索</td><td>朱凌云</td><td>《思想战线》</td><td>2023年第2期</td></tr>
     </table>
-    <div class="note"><b>精读要求：</b>每篇文献写一张"三句话卡片"——① 评估的是什么政策？② 用了什么识别策略？③ 可以支撑我评估设计的哪一步？</div>
+    <div class="note"><b>精读要求：</b>每篇文献写一张"三句话卡片"--① 评估的是什么政策？② 用了什么识别策略？③ 可以支撑我评估设计的哪一步？</div>
   </div>
 </div></section>
 
 <!-- P10 -->
 <section id="p10"><div class="wrap">
-  <div class="sec-head"><div class="sec-num">10</div><div><h2>授课要点与常见误解纠偏</h2><p>各环节的讲授要点 + 学生最易出错的六个点。</p></div></div>
+  <div class="sec-head"><div class="sec-num">10</div><div><h2>本章要点与常见误解</h2><p>要点梳理 + 六个最容易出错的地方。</p></div></div>
   <div class="grid2">
-    <div class="card"><h3>授课要点</h3>
-      <details open><summary>开场：政策评估不是"打分游戏"</summary><div class="body">学生容易把评估等同于算综合分。本章主线是<b>从目标到政策含义的闭环</b>：分数只是中间产物，最终要能回答"改哪里、怎么改"。四条标语：看得见、比得出、改得动、说得清。</div></details>
-      <details><summary>讲多维框架时</summary><div class="body">强调民族政策目标是<b>复合并行</b>的。经济、社会、文化三条线缺一不可。指标筛选五原则中"可得性"最容易被忽视——再好的指标拿不到数据也是空谈。</div></details>
-      <details><summary>讲赋权时</summary><div class="body">权重不是纯技术。德尔菲法让软变量被承认，熵值法让数据结构说话，融合赋权是方法论自觉。<b>必须在论文中公开权重来源</b>——这是答辩高频追问点。</div></details>
-      <details><summary>讲竞争性假设时</summary><div class="body">最大误区是当成二选一。本教材的双语教育案例结论是"双路径并存"、且存在城乡与民族文化氛围的异质性。<b>竞争性假设的价值是揭示结构性张力</b>，不是判一个输赢。</div></details>
-      <details><summary>讲毕节案例时</summary><div class="body">数字说收入+1860元，口述史说"打伙伙"没有了。两者不矛盾——这正是<b>量质互证</b>。三层嵌套：因果识别回答"是否有效"，质性研究回答"为何有效、对谁有效"。政策评估不能抽象于人之上。</div></details>
-      <details><summary>结课：给博士生的三句话</summary><div class="body">① 评估不是证明政策正确，是发现问题在哪里。② 因果结论要经得起带宽、伪断点、替代模型的折腾。③ 研究西藏政策，要把"文化适应"和"社区重构"放进评估框架，而不是只看收入曲线。</div></details>
+    <div class="card"><h3>本章要点</h3>
+      <details open><summary>政策评估不是"打分游戏"</summary><div class="body">学生容易把评估等同于算综合分。本章主线是<b>从目标到政策含义的闭环</b>：分数只是中间产物，最终要能回答"改哪里、怎么改"。四条标语：看得见、比得出、改得动、说得清。</div></details>
+      <details><summary>多维框架｜要点</summary><div class="body">强调民族政策目标是<b>复合并行</b>的。经济、社会、文化三条线缺一不可。指标筛选五原则中"可得性"最容易被忽视--再好的指标拿不到数据也是空谈。</div></details>
+      <details><summary>赋权｜要点</summary><div class="body">权重不是纯技术。德尔菲法让软变量被承认，熵值法让数据结构说话，融合赋权是方法论自觉。<b>必须在论文中公开权重来源</b>--这是答辩高频追问点。</div></details>
+      <details><summary>竞争性假设｜要点</summary><div class="body">最大误区是当成二选一。本教材的双语教育案例结论是"双路径并存"、且存在城乡与民族文化氛围的异质性。<b>竞争性假设的价值是揭示结构性张力</b>，不是判一个输赢。</div></details>
+      <details><summary>毕节案例｜要点</summary><div class="body">数字说收入+1860元，口述史说"打伙伙"没有了。两者不矛盾--这正是<b>量质互证</b>。三层嵌套：因果识别回答"是否有效"，质性研究回答"为何有效、对谁有效"。政策评估不能抽象于人之上。</div></details>
+      <details><summary>带走的三句话</summary><div class="body">① 评估不是证明政策正确，是发现问题在哪里。② 因果结论要经得起带宽、伪断点、替代模型的折腾。③ 研究西藏政策，要把"文化适应"和"社区重构"放进评估框架，而不是只看收入曲线。</div></details>
     </div>
     <div class="card"><h3>六个常见误解纠偏</h3>
       <table><tr><th>误解</th><th>纠偏</th></tr>
@@ -608,7 +606,6 @@ rdrobust integration_index score, c(100)
       <tr><td>搬迁就是物理空间转移</td><td>还涉及身份认同、社会关系、文化实践的深层重构</td></tr>
       <tr><td>群众是政策接受者</td><td>设计思维强调群众是"共创者"，自下而上</td></tr>
       </table>
-      <div class="note r"><b>板书建议：</b>黑板只写三行——① "目标—指标—权重—评分" ② "量质互证" ③ "看得见·比得出·改得动"。其余用投影。</div>
     </div>
   </div>
   <div class="card">
@@ -687,7 +684,7 @@ rdrobust integration_index score, c(100)
     grp.forEach(function(x){x.dataset.done='1';x.disabled=true;if(parseInt(x.getAttribute('data-i'))===item.a)x.classList.add('right')});
     if(i===item.a)score++;else b.classList.add('wrong');
     document.getElementById('qa'+qi).classList.add('show');answered++;
-    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=11?'🏆 通关！几乎全对，这一章你已经吃透了——可以去下一章了。':score>=9?'⭐ 优秀！核心知识已经掌握，翻回错题看看解析会更牢固。':score>=7?'👍 良好。基础不错，建议重做错题，并回到对应小节再过一遍。':'💪 还需加强。建议先重读知识地图和概念翻转卡，再来测一次。'):'');
+    document.getElementById('qscore').innerHTML='已答 <b>'+answered+' / 12</b>　得分 <b>'+score+'</b>　'+(answered===12?(score>=11?'🏆 通关！几乎全对，这一章你已经吃透了--可以去下一章了。':score>=9?'⭐ 优秀！核心知识已经掌握，翻回错题看看解析会更牢固。':score>=7?'👍 良好。基础不错，建议重做错题，并回到对应小节再过一遍。':'💪 还需加强。建议先重读知识地图和概念翻转卡，再来测一次。'):'');
   })});
   window.beforePrint=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
   var links=Array.prototype.slice.call(document.querySelectorAll('nav a'));
